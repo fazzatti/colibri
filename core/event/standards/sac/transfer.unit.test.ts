@@ -1,7 +1,7 @@
 import { assertEquals, assertExists, assertThrows } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { Address, Keypair, nativeToScVal, xdr } from "stellar-sdk";
-import { Event } from "@/event/event.ts";
+import { Event } from "@/events.ts";
 import {
   TransferEvent,
   TransferEventSchema,

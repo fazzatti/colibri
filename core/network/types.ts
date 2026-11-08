@@ -1,3 +1,18 @@
+import type { Server } from "stellar-sdk/rpc";
+
+/** @internal Exact native SDK RPC instance. */
+type NativeRpcInstance = Server;
+/** Native SDK RPC client accepted by an explicitly bound network connection. */
+export type NativeRpcServer = NativeRpcInstance;
+
+/** An explicitly bound native RPC client and its runtime cache identity. */
+export interface RpcConnection {
+  /** Exact native SDK client; configuration never wraps or constructs it. */
+  readonly server: NativeRpcServer;
+  /** Nonempty identity distinguishing independent data sources, including in-memory worlds. */
+  readonly identity: string;
+}
+
 /**
  * Well-known Stellar network passphrases used by Colibri.
  */
@@ -17,6 +32,8 @@ export interface INetworkConfig {
   networkPassphrase: string;
   /** Soroban RPC endpoint. */
   rpcUrl?: string;
+  /** Optional bound RPC connection; an explicit per-call client takes precedence. */
+  readonly rpcConnection?: RpcConnection;
   /** Archive RPC endpoint, when available. */
   archiveRpcUrl?: string;
   /** Horizon endpoint. */
@@ -125,7 +142,7 @@ export type FutureNetConfig = INetworkConfig & {
 export type CustomNetworkConfig = INetworkConfig & {
   networkPassphrase: string;
   type: NetworkType;
-} & (RPCConfig | HorizonConfig);
+} & (RPCConfig | HorizonConfig | { readonly rpcConnection: RpcConnection });
 
 /**
  * Supported Stellar network kinds understood by Colibri.

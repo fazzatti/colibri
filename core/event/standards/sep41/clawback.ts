@@ -51,7 +51,8 @@ export const ClawbackEventSchema: EventSchema<
  * const filter = ClawbackEvent.toTopicFilter({ from: "G..." });
  */
 export class ClawbackEvent extends EventTemplate<typeof ClawbackEventSchema> {
-  static override schema = ClawbackEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof ClawbackEventSchema = ClawbackEventSchema;
 
   /** Checks the topics and both SEP-41 clawback data representations. */
   static override is(event: Event): boolean {

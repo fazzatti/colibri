@@ -4,11 +4,17 @@ Factories and `new RPCStreamer<T>()` accept exactly one live connection:
 
 - `{ rpcUrl, allowHttp? }` for granular configuration;
 - `{ networkConfig }` to reuse a Colibri
-  [`NetworkConfig`](../../core/network.md) containing `rpcUrl`;
+  [`NetworkConfig`](../../core/network.md) containing a bound `rpcConnection` or
+  `rpcUrl`;
 - `{ rpc }` to reuse a native Stellar SDK `Server` unchanged.
 
 The alternatives are exclusive in TypeScript and at runtime. `allowHttp` belongs
 to the URL alternative. A supplied native client already owns its configuration.
+Within `networkConfig`, the bound server takes precedence over its URL. It is
+the live client only; a binding does not supply an archive service or implement
+methods the selected backend lacks. For example, portable
+[Env RPC](../test-tooling/env/rpc.md#supported-surface-and-failure-handling)
+does not expose full ledger streaming.
 
 <!-- deno-check -->
 

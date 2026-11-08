@@ -9,7 +9,8 @@ Import from `@colibri/react/rpc`. Requires [`ColibriProvider`](../setup.md); see
 
 No parameters.
 
-**Returns:** The native SDK `Server` for the configured RPC URL.
+**Returns:** The bound native SDK `Server`, or a server for the configured RPC
+URL when no connection is bound.
 
 ## Example
 
@@ -42,8 +43,10 @@ export function ReadLedger() {
 
 ## Behavior
 
-The client follows the provider RPC URL and `allowHttp` setting. A missing URL
-throws [`REACT_002`](../../../reference/errors/react.md). Construction makes no
+The hook preserves `network.rpcConnection.server` when configured. Otherwise,
+the client follows the provider RPC URL and `allowHttp` setting. If neither a
+bound connection nor a URL exists, it throws
+[`REACT_002`](../../../reference/errors/react.md). Construction makes no
 request. Calls through this client do not automatically use the query cache;
 prefer [useLatestLedger](use-latest-ledger.md) for a reactive ledger query.
 

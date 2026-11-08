@@ -72,6 +72,13 @@ import { ColibriError } from "@colibri/core/errors";
 import { StrKey } from "@colibri/core/strkey";
 ```
 
+Focused entrypoints also include `@colibri/core/network` for network
+configuration, `@colibri/core/accounts` for `NativeAccount`, account types and
+the signer capability types used by those accounts, and `@colibri/core/signers`
+for `LocalSigner` and shared signer types. These reuse the root implementations.
+Constructing a public account object does not create ledger state or infer a
+signer; attach a caller-owned signer explicitly.
+
 The root also exports the native `Spec` constructor and `Result` type. Existing
 Stellar SDK specs work unchanged with Core APIs. Generated clients can import
 these through Core and declare only Core as a runtime dependency; the Stellar
@@ -272,9 +279,15 @@ guides and examples when you need a complete runnable workflow.
 
 Pass a `NetworkConfig` through clients and pipelines so the network passphrase,
 RPC/Horizon endpoints, HTTP policy, archive RPC, and Friendbot availability
-cannot drift independently. Inject an already configured Stellar RPC `Server`
-when transport, headers, connection reuse, or testing belongs to the
-application. Never infer the signing passphrase from an RPC URL.
+cannot drift independently. A custom network can bind an existing native SDK
+server through `rpcConnection: { server, identity }`, including an in-memory
+test connection. Clients that accept both arguments prefer an explicit `rpc`,
+then the bound connection, then URL construction. The descriptor is copied and
+frozen; the server remains caller-owned. Use a distinct stable identity for each
+independent data source so caches do not mix separate worlds. See the
+[network guide](../docs/core/network.md#bind-an-existing-rpc-client) for
+complete construction and APIs that accept exactly one connection source. Never
+infer the signing passphrase from an RPC URL.
 
 ### Choose fees by intent
 
@@ -354,6 +367,12 @@ loading, RPC simulation, authorization, resource assembly, envelope signing,
 submission, events, and cleanup against a real local ledger with
 `@colibri/test-tooling`. A mocked success response cannot establish that the
 assembled XDR is accepted by Stellar.
+
+[Portable Env](../docs/packages/test-tooling/env.md) provides pinned real
+Soroban execution and a bounded transaction/RPC model for fast isolated client
+tests. Use its [fidelity guide](../docs/packages/test-tooling/env-fidelity.md)
+to choose assertions, and keep canonical Core/Quickstart comparisons for Classic
+operations, complete transaction validity and network behavior.
 
 ## Architecture overview
 
@@ -1099,7 +1118,7 @@ import {
   type EventFilter,
   parseEventsFromLedgerCloseMeta,
 } from "@colibri/core";
-import { xdr } from "npm:@stellar/stellar-sdk";
+import { xdr } from "stellar-sdk";
 
 export async function printLedgerEvents(
   metadataBase64: string,

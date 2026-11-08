@@ -12,5 +12,6 @@ export type {
   BoundedArray,
   ContractId,
   Spec,
+  StellarAssetCanonicalString,
   TOID,
 } from "@/types.ts";

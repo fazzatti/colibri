@@ -33,6 +33,7 @@ const invocationToParams = (
   };
 };
 
+/** Build a Soroban authorized invocation from explicit contract arguments and child invocations. */
 export const paramsToInvocation = (
   params: InvocationParams,
 ): xdr.SorobanAuthorizedInvocation => {
@@ -55,6 +56,7 @@ export const paramsToInvocation = (
   });
 };
 
+/** Decode an authorization entry into address credentials and contract invocation parameters. */
 export const authEntryToParams = (
   entry: xdr.SorobanAuthorizationEntry,
 ): AuthEntryParams => {
@@ -153,6 +155,7 @@ const STRINGIFIED_FN_ARG_TYPES = new Set<NonNullable<FnArg["type"]>>([
   "address",
 ]);
 
+/** Build one Soroban authorization entry from explicit credentials and invocation parameters. */
 export const paramsToAuthEntry = (
   param: AuthEntryParams,
 ): xdr.SorobanAuthorizationEntry => {
@@ -173,6 +176,7 @@ export const paramsToAuthEntry = (
   });
 };
 
+/** Build Soroban authorization entries from a list of explicit parameter records. */
 export const paramsToAuthEntries = (
   authEntryParams: AuthEntryParams[],
 ): xdr.SorobanAuthorizationEntry[] => {

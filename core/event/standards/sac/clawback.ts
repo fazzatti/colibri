@@ -59,7 +59,8 @@ export const ClawbackEventSchema: EventSchema<
  * }
  */
 export class ClawbackEvent extends EventTemplate<typeof ClawbackEventSchema> {
-  static override schema = ClawbackEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof ClawbackEventSchema = ClawbackEventSchema;
 
   /** The address from which tokens were clawed back. */
   get from(): string {

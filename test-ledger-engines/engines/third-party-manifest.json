@@ -1,0 +1,1969 @@
+{
+  "source": "Cargo.lock and downloaded immutable crate metadata; includes build dependencies",
+  "profile": "28",
+  "packages": [
+    {
+      "crate": "ahash",
+      "version": "0.8.12",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Tom Kaitchuck <Tom.Kaitchuck@gmail.com>"
+      ],
+      "repository": "https://github.com/tkaitchuck/ahash",
+      "source": "https://crates.io/crates/ahash/0.8.12",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "allocator-api2",
+      "version": "0.2.21",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Zakarum <zaq.dev@icloud.com>"
+      ],
+      "repository": "https://github.com/zakarumych/allocator-api2",
+      "source": "https://crates.io/crates/allocator-api2/0.2.21",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "anyhow",
+      "version": "1.0.104",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/anyhow",
+      "source": "https://crates.io/crates/anyhow/1.0.104",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-bls12-381",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-bls12-381/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-bn254",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-bn254/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-ec",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-ec/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-ff",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-ff/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-ff-asm",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-ff-asm/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-ff-macros",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-ff-macros/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-poly",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-poly/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-serialize",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-serialize/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-serialize-derive",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/algebra",
+      "source": "https://crates.io/crates/ark-serialize-derive/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ark-std",
+      "version": "0.5.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "arkworks contributors"
+      ],
+      "repository": "https://github.com/arkworks-rs/std",
+      "source": "https://crates.io/crates/ark-std/0.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "arrayvec",
+      "version": "0.7.8",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "bluss"
+      ],
+      "repository": "https://github.com/bluss/arrayvec",
+      "source": "https://crates.io/crates/arrayvec/0.7.8",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "autocfg",
+      "version": "1.5.1",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "Josh Stone <cuviper@gmail.com>"
+      ],
+      "repository": "https://github.com/cuviper/autocfg",
+      "source": "https://crates.io/crates/autocfg/1.5.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "base16ct",
+      "version": "0.2.0",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/formats/tree/master/base16ct",
+      "source": "https://crates.io/crates/base16ct/0.2.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "base64",
+      "version": "0.22.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Marshall Pierce <marshall@mpierce.org>"
+      ],
+      "repository": "https://github.com/marshallpierce/rust-base64",
+      "source": "https://crates.io/crates/base64/0.22.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "base64ct",
+      "version": "1.8.3",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/formats",
+      "source": "https://crates.io/crates/base64ct/1.8.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "block-buffer",
+      "version": "0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/utils",
+      "source": "https://crates.io/crates/block-buffer/0.10.4",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "block-buffer",
+      "version": "0.12.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/utils",
+      "source": "https://crates.io/crates/block-buffer/0.12.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "bumpalo",
+      "version": "3.20.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nick Fitzgerald <fitzgen@gmail.com>"
+      ],
+      "repository": "https://github.com/fitzgen/bumpalo",
+      "source": "https://crates.io/crates/bumpalo/3.20.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "cfg-if",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/rust-lang/cfg-if",
+      "source": "https://crates.io/crates/cfg-if/1.0.5",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "const-oid",
+      "version": "0.9.6",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/formats/tree/master/const-oid",
+      "source": "https://crates.io/crates/const-oid/0.9.6",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "cpufeatures",
+      "version": "0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/utils",
+      "source": "https://crates.io/crates/cpufeatures/0.2.17",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "cpufeatures",
+      "version": "0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/utils",
+      "source": "https://crates.io/crates/cpufeatures/0.3.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "crate-git-revision",
+      "version": "0.0.6",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/crate-git-revision",
+      "source": "https://crates.io/crates/crate-git-revision/0.0.6",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "crate-git-revision",
+      "version": "0.0.9",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/crate-git-revision",
+      "source": "https://crates.io/crates/crate-git-revision/0.0.9",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "crypto-bigint",
+      "version": "0.5.5",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/crypto-bigint",
+      "source": "https://crates.io/crates/crypto-bigint/0.5.5",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "crypto-common",
+      "version": "0.1.6",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/traits",
+      "source": "https://crates.io/crates/crypto-common/0.1.6",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "crypto-common",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/traits",
+      "source": "https://crates.io/crates/crypto-common/0.2.2",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "curve25519-dalek",
+      "version": "4.1.3",
+      "license": "BSD-3-Clause",
+      "authors": [
+        "Isis Lovecruft <isis@patternsinthevoid.net>",
+        "Henry de Valence <hdevalence@hdevalence.ca>"
+      ],
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
+      "source": "https://crates.io/crates/curve25519-dalek/4.1.3",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "curve25519-dalek",
+      "version": "5.0.0",
+      "license": "BSD-3-Clause",
+      "authors": [
+        "Isis Lovecruft <isis@patternsinthevoid.net>",
+        "Henry de Valence <hdevalence@hdevalence.ca>"
+      ],
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek",
+      "source": "https://crates.io/crates/curve25519-dalek/5.0.0",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "curve25519-dalek-derive",
+      "version": "0.1.1",
+      "license": "MIT/Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek",
+      "source": "https://crates.io/crates/curve25519-dalek-derive/0.1.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "data-encoding",
+      "version": "2.11.1",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/ia0/data-encoding",
+      "source": "https://crates.io/crates/data-encoding/2.11.1",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "der",
+      "version": "0.7.10",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/formats/tree/master/der",
+      "source": "https://crates.io/crates/der/0.7.10",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "digest",
+      "version": "0.10.7",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/traits",
+      "source": "https://crates.io/crates/digest/0.10.7",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "digest",
+      "version": "0.11.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/traits",
+      "source": "https://crates.io/crates/digest/0.11.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "downcast-rs",
+      "version": "1.2.1",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Ashish Myles <marcianx@gmail.com>",
+        "Runji Wang <wangrunji0408@163.com>"
+      ],
+      "repository": "https://github.com/marcianx/downcast-rs",
+      "source": "https://crates.io/crates/downcast-rs/1.2.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ecdsa",
+      "version": "0.16.9",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/signatures/tree/master/ecdsa",
+      "source": "https://crates.io/crates/ecdsa/0.16.9",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ed25519",
+      "version": "2.2.3",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/signatures/tree/master/ed25519",
+      "source": "https://crates.io/crates/ed25519/2.2.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ed25519-dalek",
+      "version": "2.2.0",
+      "license": "BSD-3-Clause",
+      "authors": [
+        "isis lovecruft <isis@patternsinthevoid.net>",
+        "Tony Arcieri <bascule@gmail.com>",
+        "Michael Rosenberg <michael@mrosenberg.pub>"
+      ],
+      "repository": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek",
+      "source": "https://crates.io/crates/ed25519-dalek/2.2.0",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "educe",
+      "version": "0.6.0",
+      "license": "MIT",
+      "authors": [
+        "Magic Len <len@magiclen.org>"
+      ],
+      "repository": "https://github.com/magiclen/educe",
+      "source": "https://crates.io/crates/educe/0.6.0",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "either",
+      "version": "1.19.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rayon-rs/either",
+      "source": "https://crates.io/crates/either/1.19.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "elliptic-curve",
+      "version": "0.13.8",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/traits/tree/master/elliptic-curve",
+      "source": "https://crates.io/crates/elliptic-curve/0.13.8",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "enum-ordinalize",
+      "version": "4.4.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/magiclen/enum-ordinalize",
+      "source": "https://crates.io/crates/enum-ordinalize/4.4.2",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "enum-ordinalize-derive",
+      "version": "4.4.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/magiclen/enum-ordinalize",
+      "source": "https://crates.io/crates/enum-ordinalize-derive/4.4.2",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "equivalent",
+      "version": "1.0.2",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/indexmap-rs/equivalent",
+      "source": "https://crates.io/crates/equivalent/1.0.2",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "escape-bytes",
+      "version": "0.1.1",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/escape-bytes",
+      "source": "https://crates.io/crates/escape-bytes/0.1.1",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "ethnum",
+      "version": "1.5.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nicholas Rodrigues Lordello <nlordell@gmail.com>"
+      ],
+      "repository": "https://github.com/nlordell/ethnum-rs",
+      "source": "https://crates.io/crates/ethnum/1.5.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ff",
+      "version": "0.13.1",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Sean Bowe <ewillbefull@gmail.com>",
+        "Jack Grigg <thestr4d@gmail.com>"
+      ],
+      "repository": "https://github.com/zkcrypto/ff",
+      "source": "https://crates.io/crates/ff/0.13.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "fiat-crypto",
+      "version": "0.2.9",
+      "license": "MIT OR Apache-2.0 OR BSD-1-Clause",
+      "authors": [
+        "Fiat Crypto library authors <jgross@mit.edu>"
+      ],
+      "repository": "https://github.com/mit-plv/fiat-crypto",
+      "source": "https://crates.io/crates/fiat-crypto/0.2.9",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "COPYRIGHT",
+        "LICENSE-MIT",
+        "LICENSE-BSD-1"
+      ]
+    },
+    {
+      "crate": "fiat-crypto",
+      "version": "0.3.0",
+      "license": "MIT OR Apache-2.0 OR BSD-1-Clause",
+      "authors": [
+        "Fiat Crypto library authors <jgross@mit.edu>"
+      ],
+      "repository": "https://github.com/mit-plv/fiat-crypto",
+      "source": "https://crates.io/crates/fiat-crypto/0.3.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "COPYRIGHT",
+        "LICENSE-MIT",
+        "LICENSE-BSD-1"
+      ]
+    },
+    {
+      "crate": "fnv",
+      "version": "1.0.7",
+      "license": "Apache-2.0 / MIT",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/servo/rust-fnv",
+      "source": "https://crates.io/crates/fnv/1.0.7",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "futures-core",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "https://crates.io/crates/futures-core/0.3.34",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "futures-task",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "https://crates.io/crates/futures-task/0.3.34",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "futures-util",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "https://crates.io/crates/futures-util/0.3.34",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "generic-array",
+      "version": "0.14.9",
+      "license": "MIT",
+      "authors": [
+        "Bart\u0142omiej Kami\u0144ski <fizyk20@gmail.com>",
+        "Aaron Trent <novacrazy@gmail.com>"
+      ],
+      "repository": "https://github.com/fizyk20/generic-array.git",
+      "source": "https://crates.io/crates/generic-array/0.14.9",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "getrandom",
+      "version": "0.2.17",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rand Project Developers"
+      ],
+      "repository": "https://github.com/rust-random/getrandom",
+      "source": "https://crates.io/crates/getrandom/0.2.17",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "group",
+      "version": "0.13.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Sean Bowe <ewillbefull@gmail.com>",
+        "Jack Grigg <jack@z.cash>"
+      ],
+      "repository": "https://github.com/zkcrypto/group",
+      "source": "https://crates.io/crates/group/0.13.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "COPYRIGHT",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "hashbrown",
+      "version": "0.15.5",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Amanieu d'Antras <amanieu@gmail.com>"
+      ],
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "source": "https://crates.io/crates/hashbrown/0.15.5",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "hashbrown",
+      "version": "0.17.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "source": "https://crates.io/crates/hashbrown/0.17.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "hex",
+      "version": "0.4.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "KokaKiwi <kokakiwi@kokakiwi.net>"
+      ],
+      "repository": "https://github.com/KokaKiwi/rust-hex",
+      "source": "https://crates.io/crates/hex/0.4.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "hex-literal",
+      "version": "0.4.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/utils",
+      "source": "https://crates.io/crates/hex-literal/0.4.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "hmac",
+      "version": "0.12.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/MACs",
+      "source": "https://crates.io/crates/hmac/0.12.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "hybrid-array",
+      "version": "0.4.15",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/hybrid-array",
+      "source": "https://crates.io/crates/hybrid-array/0.4.15",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "indexmap",
+      "version": "2.14.2",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/indexmap-rs/indexmap",
+      "source": "https://crates.io/crates/indexmap/2.14.2",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "indexmap-nostd",
+      "version": "0.4.0",
+      "license": "Apache-2.0",
+      "authors": [
+        "Robin Freyler <robin.freyler@gmail.com>"
+      ],
+      "repository": "https://github.com/robbepop/indexmap-nostd",
+      "source": "https://crates.io/crates/indexmap-nostd/0.4.0",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "itertools",
+      "version": "0.13.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "bluss"
+      ],
+      "repository": "https://github.com/rust-itertools/itertools",
+      "source": "https://crates.io/crates/itertools/0.13.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "itoa",
+      "version": "1.0.18",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/itoa",
+      "source": "https://crates.io/crates/itoa/1.0.18",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "js-sys",
+      "version": "0.3.106",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The wasm-bindgen Developers"
+      ],
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys",
+      "source": "https://crates.io/crates/js-sys/0.3.106",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "k256",
+      "version": "0.13.4",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/elliptic-curves/tree/master/k256",
+      "source": "https://crates.io/crates/k256/0.13.4",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "keccak",
+      "version": "0.1.6",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/sponges/tree/master/keccak",
+      "source": "https://crates.io/crates/keccak/0.1.6",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "libc",
+      "version": "0.2.190",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/libc",
+      "source": "https://crates.io/crates/libc/0.2.190",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "libm",
+      "version": "0.2.16",
+      "license": "MIT",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>",
+        "Amanieu d'Antras <amanieu@gmail.com>",
+        "Jorge Aparicio <japaricious@gmail.com>",
+        "Trevor Gross <tg@trevorgross.com>"
+      ],
+      "repository": "https://github.com/rust-lang/compiler-builtins",
+      "source": "https://crates.io/crates/libm/0.2.16",
+      "licenseFiles": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "crate": "memchr",
+      "version": "2.8.3",
+      "license": "Unlicense OR MIT",
+      "authors": [
+        "Andrew Gallant <jamslam@gmail.com>",
+        "bluss"
+      ],
+      "repository": "https://github.com/BurntSushi/memchr",
+      "source": "https://crates.io/crates/memchr/2.8.3",
+      "licenseFiles": [
+        "COPYING",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "num-bigint",
+      "version": "0.4.8",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-num/num-bigint",
+      "source": "https://crates.io/crates/num-bigint/0.4.8",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "num-derive",
+      "version": "0.4.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-num/num-derive",
+      "source": "https://crates.io/crates/num-derive/0.4.2",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "num-integer",
+      "version": "0.1.47",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-num/num-integer",
+      "source": "https://crates.io/crates/num-integer/0.1.47",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "num-traits",
+      "version": "0.2.19",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-num/num-traits",
+      "source": "https://crates.io/crates/num-traits/0.2.19",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "once_cell",
+      "version": "1.21.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Aleksey Kladov <aleksey.kladov@gmail.com>"
+      ],
+      "repository": "https://github.com/matklad/once_cell",
+      "source": "https://crates.io/crates/once_cell/1.21.4",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "p256",
+      "version": "0.13.2",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/elliptic-curves/tree/master/p256",
+      "source": "https://crates.io/crates/p256/0.13.2",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "paste",
+      "version": "1.0.15",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/paste",
+      "source": "https://crates.io/crates/paste/1.0.15",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "pin-project-lite",
+      "version": "0.2.17",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/taiki-e/pin-project-lite",
+      "source": "https://crates.io/crates/pin-project-lite/0.2.17",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "pkcs8",
+      "version": "0.10.2",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/formats/tree/master/pkcs8",
+      "source": "https://crates.io/crates/pkcs8/0.10.2",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "ppv-lite86",
+      "version": "0.2.21",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The CryptoCorrosion Contributors"
+      ],
+      "repository": "https://github.com/cryptocorrosion/cryptocorrosion",
+      "source": "https://crates.io/crates/ppv-lite86/0.2.21",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "primeorder",
+      "version": "0.13.6",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/elliptic-curves/tree/master/primeorder",
+      "source": "https://crates.io/crates/primeorder/0.13.6",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "proc-macro2",
+      "version": "1.0.107",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>",
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/dtolnay/proc-macro2",
+      "source": "https://crates.io/crates/proc-macro2/1.0.107",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "quote",
+      "version": "1.0.47",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/quote",
+      "source": "https://crates.io/crates/quote/1.0.47",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "rand",
+      "version": "0.8.8",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rand Project Developers",
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-random/rand",
+      "source": "https://crates.io/crates/rand/0.8.8",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "COPYRIGHT",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "rand_chacha",
+      "version": "0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rand Project Developers",
+        "The Rust Project Developers",
+        "The CryptoCorrosion Contributors"
+      ],
+      "repository": "https://github.com/rust-random/rand",
+      "source": "https://crates.io/crates/rand_chacha/0.3.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "COPYRIGHT",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "rand_core",
+      "version": "0.6.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rand Project Developers",
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-random/rand",
+      "source": "https://crates.io/crates/rand_core/0.6.4",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "COPYRIGHT",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "rfc6979",
+      "version": "0.4.0",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/signatures/tree/master/rfc6979",
+      "source": "https://crates.io/crates/rfc6979/0.4.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "rustc_version",
+      "version": "0.4.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/djc/rustc-version-rs",
+      "source": "https://crates.io/crates/rustc_version/0.4.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "rustversion",
+      "version": "1.0.23",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/rustversion",
+      "source": "https://crates.io/crates/rustversion/1.0.23",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "sec1",
+      "version": "0.7.3",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/formats/tree/master/sec1",
+      "source": "https://crates.io/crates/sec1/0.7.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "semver",
+      "version": "1.0.28",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/semver",
+      "source": "https://crates.io/crates/semver/1.0.28",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "serde",
+      "version": "1.0.229",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/serde-rs/serde",
+      "source": "https://crates.io/crates/serde/1.0.229",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "serde_core",
+      "version": "1.0.229",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/serde-rs/serde",
+      "source": "https://crates.io/crates/serde_core/1.0.229",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "serde_derive",
+      "version": "1.0.229",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/serde-rs/serde",
+      "source": "https://crates.io/crates/serde_derive/1.0.229",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "serde_json",
+      "version": "1.0.150",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/serde-rs/json",
+      "source": "https://crates.io/crates/serde_json/1.0.150",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "sha2",
+      "version": "0.10.9",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/hashes",
+      "source": "https://crates.io/crates/sha2/0.10.9",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "sha3",
+      "version": "0.10.9",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/hashes",
+      "source": "https://crates.io/crates/sha3/0.10.9",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "signature",
+      "version": "2.2.0",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/traits/tree/master/signature",
+      "source": "https://crates.io/crates/signature/2.2.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "slab",
+      "version": "0.4.12",
+      "license": "MIT",
+      "authors": [
+        "Carl Lerche <me@carllerche.com>"
+      ],
+      "repository": "https://github.com/tokio-rs/slab",
+      "source": "https://crates.io/crates/slab/0.4.12",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "smallvec",
+      "version": "1.16.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/servo/rust-smallvec",
+      "source": "https://crates.io/crates/smallvec/1.16.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "soroban-builtin-sdk-macros",
+      "version": "28.0.2",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/rs-soroban-env",
+      "source": "https://crates.io/crates/soroban-builtin-sdk-macros/28.0.2",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/stellar/rs-soroban-env/5061e9c40ce6fc74ade9b9b3b49465b0cf7fdccb/LICENSE",
+          "sha256": "1d8e79dfd4c7a8702e6fa49e45a2f1b4b553a9507b29b2dc14d3656b7c47862f",
+          "bytes": 11361
+        }
+      ]
+    },
+    {
+      "crate": "soroban-env-common",
+      "version": "28.0.2",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/rs-soroban-env",
+      "source": "https://crates.io/crates/soroban-env-common/28.0.2",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/stellar/rs-soroban-env/5061e9c40ce6fc74ade9b9b3b49465b0cf7fdccb/LICENSE",
+          "sha256": "1d8e79dfd4c7a8702e6fa49e45a2f1b4b553a9507b29b2dc14d3656b7c47862f",
+          "bytes": 11361
+        }
+      ]
+    },
+    {
+      "crate": "soroban-env-host",
+      "version": "28.0.2",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/rs-soroban-env",
+      "source": "https://crates.io/crates/soroban-env-host/28.0.2",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/stellar/rs-soroban-env/5061e9c40ce6fc74ade9b9b3b49465b0cf7fdccb/LICENSE",
+          "sha256": "1d8e79dfd4c7a8702e6fa49e45a2f1b4b553a9507b29b2dc14d3656b7c47862f",
+          "bytes": 11361
+        }
+      ]
+    },
+    {
+      "crate": "soroban-env-macros",
+      "version": "28.0.2",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/rs-soroban-env",
+      "source": "https://crates.io/crates/soroban-env-macros/28.0.2",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/stellar/rs-soroban-env/5061e9c40ce6fc74ade9b9b3b49465b0cf7fdccb/LICENSE",
+          "sha256": "1d8e79dfd4c7a8702e6fa49e45a2f1b4b553a9507b29b2dc14d3656b7c47862f",
+          "bytes": 11361
+        }
+      ]
+    },
+    {
+      "crate": "soroban-simulation",
+      "version": "28.0.2",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/rs-soroban-env",
+      "source": "https://crates.io/crates/soroban-simulation/28.0.2",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/stellar/rs-soroban-env/5061e9c40ce6fc74ade9b9b3b49465b0cf7fdccb/LICENSE",
+          "sha256": "1d8e79dfd4c7a8702e6fa49e45a2f1b4b553a9507b29b2dc14d3656b7c47862f",
+          "bytes": 11361
+        }
+      ]
+    },
+    {
+      "crate": "soroban-wasmi",
+      "version": "0.31.1-soroban.20.0.1",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/wasmi",
+      "source": "https://crates.io/crates/soroban-wasmi/0.31.1-soroban.20.0.1",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/stellar/wasmi/0ed3f3dee30dc41ebe21972399e0a73a41944aa0/LICENSE-APACHE",
+          "sha256": "3d118918fc831c13ea55d6a92f80a4c5ee06cd45fb8ca64ba6e87212f8641cef",
+          "bytes": 10848
+        },
+        {
+          "url": "https://raw.githubusercontent.com/stellar/wasmi/0ed3f3dee30dc41ebe21972399e0a73a41944aa0/LICENSE-MIT",
+          "sha256": "aad39b911044a685b258fe50edb168596ad7172c225fdb8229f9f853eeed45ca",
+          "bytes": 1068
+        }
+      ]
+    },
+    {
+      "crate": "spin",
+      "version": "0.9.9",
+      "license": "MIT",
+      "authors": [
+        "Mathijs van de Nes <git@mathijs.vd-nes.nl>",
+        "John Ericson <git@JohnEricson.me>",
+        "Joshua Barretto <joshua.s.barretto@gmail.com>"
+      ],
+      "repository": "https://github.com/mvdnes/spin-rs.git",
+      "source": "https://crates.io/crates/spin/0.9.9",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "spki",
+      "version": "0.7.3",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "RustCrypto Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/formats/tree/master/spki",
+      "source": "https://crates.io/crates/spki/0.7.3",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "static_assertions",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nikolai Vazquez"
+      ],
+      "repository": "https://github.com/nvzqz/static-assertions-rs",
+      "source": "https://crates.io/crates/static_assertions/1.1.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "stellar-strkey",
+      "version": "0.0.13",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/rs-stellar-strkey",
+      "source": "https://crates.io/crates/stellar-strkey/0.0.13",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "stellar-xdr",
+      "version": "28.0.0",
+      "license": "Apache-2.0",
+      "authors": [
+        "Stellar Development Foundation <info@stellar.org>"
+      ],
+      "repository": "https://github.com/stellar/rs-stellar-xdr",
+      "source": "https://crates.io/crates/stellar-xdr/28.0.0",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "subtle",
+      "version": "2.6.1",
+      "license": "BSD-3-Clause",
+      "authors": [
+        "Isis Lovecruft <isis@patternsinthevoid.net>",
+        "Henry de Valence <hdevalence@hdevalence.ca>"
+      ],
+      "repository": "https://github.com/dalek-cryptography/subtle",
+      "source": "https://crates.io/crates/subtle/2.6.1",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "syn",
+      "version": "2.0.119",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/syn",
+      "source": "https://crates.io/crates/syn/2.0.119",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "syn",
+      "version": "3.0.9",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/syn",
+      "source": "https://crates.io/crates/syn/3.0.9",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "thiserror",
+      "version": "1.0.69",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/thiserror",
+      "source": "https://crates.io/crates/thiserror/1.0.69",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "thiserror-impl",
+      "version": "1.0.69",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/thiserror",
+      "source": "https://crates.io/crates/thiserror-impl/1.0.69",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "typenum",
+      "version": "1.20.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/paholg/typenum",
+      "source": "https://crates.io/crates/typenum/1.20.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "unicode-ident",
+      "version": "1.0.27",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/unicode-ident",
+      "source": "https://crates.io/crates/unicode-ident/1.0.27",
+      "licenseFiles": [
+        "LICENSE-UNICODE",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "version_check",
+      "version": "0.9.5",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Sergio Benitez <sb@sergio.bz>"
+      ],
+      "repository": "https://github.com/SergioBenitez/version_check",
+      "source": "https://crates.io/crates/version_check/0.9.5",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "wasi",
+      "version": "0.11.1+wasi-snapshot-preview1",
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "authors": [
+        "The Cranelift Project Developers"
+      ],
+      "repository": "https://github.com/bytecodealliance/wasi",
+      "source": "https://crates.io/crates/wasi/0.11.1+wasi-snapshot-preview1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "wasm-bindgen",
+      "version": "0.2.129",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The wasm-bindgen Developers"
+      ],
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+      "source": "https://crates.io/crates/wasm-bindgen/0.2.129",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "wasm-bindgen-macro",
+      "version": "0.2.129",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The wasm-bindgen Developers"
+      ],
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+      "source": "https://crates.io/crates/wasm-bindgen-macro/0.2.129",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "wasm-bindgen-macro-support",
+      "version": "0.2.129",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The wasm-bindgen Developers"
+      ],
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+      "source": "https://crates.io/crates/wasm-bindgen-macro-support/0.2.129",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "wasm-bindgen-shared",
+      "version": "0.2.129",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The wasm-bindgen Developers"
+      ],
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+      "source": "https://crates.io/crates/wasm-bindgen-shared/0.2.129",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "wasmi_arena",
+      "version": "0.4.1",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Parity Technologies <admin@parity.io>",
+        "Robin Freyler <robin.freyler@gmail.com>"
+      ],
+      "repository": "https://github.com/paritytech/wasmi",
+      "source": "https://crates.io/crates/wasmi_arena/0.4.1",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/paritytech/wasmi/3fd0cc2b2d7b7a55142e6a6cffffbe4212ed00ae/LICENSE-APACHE",
+          "sha256": "3d118918fc831c13ea55d6a92f80a4c5ee06cd45fb8ca64ba6e87212f8641cef",
+          "bytes": 10848
+        },
+        {
+          "url": "https://raw.githubusercontent.com/paritytech/wasmi/3fd0cc2b2d7b7a55142e6a6cffffbe4212ed00ae/LICENSE-MIT",
+          "sha256": "aad39b911044a685b258fe50edb168596ad7172c225fdb8229f9f853eeed45ca",
+          "bytes": 1068
+        }
+      ]
+    },
+    {
+      "crate": "wasmi_core",
+      "version": "0.13.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Parity Technologies <admin@parity.io>",
+        "Robin Freyler <robin.freyler@gmail.com>"
+      ],
+      "repository": "https://github.com/paritytech/wasmi",
+      "source": "https://crates.io/crates/wasmi_core/0.13.0",
+      "licenseFiles": [],
+      "sourceLicenseFiles": [
+        {
+          "url": "https://raw.githubusercontent.com/paritytech/wasmi/983ef37b3e2acf38a898e191c9bbbd2bc2c05da7/LICENSE-APACHE",
+          "sha256": "3d118918fc831c13ea55d6a92f80a4c5ee06cd45fb8ca64ba6e87212f8641cef",
+          "bytes": 10848
+        },
+        {
+          "url": "https://raw.githubusercontent.com/paritytech/wasmi/983ef37b3e2acf38a898e191c9bbbd2bc2c05da7/LICENSE-MIT",
+          "sha256": "aad39b911044a685b258fe50edb168596ad7172c225fdb8229f9f853eeed45ca",
+          "bytes": 1068
+        }
+      ]
+    },
+    {
+      "crate": "wasmparser",
+      "version": "0.116.1",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "authors": [
+        "Yury Delendik <ydelendik@mozilla.com>"
+      ],
+      "repository": "https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wasmparser",
+      "source": "https://crates.io/crates/wasmparser/0.116.1",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "wasmparser-nostd",
+      "version": "0.100.2",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "authors": [
+        "Yury Delendik <ydelendik@mozilla.com>"
+      ],
+      "repository": "https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wasmparser",
+      "source": "https://crates.io/crates/wasmparser-nostd/0.100.2",
+      "licenseFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "crate": "zerocopy",
+      "version": "0.8.62",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/google/zerocopy",
+      "source": "https://crates.io/crates/zerocopy/0.8.62",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-BSD",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "zerocopy-derive",
+      "version": "0.8.62",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/google/zerocopy",
+      "source": "https://crates.io/crates/zerocopy-derive/0.8.62",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-BSD",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "zeroize",
+      "version": "1.9.1",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "The RustCrypto Project Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/utils",
+      "source": "https://crates.io/crates/zeroize/1.9.1",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "zeroize_derive",
+      "version": "1.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "The RustCrypto Project Developers"
+      ],
+      "repository": "https://github.com/RustCrypto/utils",
+      "source": "https://crates.io/crates/zeroize_derive/1.5.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ]
+    },
+    {
+      "crate": "zmij",
+      "version": "1.0.23",
+      "license": "MIT",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/zmij",
+      "source": "https://crates.io/crates/zmij/1.0.23",
+      "licenseFiles": [
+        "LICENSE-MIT"
+      ]
+    }
+  ]
+}

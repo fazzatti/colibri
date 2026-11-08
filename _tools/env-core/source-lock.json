@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/stellar/stellar-core",
+  "tag": "v29.0.0",
+  "commit": "a9d72b0cac3a89ebbcf926af449ac73089e0f8f7",
+  "protocol": 29,
+  "rpcVersion": "v29.0.1",
+  "embeddedHost": {
+    "version": "29.0.0",
+    "submodule": "src/rust/soroban/p29",
+    "revision": "a721944b5a4ea830a4bf5c2dbb8dbe8c1e1354c5",
+    "note": "The stock Core release host pin differs from the portable host29.0.1 profile. Do not silently equate their dependency graphs."
+  },
+  "buildRequirements": {
+    "rustToolchain": "1.95.0",
+    "cxxbridgeCmd": "1.0.68",
+    "minimumBison": "3.0.4",
+    "minimumBisonSource": "src/util/xdrquery/XDRQueryParser.yy:5",
+    "cargoLockPolicy": "Stock non-fastdev build enforces each host Cargo.lock and expected dependency tree separately."
+  },
+  "qualification": "Pinned source locally built and startup/read/dispose checked on protocols28/29. No executable is bundled or fully transaction-qualified; see build-receipt.json.",
+  "configureArgs": [
+    "--disable-postgres",
+    "--disable-tests"
+  ],
+  "submodules": {
+    "lib/asio": "c465349fa5cd91a64bb369f5131ceacab2c0c1c3",
+    "lib/cereal": "ebef1e929807629befafbb2918ea1a08c7194554",
+    "lib/fmt": "407c905e45ad75fc29bf0f9bb7c5c2fd3475976f",
+    "lib/gperftools": "6ed73507dd3970a123e267a50b3ee73392e3b053",
+    "lib/libmedida": "2bf1afac2911c9aca9d1ba06e3d883fa150c9baf",
+    "lib/libsodium": "71d227cf8e4644393a3322f36050f7afdfddc498",
+    "lib/spdlog": "79524ddd08a4ec981b7fea76afd08ee05f83755d",
+    "lib/tracy": "29d05d1a33115bc451cad068225c96aa5ad7051d",
+    "lib/xdrpp": "a29a1703699ad2b6cb4b28538d6ed4173eacdb60",
+    "src/protocol-curr/xdr": "9c9c145953e80990d6ff1ae3a6a973a0ce6d0694",
+    "src/rust/soroban/p21": "7eeddd897cfb0f700f938b0c8d6f0541150d1fcb",
+    "src/rust/soroban/p22": "1cd8b8dca9aeeca9ce45b129cd923992b32dc258",
+    "src/rust/soroban/p23": "688bc34e6cd15c71742139e625268c7f30f55a92",
+    "src/rust/soroban/p24": "a37eeda815e626f416eff13f2eacb32a8b0c3729",
+    "src/rust/soroban/p25": "6323c1fc03ecb9f53b7c1e42fd62c1bbd3aebc2c",
+    "src/rust/soroban/p26": "b351f88a468d3b9e1d6de53d5b0ca585f6b7dadb",
+    "src/rust/soroban/p27": "b03d2563f3a08d51095a19bdbb6d90364b8ce04a",
+    "src/rust/soroban/p28": "ba37ea5f76a10710835992fb90f9ec7a14eca499",
+    "src/rust/soroban/p29": "a721944b5a4ea830a4bf5c2dbb8dbe8c1e1354c5"
+  },
+  "sources": [
+    "https://github.com/stellar/stellar-core/releases/tag/v29.0.0",
+    "https://api.github.com/repos/stellar/stellar-core/git/trees/v29.0.0?recursive=1",
+    "https://raw.githubusercontent.com/stellar/stellar-core/v29.0.0/INSTALL.md"
+  ],
+  "overlayRuntime": {
+    "declaration": "colibri-overlay-v1",
+    "patch": "overlay-v1.patch",
+    "sha256": "7a0c83d061f81b38d667df12fe14e25b7a5fa018efb295e79d8171e5a3737675",
+    "requires": "Apply standalone-v1.patch first to the pinned original source; qualify the resulting exact executable and embedded host graph separately.",
+    "qualification": "Local macOS arm64 source integration: P28/P29 signed Classic apply, SAC creation and TTL storage, exact physical restore/forks, validator/reader application barriers and failure guards. Full external RPC and Linux qualification remain separate."
+  }
+}

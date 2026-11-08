@@ -55,7 +55,8 @@ export const BurnEventSchema: EventSchema<
  * }
  */
 export class BurnEvent extends EventTemplate<typeof BurnEventSchema> {
-  static override schema = BurnEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof BurnEventSchema = BurnEventSchema;
 
   /** The address from which tokens were burned. */
   get from(): string {

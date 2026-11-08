@@ -3,6 +3,7 @@ import {
   assertEquals,
   assertInstanceOf,
   assertNotStrictEquals,
+  assertStrictEquals,
 } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { Buffer } from "node:buffer";
@@ -54,6 +55,16 @@ describe("ChannelAccounts helpers", () => {
     const resolvedRpc = resolveRpc({ networkConfig });
     assertInstanceOf(resolvedRpc, Server);
     assertNotStrictEquals(resolvedRpc, providedRpc);
+
+    const bound = NetworkConfig.CustomNet({
+      networkPassphrase: "channel fixture",
+      rpcConnection: { server: resolvedRpc, identity: "channel-world" },
+    });
+    assertStrictEquals(resolveRpc({ networkConfig: bound }), resolvedRpc);
+    assertStrictEquals(
+      resolveRpc({ networkConfig: bound, rpc: providedRpc }),
+      providedRpc,
+    );
   });
 
   it("creates a fresh channel account paired with its master signer", () => {

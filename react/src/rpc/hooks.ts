@@ -16,15 +16,16 @@ import { ReactInvalidConfigError } from "@/errors/index.ts";
 export function useRpc(): Server {
   const { network } = useColibriConfig();
   return useMemo(() => {
+    if (network.rpcConnection) return network.rpcConnection.server;
     if (!network.rpcUrl) {
       throw new ReactInvalidConfigError(
-        "Configure an RPC URL to use RPC hooks",
+        "Configure an RPC URL or bound connection to use RPC hooks",
       );
     }
     return new Server(network.rpcUrl, {
       allowHttp: network.allowHttp ?? false,
     });
-  }, [network.rpcUrl, network.allowHttp]);
+  }, [network.rpcConnection, network.rpcUrl, network.allowHttp]);
 }
 /** Latest observed ledger; polling is opt-in through refetchInterval. */
 export function useLatestLedger(

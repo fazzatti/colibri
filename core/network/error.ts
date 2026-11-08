@@ -39,6 +39,7 @@ export abstract class NetworkError<
 export enum Code {
   PROPERTY_NOT_SET = "NET_001",
   PROPERTY_ALREADY_SET = "NET_002",
+  INVALID_RPC_CONNECTION = "NET_003",
 }
 
 export class PROPERTY_NOT_SET extends NetworkError<Code> {
@@ -66,7 +67,22 @@ export class PROPERTY_ALREADY_SET extends NetworkError<Code> {
   }
 }
 
+/** A bound RPC connection requires a native client and a nonempty identity. */
+export class INVALID_RPC_CONNECTION extends NetworkError<Code> {
+  /** Reports an invalid connection descriptor without retaining the client. */
+  constructor() {
+    super({
+      code: Code.INVALID_RPC_CONNECTION,
+      message: "Invalid bound RPC connection",
+      details:
+        "Provide a native SDK Server and a nonempty runtime cache identity.",
+      data: null,
+    });
+  }
+}
+
 export const ERROR_NET = {
   ["NET_001" as Code.PROPERTY_NOT_SET]: PROPERTY_NOT_SET,
   ["NET_002" as Code.PROPERTY_ALREADY_SET]: PROPERTY_ALREADY_SET,
+  ["NET_003" as Code.INVALID_RPC_CONNECTION]: INVALID_RPC_CONNECTION,
 };

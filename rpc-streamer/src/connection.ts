@@ -23,10 +23,13 @@ export function resolveLiveRpc(config: StreamerRpcConfig): Server {
     );
   }
   if (config.rpc) return config.rpc;
+  if (config.networkConfig?.rpcConnection) {
+    return config.networkConfig.rpcConnection.server;
+  }
   const url = config.rpcUrl ?? config.networkConfig?.rpcUrl;
   if (!url) {
     throw new RPCStreamerMissingLiveRpcUrlError(
-      "The selected network must contain an RPC URL.",
+      "The selected network must contain an RPC URL or bound connection.",
     );
   }
   try {

@@ -91,7 +91,7 @@ export class NativeLiquidityPool {
     }
     this.networkConfig = networkConfig;
     try {
-      this.rpc = rpc ??
+      this.rpc = rpc ?? networkConfig.rpcConnection?.server ??
         new Server(networkConfig.rpcUrl!, {
           allowHttp: networkConfig.allowHttp,
         });

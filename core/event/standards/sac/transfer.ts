@@ -59,7 +59,8 @@ export const TransferEventSchema: EventSchema<
  * }
  */
 export class TransferEvent extends EventTemplate<typeof TransferEventSchema> {
-  static override schema = TransferEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof TransferEventSchema = TransferEventSchema;
 
   /**
    * Checks if an event matches the SAC TransferEvent schema.

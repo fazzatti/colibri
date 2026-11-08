@@ -51,7 +51,8 @@ export const BurnEventSchema: EventSchema<
  * const filter = BurnEvent.toTopicFilter({ from: "G..." });
  */
 export class BurnEvent extends EventTemplate<typeof BurnEventSchema> {
-  static override schema = BurnEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof BurnEventSchema = BurnEventSchema;
 
   /** Checks the topics and both SEP-41 burn data representations. */
   static override is(event: Event): boolean {

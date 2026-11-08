@@ -20,6 +20,13 @@ export const REPOSITORY_CONFIG = `${CONFIG_DIRECTORY}/repository.json`;
 
 export const PACKAGE_ARCHITECTURES: readonly PackageArchitecture[] = [
   {
+    name: "@colibri/test-ledger-engines",
+    root: "test-ledger-engines",
+    config: `${CONFIG_DIRECTORY}/test-ledger-engines.json`,
+    source: "../../../test-ledger-engines/**/*.ts",
+    allowedColibriDependencies: ["@colibri/test-tooling"],
+  },
+  {
     name: "@colibri/react",
     root: "react",
     config: `${CONFIG_DIRECTORY}/react.json`,
@@ -92,7 +99,7 @@ export const PACKAGE_ARCHITECTURES: readonly PackageArchitecture[] = [
     root: "test-tooling",
     config: `${CONFIG_DIRECTORY}/test-tooling.json`,
     source: "../../../test-tooling/**/*.ts",
-    allowedColibriDependencies: [],
+    allowedColibriDependencies: ["@colibri/core"],
   },
   {
     name: "@colibri/contract-bindings",

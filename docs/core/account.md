@@ -1,7 +1,38 @@
 # Account
 
 The Account module provides the `NativeAccount` class for working with Stellar
-accounts.
+accounts. It wraps public identity and an optional signer; constructing one does
+not create or fund an account on a ledger.
+
+`NativeAccount` and account types are available through the focused
+`@colibri/core/accounts` entrypoint and the existing Core root exports. A public
+address alone has no signing authority. `fromPublicKey` and `fromAddress` return
+an account without a signer; attach a caller-supplied signer explicitly when a
+transaction requires one.
+
+This complete example runs offline. It generates a local test signer, wraps its
+public identity, then explicitly configures that same signer:
+
+<!-- deno-check -->
+
+```ts
+import { NativeAccount } from "@colibri/core/accounts";
+import { LocalSigner } from "@colibri/core/signers";
+
+const signer = LocalSigner.generateRandom();
+try {
+  const account = NativeAccount.fromPublicKey(signer.publicKey());
+  console.log(account.address());
+  const signable = account.withMasterSigner(signer);
+  console.log(signable.signer().publicKey());
+} finally {
+  signer.destroy();
+}
+```
+
+`withMasterSigner` configures the same account object. It does not discover a
+secret, change ledger signers or establish on-chain authority. Keep the supplied
+signer's lifecycle explicit; callers own its cleanup.
 
 ## NativeAccount
 

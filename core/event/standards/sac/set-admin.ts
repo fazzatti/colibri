@@ -56,7 +56,8 @@ export const SetAdminEventSchema: EventSchema<
  * }
  */
 export class SetAdminEvent extends EventTemplate<typeof SetAdminEventSchema> {
-  static override schema = SetAdminEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof SetAdminEventSchema = SetAdminEventSchema;
 
   /** The current admin address that authorized the change. */
   get admin(): string {

@@ -4,7 +4,7 @@ Most Core, WebAuth, build-verification, identicon, and plugin failures use
 `ColibriError` or a subclass. **[RPC Streamer](../packages/rpc-streamer.md) and
 Test Tooling have their own `Error` subclasses**
 ([`RPCStreamerError`](../packages/rpc-streamer/recovery.md#error-shapes) and
-[`QuickstartError`](../packages/test-tooling/configuration.md#error-handling)).
+[`QuickstartError`](../packages/test-tooling/quickstart/configuration.md#error-handling)).
 RPC libraries and application callbacks can also throw other values; do not
 assume every caught error has a Colibri shape.
 
@@ -96,5 +96,5 @@ They do not imply that every context has a root-exported constructor.
 
 See [streamer recovery](../packages/rpc-streamer/recovery.md),
 [WebAuth JWT/error handling](../packages/webauth/jwt.md), and
-[Quickstart configuration](../packages/test-tooling/configuration.md) for their
-package-specific boundaries.
+[Quickstart configuration](../packages/test-tooling/quickstart/configuration.md)
+for their package-specific boundaries.

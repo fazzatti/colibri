@@ -1,35 +1,35 @@
 # Test Tooling
 
-`@colibri/test-tooling` provides `StellarTestLedger`, a Docker-backed Stellar
-Quickstart harness. It [starts](test-tooling/quick-start.md),
-[reuses and stops](test-tooling/lifecycle.md) ledger containers for local
-integration workflows.
+`@colibri/test-tooling` helps you run tests against a controlled ledger and
+inspect what happened. Choose an environment for execution, and add recording
+when you need evidence.
 
 ```sh
 deno add jsr:@colibri/test-tooling
 ```
 
-You need a reachable Docker daemon and permission to pull the configured
-Quickstart image. This is host-side tooling, not a browser library.
+API reference:
+[`@colibri/test-tooling`](https://jsr.io/@colibri/test-tooling/doc).
 
-## Guides
+## Features
 
-- [Start a local ledger](test-tooling/quick-start.md)
-- [Images, networks, and services](test-tooling/networks-services.md)
-- [Persistence and container reuse](test-tooling/lifecycle.md)
-- [Docker configuration and logging](test-tooling/configuration.md)
+| Feature    | Start here                                          | Use it when                                                                                                                          |
+| ---------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Env        | [Test contracts in process](test-tooling/env.md)    | You want funded fixtures, actual contract Wasm, ordinary Colibri clients and controlled state without Docker or an external network. |
+| Quickstart | [Start a local ledger](test-tooling/quick-start.md) | You need Stellar Core, RPC and supporting services running together through Docker.                                                  |
+| Recorder   | [Record test evidence](test-tooling/recorder.md)    | You want separate test/transaction outcomes, optional profiling and offline JSON/HTML reports from Deno or Node tests.               |
 
-See the [API and error reference](../reference/README.md) for exact exported
-symbols and complete error contexts.
+The [Env introduction](test-tooling/env.md) starts with an ordinary Colibri
+account, signer and Contract flow. Its advanced guides explain the supported
+transaction model, SDK transport, snapshots and explicit
+[fidelity boundary](test-tooling/env/fidelity.md). A separate
+[native Core provider](test-tooling/env/native-core.md) can run a supplied
+verified executable for canonical application. It is not the portable engine.
 
-## Execution evidence
+[Quickstart](test-tooling/quick-start.md) requires Docker and the selected
+image. The [Recorder](test-tooling/recorder.md) works with either environment or
+your existing tests and does not require Docker itself.
 
-[Record test evidence](test-tooling/recorder.md) covers contract and pipeline
-observation, per-file journals, JSON/HTML artifacts and transaction profiling.
-Use `/recorder/deno` with Deno BDD or `/recorder/node` with Node's native test
-runner. Both share the same recorder settings and artifact/report formats;
-neither requires Docker.
-
-For a custom runner or an existing in-memory report, use
-[programmatic rendering and summaries](test-tooling/recorder.md#render-and-summarize-reports-programmatically)
-through the portable `/recorder/report` entrypoint.
+For older supported protocol profiles, see
+[test-ledger-engines](test-ledger-engines.md). Exact public symbols and error
+contexts are in the [API and error reference](../reference/README.md).

@@ -13,7 +13,8 @@ Deno-first TypeScript projects.
   use [`StellarTestLedger`](../packages/test-tooling.md) from
   [`@colibri/test-tooling`](../packages/test-tooling.md) or the built-in
   [`@colibri/build-verification`](../packages/build-verification.md) runner; the
-  execution recorder needs no Docker
+  [in-process Env](../packages/test-tooling/env.md) and execution recorder need
+  no Docker
 
 ## Installing Packages
 
@@ -30,6 +31,8 @@ deno add jsr:@colibri/build-verification
 deno add jsr:@colibri/identicon
 deno add jsr:@colibri/rpc-streamer
 deno add jsr:@colibri/test-tooling
+# Optional historical profiles for in-process tests
+deno add jsr:@colibri/test-ledger-engines
 deno add jsr:@colibri/plugin-fee-bump
 deno add jsr:@colibri/plugin-channel-accounts
 deno add jsr:@colibri/plugin-sep29
@@ -40,15 +43,16 @@ This will add imports similar to:
 ```json
 {
   "imports": {
-    "@colibri/core": "jsr:@colibri/core@^3.0.1",
-    "@colibri/react": "jsr:@colibri/react@^0.6.0",
-    "@colibri/webauth": "jsr:@colibri/webauth@^3.0.0",
+    "@colibri/core": "jsr:@colibri/core@^3.1.0",
+    "@colibri/react": "jsr:@colibri/react@^0.7.0",
+    "@colibri/webauth": "jsr:@colibri/webauth@^3.1.0",
     "@colibri/build-verification": "jsr:@colibri/build-verification@^0.6.1",
     "@colibri/identicon": "jsr:@colibri/identicon@^3.0.0",
-    "@colibri/rpc-streamer": "jsr:@colibri/rpc-streamer@^3.0.0",
-    "@colibri/test-tooling": "jsr:@colibri/test-tooling@^2.0.1",
+    "@colibri/rpc-streamer": "jsr:@colibri/rpc-streamer@^3.1.0",
+    "@colibri/test-tooling": "jsr:@colibri/test-tooling@^2.1.0",
+    "@colibri/test-ledger-engines": "jsr:@colibri/test-ledger-engines@^0.1.0",
     "@colibri/plugin-fee-bump": "jsr:@colibri/plugin-fee-bump@^3.0.1",
-    "@colibri/plugin-channel-accounts": "jsr:@colibri/plugin-channel-accounts@^3.1.0",
+    "@colibri/plugin-channel-accounts": "jsr:@colibri/plugin-channel-accounts@^3.2.0",
     "@colibri/plugin-sep29": "jsr:@colibri/plugin-sep29@^3.0.1"
   }
 }
@@ -79,9 +83,9 @@ tools need host access and are not browser APIs.
 For Node or a bundler, install JSR packages through the JSR adapter, for example
 `npx jsr add @colibri/core`, and install `@stellar/stellar-sdk` with your
 package manager if you import it directly. Replace the examples'
-`npm:@stellar/stellar-sdk` specifier with `@stellar/stellar-sdk` in that
-environment. Do not copy Deno's `Deno.env`, filesystem, or Docker examples into
-a browser.
+`npm:@stellar/stellar-sdk` specifier or `stellar-sdk` alias with
+`@stellar/stellar-sdk` in that environment. Do not copy Deno's `Deno.env`,
+filesystem, or Docker examples into a browser.
 
 Use Stellar SDK 17.2.1 or later within 17.x for this release. Colibri's
 SDK-facing objects should come from compatible SDK versions throughout your
@@ -120,8 +124,16 @@ immutable matrix/color data.
 
 ### [@colibri/test-tooling](../packages/test-tooling.md)
 
-Docker-backed integration helpers centered on
-[`StellarTestLedger`](../packages/test-tooling.md).
+[In-process contract testing](../packages/test-tooling/env.md), a
+[modeled RPC surface](../packages/test-tooling/env/rpc.md), an optional
+[native Core provider](../packages/test-tooling/env/native-core.md), the
+Docker-backed [`StellarTestLedger`](../packages/test-tooling/quick-start.md),
+and [execution recording](../packages/test-tooling/recorder.md).
+
+### [@colibri/test-ledger-engines](../packages/test-ledger-engines.md)
+
+Optional pinned historical profiles for [Env](../packages/test-tooling/env.md).
+The current profile is already included in the main Test Tooling package.
 
 ### [Plugins](../packages/plugins/README.md)
 
@@ -150,6 +162,20 @@ SDK explicitly:
 ```bash
 deno add npm:@stellar/stellar-sdk@^17.2.1
 ```
+
+Examples importing from `stellar-sdk` use the repository's short Deno alias. Add
+the equivalent entry to your project's `deno.json` import map:
+
+```json
+{
+  "imports": {
+    "stellar-sdk": "npm:@stellar/stellar-sdk@^17.2.1"
+  }
+}
+```
+
+Use one compatible SDK resolution for the application and Colibri so native
+SDK/XDR objects retain their expected identities.
 
 ## Next Steps
 

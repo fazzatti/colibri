@@ -1,11 +1,12 @@
 {
   "name": "@colibri/test-tooling",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "license": "MIT",
   "imports": {
     "@/": "./",
     "dockerode": "npm:dockerode@3.3.3",
-    "@std/testing/bdd": "jsr:@std/testing@^1.0.0/bdd"
+    "@std/testing/bdd": "jsr:@std/testing@^1.0.0/bdd",
+    "@colibri/core": "jsr:@colibri/core@^3.1.0"
   },
   "exports": {
     ".": "./mod.ts",
@@ -13,7 +14,11 @@
     "./recorder/deno": "./recorder/deno/index.ts",
     "./recorder/report": "./recorder/report/index.ts",
     "./recorder/cli": "./recorder/cli/index.ts",
-    "./recorder/node": "./recorder/node/index.ts"
+    "./recorder/node": "./recorder/node/index.ts",
+    "./env": "./env/index.ts",
+    "./env/rpc": "./env/rpc/index.ts",
+    "./env/rpc/node": "./env/rpc/node/index.ts",
+    "./env/core": "./env/core/index.ts"
   },
   "lint": {
     "plugins": [
@@ -26,7 +31,9 @@
       "./**/*.ts",
       "./README.md",
       "./LICENSE",
-      "./deno.json"
+      "./deno.json",
+      "./env/engine/artifacts/*.json",
+      "./env/engine/artifacts/*.txt"
     ],
     "exclude": [
       "./**/*.test.ts",

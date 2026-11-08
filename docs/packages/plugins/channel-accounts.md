@@ -41,6 +41,12 @@ const channels = await ChannelAccounts.open({
 | `rpc`                | Optional explicit RPC client                                                                |
 | `setSponsorAsSigner` | Also add the sponsor as a sponsored signer on each channel                                  |
 
+Channel helpers prefer an explicit `rpc`, then a
+[bound network connection](../../core/network.md#bind-an-existing-rpc-client),
+then the network's RPC URL. Reusing a client does not add backend capabilities:
+opening or closing channels still requires support for the Classic operations
+used by that helper.
+
 When `setSponsorAsSigner` is enabled, the sponsor is added as a signer with
 weight `1` inside the sponsorship block.
 

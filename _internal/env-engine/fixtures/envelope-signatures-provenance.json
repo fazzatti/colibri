@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-10-21T21:29:18.453399+00:00",
+  "purpose": "Independent SDK ordinary and fee-bump signature-base/hash proofs; no transaction-validity/application claim",
+  "generator": "_internal/env-engine/scripts/generate-envelope-signatures.ts",
+  "generatorSha256": "9cce3cd9ef16b0401f587c05a72e9f983914a1c0c21c770439cca8e59e27c222",
+  "fixtureSha256": "7f75532ff50f6f701b42677e334d21b01959947994a4c84429840c7b21f2ecae",
+  "workspaceLockSha256": "88c2b3116813b5ad0f3904ae25ee76cfb42b9fff2f316c35b763a2987993640b",
+  "SDKSpecifier": "npm:@stellar/stellar-sdk@^17.2.1",
+  "resolvedSDK": "17.2.1",
+  "runtime": "Pinned task Deno2.9.6; frozen/cached-only; no network; all identities derived from fixed synthetic test seeds",
+  "coreSourceScope": "Core a9d72b0 SignatureChecker/SignatureUtils and Rust ed25519_verify entrypoint reviewed. These vectors are SDK-derived, not an executed native Core oracle."
+}

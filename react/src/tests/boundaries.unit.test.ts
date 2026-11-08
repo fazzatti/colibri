@@ -1,4 +1,9 @@
-import { assertEquals, assertRejects, assertThrows } from "@std/assert";
+import {
+  assertEquals,
+  assertRejects,
+  assertStrictEquals,
+  assertThrows,
+} from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { stub } from "@std/testing/mock";
 import { createElement } from "react";
@@ -67,6 +72,37 @@ function environment() {
 }
 
 describe("React feature boundaries", () => {
+  it("retains each provider's bound RPC identity without a URL", () => {
+    const servers = [
+      new Server("http://127.0.0.1:1", { allowHttp: true }),
+      new Server("http://127.0.0.1:2", { allowHttp: true }),
+    ];
+    for (const [index, server] of servers.entries()) {
+      const config = createColibriConfig({
+        network: NetworkConfig.CustomNet({
+          networkPassphrase: "shared test passphrase",
+          rpcConnection: { server, identity: `world-${index}` },
+        }),
+      });
+      const Component = () => {
+        assertStrictEquals(useRpc(), server);
+        return createElement("span", null, config.scope);
+      };
+      try {
+        assertEquals(
+          renderToString(createElement(
+            ColibriProvider,
+            { config },
+            createElement(Component),
+          )),
+          `<span>world-${index}</span>`,
+        );
+      } finally {
+        config.destroy();
+      }
+    }
+  });
+
   it("uses HTTPS by default and reports malformed JavaScript trustline inputs before RPC", async () => {
     const config = createColibriConfig({
       network: NetworkConfig.CustomNet({

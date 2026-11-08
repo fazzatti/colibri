@@ -1,0 +1,17 @@
+{
+  "purpose": "Exact synthetic-account C1 quote/apply packet traces; unchanged failing production inputs, no budget padding",
+  "fixtures": [
+    {
+      "file": "cache-quote-p28.bin",
+      "sha256": "696f706f42076f222639f7cf165be8a06df03dd695dca4ca8c3e6450cd976497",
+      "source": "synthetic-cache-quote/cache-quote-p28.bin",
+      "bytes": 9725
+    },
+    {
+      "file": "cache-quote-p29.bin",
+      "sha256": "ca4243a91261d781ab444233d5c3a01853989334db8b4015cf4294819c8f18f0",
+      "source": "synthetic-cache-quote/cache-quote-p29.bin",
+      "bytes": 9725
+    }
+  ]
+}

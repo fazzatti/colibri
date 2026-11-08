@@ -27,7 +27,19 @@ export type * from "@/event/standards/sep41/types.ts";
 /**
  * All SEP-41 events, schemas, and type guards.
  */
-export const SEP41Events = {
+export const SEP41Events: {
+  readonly VERSION: "0.5.2";
+  readonly MintEvent: typeof MintEvent;
+  readonly TransferEvent: typeof TransferEvent;
+  readonly ApproveEvent: typeof ApproveEvent;
+  readonly BurnEvent: typeof BurnEvent;
+  readonly ClawbackEvent: typeof ClawbackEvent;
+  readonly MintEventSchema: typeof MintEventSchema;
+  readonly TransferEventSchema: typeof TransferEventSchema;
+  readonly ApproveEventSchema: typeof ApproveEventSchema;
+  readonly BurnEventSchema: typeof BurnEventSchema;
+  readonly ClawbackEventSchema: typeof ClawbackEventSchema;
+} = {
   /** SEP-41 specification version implemented */
   VERSION: "0.5.2",
   // Events

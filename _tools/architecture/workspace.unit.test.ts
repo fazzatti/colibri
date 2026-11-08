@@ -120,6 +120,7 @@ describe("workspace structure", () => {
       "./webauth",
       "./plugins/*",
       "./test-tooling",
+      "./test-ledger-engines",
       "./react",
     ]);
 
@@ -138,7 +139,8 @@ describe("workspace structure", () => {
       assertEquals(
         manifest.imports?.["@/"],
         architecture.root === "core" ||
-          architecture.root === "test-tooling"
+          architecture.root === "test-tooling" ||
+          architecture.root === "test-ledger-engines"
           ? "./"
           : "./src/",
       );

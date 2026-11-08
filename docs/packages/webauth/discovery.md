@@ -26,6 +26,12 @@ sep10?, sep45? })`, where
 `{ endpoint, contractId }`. Direct configuration means the application is
 responsible for the trustworthiness of that discovery data.
 
+For SEP-45, the configured network may carry a
+[bound native RPC client](../../core/network.md#bind-an-existing-rpc-client).
+WebAuth reuses that server before considering `network.rpcUrl`. This controls
+the Stellar RPC transport only; the anchor's discovery/challenge endpoints and
+the deployed authentication contract remain separate requirements.
+
 Construction accepts `timeout` (30,000 ms by default), `fetch`,
 `submissionFormat` (`json` by default or `form`), and `allowHttp` for deliberate
 local development. The timeout bounds both the HTTP request and consumption of

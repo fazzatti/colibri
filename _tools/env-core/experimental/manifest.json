@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "EXPERIMENTAL_PRIVATE_TOOLING",
+  "protocol": 29,
+  "source": {
+    "repository": "https://github.com/stellar/stellar-core",
+    "revision": "a9d72b0cac3a89ebbcf926af449ac73089e0f8f7",
+    "commandHandlerBeforeSha256": "429221826dd7bf59b2fc49fbc0106a1c11b3147a8e2699a5972e50d2d127db98",
+    "commandHandlerAfterSha256": "4723cd452e1a103ebb68a36d02b4806b38597be262658d1fc17af3ed8d3be431"
+  },
+  "patchSha256": "3f72de66bea5fffbbc5d8a007661ad5d4db2af6c3ab236827c0d5a6666b225d5",
+  "hostAdapterSha256": "db857bbd21bb6bac282ac261859e8e7d3d123d0debf2ed46eea3229be93d638b",
+  "binarySha256": "cabd53d00865072d8a3f63b3de1fd5b1b30861149657c2a6c42d02964380995c",
+  "normalTransactionApplicationUnchanged": true,
+  "published": false,
+  "storageFixtureExtension": {
+    "patchSha256": "66c73eb72dbdd177ee9053644bad83391774380a932bc69b14da27f598b2256f",
+    "commandHandlerBeforeSha256": "4723cd452e1a103ebb68a36d02b4806b38597be262658d1fc17af3ed8d3be431",
+    "commandHandlerAfterSha256": "6c1d65f4ce223308d598aaf43f42a16ac2a73087c50c32abdb22887c54c3d3f3",
+    "binarySha256": "380ab48642bd5ad59f6c3e9fce51413ebc03981c4c4b37917d68104121333e14",
+    "protocol": 29,
+    "qualification": "functional native account/auth/persistent archive/restore happy path only",
+    "hostAdapterSha256": "daa0c0b6fa39bef9ffa473bc94972dc993b522054055f47c68cc74972ccfa288",
+    "publicProducerSha256": "8cccb3b98124aa97e94c9300ac4e75e95dfc7da2dee220aeb6be7ae031c46fc1"
+  }
+}

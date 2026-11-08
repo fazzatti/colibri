@@ -170,6 +170,7 @@ export class Contract {
     );
 
     this.networkConfig = networkConfig;
+    rpc ??= networkConfig.rpcConnection?.server;
     if (!rpc) {
       assert(
         networkConfig && networkConfig.rpcUrl,

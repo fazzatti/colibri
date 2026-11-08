@@ -1,0 +1,12 @@
+{
+  "format": "colibri-env-captured-configuration-fixture-v1",
+  "basis": "Actual configuration from an isolated local Core29 P29 test ledger; synthetic fixture accounts and no public network",
+  "sourceFile": "captured-core29-p29-config.json",
+  "sha256": "48f7895ca09bacd5bccc2461fe45c96c047bda5a0b5b24f5c7d773061f57f767",
+  "entries": 16,
+  "notes": [
+    "Includes exact captured CPU/memory tables, fee/rent configuration and 30-entry zero live-state-size window.",
+    "This is the stock test-ledger configuration; it is not the separate measurement-only higher-compute copy.",
+    "Stock limits can reject larger guests; successful configuration loading does not imply a contract meets these limits."
+  ]
+}

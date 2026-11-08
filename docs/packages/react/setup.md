@@ -75,6 +75,15 @@ replace it to switch networks. Provider construction never connects or prompts a
 wallet. The application owns config cleanup: call `config.destroy()` when its
 lifetime ends.
 
+The network snapshot preserves a
+[bound RPC connection](../../core/network.md#bind-an-existing-rpc-client).
+[`useRpc`](hooks/use-rpc.md) returns that supplied native server; otherwise it
+constructs one from the URL. Unless you supply `scope`, the cache namespace uses
+the bound connection's `identity`, then the RPC URL. Give independent test
+worlds different identities, and keep ownership of their server/environment
+lifetimes outside the provider. See
+[query identity](queries.md#identity-and-custom-policies).
+
 Feature hooks use their own public subpaths. Query and mutation hooks need both
 providers. Connection, signer observation, session observation, RPC clients and
 event subscriptions need only `ColibriProvider`.

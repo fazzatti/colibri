@@ -1,36 +1,60 @@
 {
   "schema": 1,
-  "base": "659072897935467be13738fff9824e5ac9487438",
+  "base": "1fdee8e1fa97210fdc0d58f2f4669af36ba02748",
   "packages": {
-    "@colibri/plugin-channel-accounts": {
+    "@colibri/test-tooling": {
       "bump": "minor",
-      "reason": "Add optional Convee concurrency and pending limits to the existing channel plugin, plus bounded close signer lookups.",
-      "apiReview": "Preserve existing plugin attachment, dynamically registered accounts, live signer/client references, default admission and native hook failure semantics. No replacement executor or channel-worker API is added."
+      "reason": "Add portable Soroban Env with a supported Colibri network connection, account/asset test conveniences, explicit mocks, storage/archive/fee controls, bounded RPC and optional native Core provider.",
+      "apiReview": "New env subpaths preserve existing Quickstart and recorder contracts. Env composes native Core network/account/signer public leaves, real host engines and declared ledger models. Network binding, fixtures, snapshots and scoped test authority remain explicit; no full-network fidelity is claimed. RpcModel keeps its exact runtime constructor and instance types through a public const/type specialization of its internal generic implementation; declaration representation changes only within the new unpublished Env surface. The unpublished Env now retains exact TTL/configuration LedgerEntries, including required inspected/output metadata and optional captured configuration inputs. Bridge ABI4 and world/host/RPC schema3 deliberately reject prior unpublished snapshots atomically; recreate fixtures rather than migrate missing provenance. These revisions affect only the new Env surface, so the cumulative minor release from the released Quickstart API remains appropriate. Public RpcModel and RpcSnapshots declarations refer to the existing public RpcEnv alias so their Env dependency is documented without a private type reference. Native Core now adds captureState/fromState, CoreStateSnapshot/CoreStateFile and the stopped-core-files capability. These additive methods preserve the transcript checkpoint API and require settled, bounded, exact-binary physical storage. The snapshot includes the facade metadata history but excludes an external RPC database and process timers. This remains within the unpublished cumulative minor release. The optional CoreExecutableManifest.testRuntime selects the separately qualified colibri-standalone-v1 native extension. CoreCapabilities now exposes clock and restoredQueries; stock runtime defaults remain unchanged. Controlled startup checks native query state and preserves explicit/default deterministic time, without adding full RPC or cross-schema conversion. These additions remain within the unpublished cumulative minor release. CoreEnv.readLedgerEntries and its native key/entry/result aliases add bounded exact resident queries, including standalone TTL records, under the existing qualified-runtime opt-in. It preserves generic RPC TTL rejection and does not add hot-archive queries or full RPC; the cumulative minor release remains appropriate. CoreEnv.inspectStorage and CoreStorageEntry/CoreStorageEntries add qualified resident-versus-hot-archive inspection without fabricating lost TTL metadata. Qualified getLedgerEntries projects these real records using the documented RPC archive marker; standalone TTL keys remain rejected. CoreUpgrade.configUpgradeSetKey accepts an exact canonical XDR key for a stored ConfigUpgradeSet; Core performs validation and applies the upgrade on explicit closure. These additive controls remain in the unpublished cumulative minor release. Add opt-in colibri-overlay-v1 manifest and single-validator-overlay capability; existing stock and standalone selections retain their semantics. Core owns application; TypeScript owns the local validator/reader lifecycle and matching-ledger barriers. Add pinned companion libraries with atomic offline bundle caching and child-only loader configuration. Optional CoreRpcOptions/CoreRpcManifest own the upstream service, its captive Core and local history. CoreCapabilities simulation/fullRpc become booleans selected by this opt-in; bounded defaults remain false. Physical/replay snapshots retain optional exact RPC identity and explicit upstream testingHighLimits policy. RPC_FAILURE (TTO_COR_009) preserves upstream JSON-RPC code/message/data through both SDK and native fixture adapters. These are additions to the unpublished Env API; no existing released Quickstart/recorder signature is removed, so the cumulative minor version remains appropriate. CoreCapabilities.deterministicSnapshotBytes is explicitly false. Qualified physical restoration preserves captured ledger and owned history exactly, while newly executed diagnostics and physical process bookkeeping are not canonical byte representations. Portable Env retains deterministic logical replay. This additive declaration clarifies the unpublished native surface and preserves the cumulative minor release. Add explicit CoreFixtureEnv, CoreFixtureSnapshot, fixture head/closed-ledger discriminants, restore options and createCoreFixtureSnapshot. These additive unpublished native APIs retain exact parent history and restore qualified paired state at unchanged sequence/time; ordinary CoreEnv and state/1 validation stay strict. Actual Core applies subsequent transactions. The fixture producer remains explicitly experimental; no arbitrary mutation, canonical archive continuity or deterministic physical regeneration is claimed. This remains within the cumulative minor release from the released Quickstart API. Public Env and native Core entrypoints also expose the exact existing types referenced by their fixture and settings declarations. Core-prefixed SDK aliases preserve the native XDR identities; portable address, local signer and NetworkSettings exports are type-only. These public declaration-closure repairs erase to byte-identical JavaScript and do not add runtime exports or change fixture behavior. They fit the existing unpublished Test Tooling minor release. CoreStorageFixtureResult is declared beside the shared fixture snapshot types, retaining its public producer re-export and exact structural type while removing the candidate/producer type dependency cycle. This type-only graph repair preserves emitted runtime JavaScript and the cumulative unpublished minor release.",
+      "dependencies": {
+        "@colibri/core": "^3.1.0"
+      }
+    },
+    "@colibri/test-ledger-engines": {
+      "bump": "initial",
+      "initialVersion": "0.1.0",
+      "reason": "Introduce an optional explicit catalog of supported historical Soroban engine profiles, beginning with protocol 28.",
+      "apiReview": "Initial API exports an immutable host28Engine profile and supportedEngines catalog. It depends one-way on the Test Tooling Env profile contract; no implicit download, protocol fallback or all-history support is promised. Initial profiles now pin bridge ABI5 and snapshot schema3, with exact engine bytes; earlier unpublished profile/snapshot pairs are incompatible and must be recreated.",
+      "dependencies": {
+        "@colibri/test-tooling": "^2.1.0"
+      }
     },
     "@colibri/core": {
-      "bump": "patch",
-      "reason": "Adopt the compatible Convee 2.4.1 runtime shared with channel execution.",
-      "apiReview": "Existing pipeline, step and plugin contracts are unchanged; preserved native SDK and extension consumers validate the dependency refresh."
+      "bump": "minor",
+      "reason": "Add optional native RPC connections to NetworkConfig and normal client construction, with focused account and local-signer imports.",
+      "apiReview": "Existing URL presets and explicit RPC parameters keep their behavior. CustomNet gains a bound native SDK client descriptor and explicit cache identity, validated by NET_003. The optional connection stays outside the lightweight runtime dependency graph; no client silently signs or submits. New /accounts and LocalSigner /signers exports are additive. The accounts entrypoint also exports the signer capabilities and transitive types already exposed by NativeAccount and its account types; these are erased type exports with unchanged runtime implementations. Existing ledger, contract, contract-read and assets entrypoints also export the RpcConnection and NativeRpcServer types referenced by their NetworkConfig declarations. Explicit XDR/SAC/SEP41 namespace annotations preserve all 37 runtime members while allowing the pinned declaration emitter to retain their types. Referenced auth helpers and prefixed event/schema aliases are exported only as types for public JSDoc resolution; event static schemas gain explicit types. Emitted JavaScript remains unchanged after comments are removed. These additive type exports fit the cumulative minor release. The focused /events entrypoint also re-exports the existing StellarAssetCanonicalString type already returned by seven SAC event asset getters. This is an erased public type-closure correction with unchanged runtime exports and behavior, covered by the cumulative unpublished Core minor release."
     },
-    "@colibri/plugin-fee-bump": {
-      "bump": "patch",
-      "reason": "Refresh the shared Convee dependency to 2.4.1 without changing fee-bump behavior.",
-      "apiReview": "Existing plugin inputs, outputs and attachment targets remain unchanged."
+    "@colibri/react": {
+      "bump": "minor",
+      "reason": "Support the explicit native RPC connection supplied by Core NetworkConfig without requiring an endpoint URL.",
+      "apiReview": "ColibriConfig preserves the bound client in its connection snapshot. useRpc returns that exact client before considering the URL. An explicit query scope still takes precedence; otherwise the connection identity separates caches for independent worlds with the same passphrase. Existing URL-only configurations keep their behavior. Focused entrypoints export the RpcConnection and NativeRpcServer types already referenced by their NetworkConfig declarations; runtime code is unchanged.",
+      "dependencies": {
+        "@colibri/core": "^3.1.0"
+      }
     },
-    "@colibri/plugin-sep29": {
-      "bump": "patch",
-      "reason": "Refresh the shared Convee dependency to 2.4.1 without changing memo checks.",
-      "apiReview": "Existing opt-in plugin and callable check contracts remain unchanged."
+    "@colibri/rpc-streamer": {
+      "bump": "minor",
+      "reason": "Support the explicit native RPC connection supplied by Core NetworkConfig without requiring an endpoint URL.",
+      "apiReview": "The existing exactly-one-selector rule for rpc, rpcUrl and networkConfig remains. Selecting networkConfig now uses its native connection when present, falling back to its URL. Archive endpoints and ingestion semantics are unchanged; a modeled provider must expose the queried capabilities explicitly.",
+      "dependencies": {
+        "@colibri/core": "^3.1.0"
+      }
     },
-    "@colibri/test-tooling": {
-      "bump": "patch",
-      "reason": "Refresh the Convee dependency used by optional execution recording to 2.4.1.",
-      "apiReview": "Recording remains observational and opt-in; existing adapter and recorder consumer contracts remain unchanged."
+    "@colibri/webauth": {
+      "bump": "minor",
+      "reason": "Support the explicit native RPC connection supplied by Core NetworkConfig without requiring an endpoint URL.",
+      "apiReview": "SEP-45 construction accepts the native RPC client bound to NetworkConfig without requiring an RPC URL. Existing URL construction, SEP-10 behavior, explicit signing and HTTP challenge/token services retain their contracts. This connection seam does not emulate an authentication server.",
+      "dependencies": {
+        "@colibri/core": "^3.1.0"
+      }
     },
-    "@colibri/build-verification": {
-      "bump": "patch",
-      "reason": "Refresh the shared Convee dependency to 2.4.1 without changing verification policy.",
-      "apiReview": "Existing verification and runtime-specific entrypoint contracts remain unchanged."
+    "@colibri/plugin-channel-accounts": {
+      "bump": "minor",
+      "reason": "Support the explicit native RPC connection supplied by Core NetworkConfig without requiring an endpoint URL.",
+      "apiReview": "Channel tools preserve explicit-client precedence, then use the native connection bound to NetworkConfig before its URL. Channel creation/closing still requires the selected provider's Classic operation support; the connection seam does not add those operations to portable Env or alter pool allocation/release behavior.",
+      "dependencies": {
+        "@colibri/core": "^3.1.0"
+      }
     }
   }
 }

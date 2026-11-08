@@ -1,10 +1,63 @@
-import { assert, assertEquals, assertThrows } from "@std/assert";
+import {
+  assert,
+  assertEquals,
+  assertStrictEquals,
+  assertThrows,
+} from "@std/assert";
+import { Server } from "stellar-sdk/rpc";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
-import { NetworkPassphrase, NetworkType } from "@/network/types.ts";
+import {
+  NetworkPassphrase,
+  NetworkType,
+  type RpcConnection,
+} from "@/network/types.ts";
 import * as ERROR from "@/network/error.ts";
 import { isNetworkConfig, NetworkConfig } from "@/network/index.ts";
 
 const { describe, it } = recordColibriTests(import.meta.url);
+
+describe("Network bound RPC connection", () => {
+  it("preserves the native client and isolates the connection descriptor", () => {
+    const server = new Server("http://127.0.0.1:1", { allowHttp: true });
+    const connection = { server, identity: "isolated-world-one" };
+    const input = {
+      networkPassphrase: "isolated test",
+      rpcConnection: connection,
+    };
+    const network = NetworkConfig.CustomNet(input);
+    const bound = network.rpcConnection;
+    assert(
+      bound,
+      "NetworkConfig must retain the explicit in-memory RPC connection",
+    );
+    assertStrictEquals(bound.server, server);
+    assertEquals(network.rpcUrl, undefined);
+    connection.identity = "changed-by-caller";
+    assertEquals(bound.identity, "isolated-world-one");
+    assert(Object.isFrozen(bound));
+  });
+  it("rejects malformed connection descriptors without retaining client data", () => {
+    const server = new Server("http://127.0.0.1:1", { allowHttp: true });
+    for (
+      const invalid of [
+        null,
+        "connection",
+        { server, identity: 12 },
+        { server, identity: "  " },
+        { server: null, identity: "one" },
+        { server: "server", identity: "one" },
+      ]
+    ) {
+      const error = assertThrows(() =>
+        NetworkConfig.CustomNet({
+          networkPassphrase: "isolated test",
+          rpcConnection: invalid as unknown as RpcConnection,
+        }), ERROR.INVALID_RPC_CONNECTION);
+      assertEquals(error.code, ERROR.Code.INVALID_RPC_CONNECTION);
+      assertEquals(error.meta.data, null);
+    }
+  });
+});
 
 describe("Network", () => {
   describe("Default Network Configurations", () => {

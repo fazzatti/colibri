@@ -61,7 +61,8 @@ export const MintEventSchema: EventSchema<
  * }
  */
 export class MintEvent extends EventTemplate<typeof MintEventSchema> {
-  static override schema = MintEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof MintEventSchema = MintEventSchema;
 
   /**
    * Checks if an event matches the SAC MintEvent schema.

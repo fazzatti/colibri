@@ -75,6 +75,7 @@ export class ColibriConfig {
       type: network.type,
       networkPassphrase: network.networkPassphrase,
       rpcUrl: network.rpcUrl,
+      rpcConnection: network.rpcConnection,
       archiveRpcUrl: network.archiveRpcUrl,
       horizonUrl: network.horizonUrl,
       friendbotUrl: network.friendbotUrl,
@@ -87,7 +88,8 @@ export class ColibriConfig {
     ) {
       throw new ReactInvalidConfigError("Connector IDs must be unique");
     }
-    this.scope = options.scope ?? options.network.rpcUrl ?? "default";
+    this.scope = options.scope ?? network.rpcConnection?.identity ??
+      network.rpcUrl ?? "default";
   }
   /** Stable external-store snapshot. */
   getSnapshot = (): ConnectionState => this.state;

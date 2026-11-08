@@ -1,0 +1,190 @@
+--- a/src/util/ManualClock.h
++++ b/src/util/ManualClock.h
+@@ -0,0 +1,9 @@
++#pragma once
++namespace stellar
++{
++class VirtualClock;
++// Private standalone fixture hook. The upstream clock class layout is unchanged.
++// A held clock still serves IO and dispatches timers at explicitly advanced time.
++void setExplicitClock(VirtualClock& clock, bool enabled);
++bool isExplicitClock(VirtualClock const& clock);
++}
+--- a/src/util/Timer.cpp
++++ b/src/util/Timer.cpp
+@@ -3,6 +3,7 @@
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+ 
+ #include "util/Timer.h"
++#include "util/ManualClock.h"
+ #include "main/Application.h"
+ #include "util/GlobalChecks.h"
+ #include "util/Logging.h"
+@@ -11,11 +12,38 @@
+ #include <chrono>
+ #include <cstdio>
+ #include <thread>
++#include <mutex>
++#include <unordered_set>
++#include <stdexcept>
+ 
+ namespace stellar
+ {
+ 
+ using namespace std;
++namespace
++{
++std::mutex explicitClockMutex;
++std::unordered_set<VirtualClock const*> explicitClocks;
++}
++void
++setExplicitClock(VirtualClock& clock, bool enabled)
++{
++    releaseAssert(threadIsMain());
++    if (enabled && clock.getMode() != VirtualClock::VIRTUAL_TIME)
++    {
++        throw std::invalid_argument("Explicit advancement requires virtual time");
++    }
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    if (enabled) explicitClocks.insert(&clock);
++    else explicitClocks.erase(&clock);
++}
++bool
++isExplicitClock(VirtualClock const& clock)
++{
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    return explicitClocks.contains(&clock);
++}
++
+ 
+ static std::chrono::milliseconds const CRANK_TIME_SLICE(500);
+ static size_t const CRANK_EVENT_SLICE = 100;
+@@ -368,7 +396,7 @@
+     {
+         mLastDispatchStart = now();
+         nRealTimerCancelEvents = 0;
+-        if (mMode == REAL_TIME)
++        if (mMode == REAL_TIME || isExplicitClock(*this))
+         {
+             ZoneNamedN(timerZone, "dispatch timers", true);
+             // Dispatch all pending timers.
+@@ -404,7 +432,7 @@
+         // Subtract out any timer cancellations from the above two steps.
+         progressCount -= nRealTimerCancelEvents;
+ 
+-        if (mMode == VIRTUAL_TIME && progressCount == 0 &&
++        if (mMode == VIRTUAL_TIME && !isExplicitClock(*this) && progressCount == 0 &&
+             mBackgroundWorkCount.load() == 0)
+         {
+             // Check if there are pending actions from background threads
+@@ -540,6 +568,8 @@
+ {
+     mDestructing = true;
+     cancelAllEvents();
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    explicitClocks.erase(this);
+ }
+ 
+ size_t
+--- a/src/main/CommandLine.cpp
++++ b/src/main/CommandLine.cpp
+@@ -8,6 +8,7 @@
+ // clang-format on
+ 
+ #include "main/CommandLine.h"
++#include "util/ManualClock.h"
+ #include "bucket/BucketManager.h"
+ #include "bucket/LiveBucketList.h"
+ #include "catchup/CatchupConfiguration.h"
+@@ -1567,12 +1568,15 @@
+     auto disableBucketGC = false;
+     std::string stream;
+     bool waitForConsensus = false;
++    bool explicitClock = false;
+     return runWithHelp(
+         args,
+         {configurationParser(configOption),
+          disableBucketGCParser(disableBucketGC),
+          metadataOutputStreamParser(stream),
+-         waitForConsensusParser(waitForConsensus)},
++         waitForConsensusParser(waitForConsensus),
++         clara::Opt(explicitClock)["--colibri-explicit-clock"](
++             "Local fixture only: hold standalone manual time while idle")},
+         [&] {
+             Config cfg;
+             std::shared_ptr<VirtualClock> clock;
+@@ -1583,6 +1587,13 @@
+             {
+                 // First, craft and validate the configuration
+                 cfg = configOption.getConfig();
++                if (explicitClock &&
++                    !(cfg.MANUAL_CLOSE && cfg.RUN_STANDALONE &&
++                      cfg.NODE_IS_VALIDATOR))
++                {
++                    throw std::invalid_argument(
++                        "Explicit clock requires a standalone manual validator");
++                }
+                 cfg.DISABLE_BUCKET_GC = disableBucketGC;
+                 maybeSetMetadataOutputStream(cfg, stream);
+                 cfg.FORCE_SCP =
+@@ -1617,6 +1628,23 @@
+                     LOG_ERROR(DEFAULT_LOG,
+                               "Unable to setup the application to run");
+                     return 1;
++                }
++                if (explicitClock)
++                {
++                    // Complete startup work before holding idle timers. Never
++                    // rewind a clock that startup has already moved past LCL.
++                    app->start();
++                    auto closeTime = app->getLedgerManager()
++                                         .getLastClosedLedgerHeader()
++                                         .header.scpValue.closeTime;
++                    auto savedTime = VirtualClock::from_time_t(closeTime);
++                    if (clock->system_now() > savedTime)
++                    {
++                        throw std::runtime_error(
++                            "Startup clock exceeds restored ledger time");
++                    }
++                    clock->setCurrentVirtualTime(savedTime);
++                    setExplicitClock(*clock, true);
+                 }
+             }
+             catch (std::exception& e)
+--- a/src/main/ApplicationImpl.cpp
++++ b/src/main/ApplicationImpl.cpp
+@@ -3,6 +3,7 @@
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+ 
+ #include "ApplicationImpl.h"
++#include "util/ManualClock.h"
+ #include "util/Fs.h"
+ #include "work/ConditionalWork.h"
+ #include "work/WorkWithCallback.h"
+@@ -1129,7 +1130,7 @@
+         }
+         nextCloseTime = *explicitlyProvidedCloseTime;
+     }
+-    else
++    else if (!isExplicitClock(getClock()))
+     {
+         // Without an explicitly-provided closeTime, imitate what
+         // HerderImpl::triggerNextLedger() would do in REAL_TIME
+--- a/src/ledger/LedgerManagerImpl.cpp
++++ b/src/ledger/LedgerManagerImpl.cpp
+@@ -680,6 +680,15 @@
+ LedgerManagerImpl::loadLastKnownLedger()
+ {
+     loadLastKnownLedgerInternal(/* skipBuildingFullState */ false);
++    // Seed query service from the validated, fully loaded LCL after restart.
++    // Partial utility loads and catchup transitions must not add query history.
++    ImmutableLedgerDataPtr restored;
++    {
++        SharedLockShared guard(mLastClosedLedgerStateMutex);
++        restored = mLastClosedLedgerState;
++    }
++    releaseAssert(restored);
++    mApp.getCommandHandler().addSnapshot(restored);
+ }
+ 
+ void

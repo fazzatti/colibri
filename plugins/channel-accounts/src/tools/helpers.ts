@@ -29,7 +29,7 @@ export const resolveRpc = <
 >(
   args: Args,
 ) =>
-  args.rpc ??
+  args.rpc ?? args.networkConfig.rpcConnection?.server ??
     new Server(args.networkConfig.rpcUrl!, {
       allowHttp: args.networkConfig.allowHttp ?? false,
     });

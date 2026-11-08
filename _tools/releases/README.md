@@ -76,6 +76,39 @@ Generation explicitly disables terminal colors, including colors embedded by
 Deno inside JSON template-type representations. Literal values are preserved;
 the checker does not sanitize or ignore actual public type content.
 
+Named local imports used by exported variable/type aliases also retain their
+referenced declarations under `::references`. The resolver uses Deno's import
+metadata in the declaring module, follows renamed and recursive alias chains,
+and stops revisiting already captured declarations. Referenced classes and
+interfaces retain their complete declared member shapes. Generic templates and
+the public alias's type arguments are recorded separately; this is not generic
+substitution or a TypeScript assignability analysis. A constructor-only `typeof`
+specialization can lose type arguments in Deno's JSON; paired instance aliases
+retain them. External dependency types and unexported local declarations remain
+outside this local alias expansion and require consumer checks.
+
+A released snapshot without any `::references` records is a legacy capture. For
+that comparison only, the checker extracts the exact `plan.base` Git tree into a
+disposable directory, verifies every extracted file against its Git blob, and
+projects it with this same pinned generator. It accepts the enriched baseline
+only when removing the new reference records reproduces the committed legacy
+snapshot exactly. Unchanged aliases therefore need no invented release intent;
+real member differences still require review. Already-enriched snapshots use
+normal strict comparison. Historical captures use only the existing local
+dependency cache, create no local npm installation, and never execute release
+scripts. A tracked root `deno.lock` is explicitly selected and frozen, even if
+configuration disables locking. If the historical tree has no tracked root lock,
+capture uses `--no-lock` with its exact committed manifests and the existing
+cache; it does not claim to recover unavailable historical dependency pins or
+borrow a partial bundle lock. A cached-only preflight precedes deny-import
+documentation capture. Resolved JSR/npm identities and dependency edges from
+every historical entrypoint must hash identically before and after capture. The
+successful enrichment report includes `baselineCapture` with the exact
+base/tree, lock mode, resolution hash and verified projection. Missing cache
+entries, unsupported source entries, extraction changes or a projection mismatch
+fail explicitly; none fall back to ignoring reference changes. The committed
+snapshot and release plan are never rewritten by checking.
+
 `release:api:check` writes a JSON report to stdout on success and failure. It
 includes released-baseline `changes`, `unreviewed` declarations, and an `error`
 message if validation fails. Lists may be incomplete when generation or an
@@ -91,6 +124,18 @@ runtime defaults, external dependency types, and the semantics of structured
 errors require consumer fixtures and normal tests as well. Auxiliary/internal
 declarations may be reported conservatively; their visibility does not authorize
 a silent change to a public signature.
+
+A changed `::references` record can be attributed to an explicitly reviewed
+direct workspace dependency when its target-key set is unchanged and every
+changed target belongs to another package declared by the entrypoint owner's
+manifest. The JSON report keeps the complete `changes` list and records each
+provider and exact target in `referenceAttributions`. This avoids inventing
+dependent-package bumps for a reviewed provider declaration change. Added or
+removed reference targets, direct exports, local/unknown/undeclared targets,
+mixed records and missing provider reviews still require the owning package's
+review. A transitive dependency alone does not qualify. Normal release checks
+still require intents for changes to published package source or dependencies;
+reference attribution does not waive those checks.
 
 Keep `_tools/consumers/v1/` consumers working rather than rewriting them when a
 later implementation breaks. Add new versioned fixtures for additive APIs.

@@ -5,9 +5,13 @@ import {
   assertThrows,
 } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
+import { stub } from "@std/testing/mock";
+import { Server } from "stellar-sdk/rpc";
+import type { xdr } from "stellar-sdk";
 import { ERRORS_SEP1, NetworkConfig, StellarToml } from "@colibri/core";
 import {
   buildSep10Challenge,
+  buildSep45Challenge,
   createWebAuthFixture,
   testJwt,
 } from "colibri-internal/tests/helpers/webauth/fixtures.ts";
@@ -22,6 +26,44 @@ function expectCode(fn: () => unknown, code: string): void {
 }
 
 describe("WebAuthClient", () => {
+  it("verifies a SEP-45 challenge through the bound network client without an RPC URL", async () => {
+    const fixture = createWebAuthFixture();
+    const server = new Server("http://127.0.0.1:1", { allowHttp: true });
+    const challenge = await buildSep45Challenge(fixture);
+    using latest = stub(server, "getLatestLedger", () =>
+      Promise.resolve({
+        sequence: 100,
+        id: "0".repeat(64),
+        protocolVersion: "29",
+        closeTime: "1",
+        headerXdr: {} as xdr.LedgerHeader,
+        metadataXdr: {} as xdr.LedgerCloseMeta,
+      }));
+    const client = new WebAuthClient({
+      homeDomain: fixture.homeDomain,
+      signingKey: fixture.server.publicKey(),
+      network: NetworkConfig.CustomNet({
+        networkPassphrase: fixture.networkPassphrase,
+        rpcConnection: { server, identity: "webauth-fixture" },
+      }),
+      sep45: {
+        endpoint: `https://${fixture.webAuthDomain}/sep45`,
+        contractId: fixture.webAuthContractId,
+      },
+      fetch: () =>
+        Promise.resolve(Response.json({
+          authorization_entries: challenge.xdr,
+          network_passphrase: fixture.networkPassphrase,
+        })),
+    });
+    const verified = await client.sep45.getChallenge({
+      account: fixture.contractAccount,
+    });
+    assertEquals(verified.account, fixture.contractAccount);
+    assertEquals(verified.toXdr(), challenge.xdr);
+    assertEquals(latest.calls.length, 1);
+  });
+
   it("WebAuthClient exposes complete direct protocol configuration", () => {
     const fixture = createWebAuthFixture();
     const network = NetworkConfig.TestNet();
@@ -324,6 +366,38 @@ describe("WebAuthClient", () => {
     assertEquals(failingUrls[0].includes("/sep10"), true);
   });
 
+  it("routes contract-account authentication to SEP-45 and preserves its failure without a fallback", async () => {
+    const fixture = createWebAuthFixture();
+    const client = new WebAuthClient({
+      homeDomain: fixture.homeDomain,
+      signingKey: fixture.server.publicKey(),
+      network: NetworkConfig.TestNet(),
+      sep10: { endpoint: `https://${fixture.webAuthDomain}/sep10` },
+      sep45: {
+        endpoint: `https://${fixture.webAuthDomain}/sep45`,
+        contractId: fixture.webAuthContractId,
+      },
+    });
+    const options = {
+      account: fixture.contractAccount,
+      authorize: ContractAuth.none(),
+    };
+    const failure = new Error("SEP-45 request failed");
+    using selected = stub(client.sep45, "authenticate", (observed) => {
+      assertStrictEquals(observed, options);
+      return Promise.reject(failure);
+    });
+    using other = stub(client.sep10, "authenticate", () => {
+      throw new Error("Unexpected fallback");
+    });
+    assertStrictEquals(
+      await assertRejects(() => client.authenticate(options)),
+      failure,
+    );
+    assertEquals(selected.calls.length, 1);
+    assertEquals(other.calls.length, 0);
+  });
+
   it("WebAuthClient rejects protocol-incompatible automatic options", async () => {
     const fixture = createWebAuthFixture();
     const sep10Only = new WebAuthClient({
@@ -382,6 +456,14 @@ describe("WebAuthClient", () => {
         )
       ).code,
       WebAuthCode.PROTOCOL_NOT_ADVERTISED,
+    );
+    assertEquals(
+      (await assertRejects(
+        () =>
+          sep45Only.authenticate({ account: fixture.contractAccount } as never),
+        WebAuthError,
+      )).code,
+      WebAuthCode.OPTION_MISMATCH,
     );
     assertEquals(
       assertThrows(() => sep45Only.sep10, WebAuthError).code,

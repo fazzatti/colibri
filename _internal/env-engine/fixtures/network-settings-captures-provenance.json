@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "source": "Actual read-only SDK factory captures on2026-10-22; raw saved settings contain exact native header/key/data, not full LedgerEntry extensions.",
+  "scope": "Permanent version-pinned recorded Mainnet/Testnet configuration test data; not active network execution, pristine presets or chain-state clone. No credentials/keys/funds.",
+  "records": [
+    {
+      "network": "mainnet",
+      "protocol": 29,
+      "ledger": 65075986,
+      "ledgerHash": "ac734f3217a68274b5dad6e5502bf39dabfc6ce484bccff3cc11114006b08c0a",
+      "sourceOrigin": "https://rpc.lightsail.network",
+      "serializedSha256": "0f6e67671644a540b51f204b69fe7cb782fde9bf99ca1c566b4c198a128bfae5",
+      "serializedBytes": 11250,
+      "fingerprint": "3706cd17cc41ddb57f3cac64c920fe0a384280df0540227a142384270014bc47",
+      "startedAt": "2026-10-22T10:41:53.537Z",
+      "finishedAt": "2026-10-22T10:41:59.010Z"
+    },
+    {
+      "network": "testnet",
+      "protocol": 29,
+      "ledger": 5328426,
+      "ledgerHash": "d132d2a12d3445a92e4eb1b3878b44d902504c71ee5b6d55df27ae6cf7344b44",
+      "sourceOrigin": "https://soroban-testnet.stellar.org",
+      "serializedSha256": "5fab010d2e4bbe977da82740157d0145c3e6a0aa955dcc9328a85d45225c9ebc",
+      "serializedBytes": 10947,
+      "fingerprint": "452cf16cf6fffac0276a5038455a34b7b53fdd706ad6e7113dbb28993925246f",
+      "startedAt": "2026-10-22T10:41:59.233Z",
+      "finishedAt": "2026-10-22T10:42:00.787Z"
+    }
+  ]
+}

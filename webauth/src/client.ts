@@ -107,7 +107,7 @@ export class WebAuthClient {
           protocol: "sep45",
         });
       }
-      if (!config.network.rpcUrl) {
+      if (!config.network.rpcConnection && !config.network.rpcUrl) {
         throw new WebAuthMissingRpcError({
           message: "SEP-45 requires a Stellar RPC endpoint",
           protocol: "sep45",
@@ -120,7 +120,8 @@ export class WebAuthClient {
         webAuthDomain: endpoint.host,
         webAuthContractId: config.sep45.contractId,
         networkPassphrase: config.network.networkPassphrase,
-        rpc: new rpc.Server(config.network.rpcUrl, { allowHttp }),
+        rpc: config.network.rpcConnection?.server ??
+          new rpc.Server(config.network.rpcUrl!, { allowHttp }),
         fetch: config.fetch,
         timeout: config.timeout,
         allowHttp,

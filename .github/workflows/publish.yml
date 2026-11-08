@@ -85,6 +85,7 @@ jobs:
 
           # Check test-tooling package
           check_package "test-tooling" "test-tooling"
+          check_package "test-ledger-engines" "test-ledger-engines"
 
           # Check all plugin packages dynamically
           if [ -d "plugins" ]; then

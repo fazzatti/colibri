@@ -61,6 +61,9 @@ function resolveAsset(args: StellarAssetArgs): Asset {
 
 function resolveRpc(args: StellarAssetArgs): Server {
   if (args.rpc) return args.rpc;
+  if (args.networkConfig.rpcConnection) {
+    return args.networkConfig.rpcConnection.server;
+  }
   if (!args.networkConfig.rpcUrl) throw new ERROR.MISSING_RPC_URL();
   try {
     return new NativeServer(args.networkConfig.rpcUrl, {

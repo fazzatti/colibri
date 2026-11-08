@@ -6,6 +6,7 @@ import type {
   INetworkConfig,
   MainNetConfig,
   MainNetCustomConfig,
+  RpcConnection,
   TestNetConfig,
   TestNetNetCustomConfig,
 } from "@/network/types.ts";
@@ -20,6 +21,7 @@ export class NetworkConfig implements INetworkConfig {
   private _type: NetworkType;
   private _networkPassphrase: string;
   private _rpcUrl?: string;
+  private _rpcConnection?: RpcConnection;
   private _archiveRpcUrl?: string;
   private _horizonUrl?: string;
   private _friendbotUrl?: string;
@@ -134,6 +136,7 @@ export class NetworkConfig implements INetworkConfig {
     networkPassphrase: string;
     type?: NetworkType;
     rpcUrl?: string;
+    rpcConnection?: RpcConnection;
     archiveRpcUrl?: string;
     horizonUrl?: string;
     friendbotUrl?: string;
@@ -145,6 +148,21 @@ export class NetworkConfig implements INetworkConfig {
     });
 
     if (isDefined(payload.rpcUrl)) config._rpcUrl = payload.rpcUrl;
+    if (payload.rpcConnection !== undefined) {
+      const connection = payload.rpcConnection;
+      if (
+        connection === null || typeof connection !== "object" ||
+        typeof connection.identity !== "string" ||
+        connection.identity.trim().length === 0 ||
+        connection.server === null || typeof connection.server !== "object"
+      ) {
+        throw new ERROR.INVALID_RPC_CONNECTION();
+      }
+      config._rpcConnection = Object.freeze({
+        server: connection.server,
+        identity: connection.identity,
+      });
+    }
     if (isDefined(payload.horizonUrl)) config._horizonUrl = payload.horizonUrl;
     if (isDefined(payload.friendbotUrl)) {
       config._friendbotUrl = payload.friendbotUrl;
@@ -268,6 +286,11 @@ export class NetworkConfig implements INetworkConfig {
   set rpcUrl(value: string) {
     this.requireNo("_rpcUrl");
     this._rpcUrl = value;
+  }
+
+  /** Returns the immutable descriptor for an explicitly bound native RPC client. */
+  get rpcConnection(): RpcConnection | undefined {
+    return this._rpcConnection;
   }
 
   /** Returns the configured archive RPC endpoint, when available. */

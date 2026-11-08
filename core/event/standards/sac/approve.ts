@@ -59,7 +59,8 @@ export const ApproveEventSchema: EventSchema<
  * }
  */
 export class ApproveEvent extends EventTemplate<typeof ApproveEventSchema> {
-  static override schema = ApproveEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof ApproveEventSchema = ApproveEventSchema;
 
   /** The address holding the balance of tokens to be drawn from. */
   get from(): string {

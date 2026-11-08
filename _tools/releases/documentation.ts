@@ -1,15 +1,42 @@
 import { dirname, resolve } from "node:path";
+
+/** Historical source either pins a tracked root lock or intentionally has none. */
+export type OfflineDocumentation = "frozen" | "unlocked";
+
+/** Never substitute a candidate or partial fixture lock for historical source. */
+export function documentationLockArgs(mode: OfflineDocumentation): string[] {
+  return mode === "frozen"
+    ? ["--lock=deno.lock", "--frozen-lockfile"]
+    : ["--no-lock"];
+}
+
 /** Generate declaration JSON without terminal-dependent presentation escapes. */
 export async function generateDocumentation(
   repositoryRoot: string,
   absolute: string,
+  offline: false | OfflineDocumentation = false,
 ): Promise<string> {
   const env: Record<string, string> = { ...Deno.env.toObject(), NO_COLOR: "1" };
   // Deno treats even FORCE_COLOR=0 as an override of NO_COLOR.
   delete env.FORCE_COLOR;
+  if (offline) {
+    env.HTTP_PROXY = env.HTTPS_PROXY = "http://127.0.0.1:9";
+    env.NO_PROXY = "";
+  }
   const output = await new Deno.Command(Deno.execPath(), {
     cwd: repositoryRoot,
-    args: ["doc", "--json", absolute],
+    args: [
+      "doc",
+      "--json",
+      ...(offline
+        ? [
+          "--deny-import",
+          ...documentationLockArgs(offline),
+          "--node-modules-dir=none",
+        ]
+        : []),
+      absolute,
+    ],
     // Deno can include ANSI colors in template-literal `repr` even in JSON.
     // Disable them at generation; do not strip legitimate literal content.
     clearEnv: true,

@@ -1,6 +1,7 @@
 import { assert, assertEquals, assertRejects, assertThrows } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { NetworkConfig } from "@colibri/core/network";
+import { Server } from "@colibri/core/rpc";
 import {
   createColibriConfig,
   type WalletConnection,
@@ -15,6 +16,31 @@ const connection: WalletConnection = {
   signers: [],
 };
 describe("connection and cache isolation", () => {
+  it("retains bound clients and separates same-passphrase memory worlds", () => {
+    const first = new Server("http://127.0.0.1:1", { allowHttp: true });
+    const second = new Server("http://127.0.0.1:1", { allowHttp: true });
+    const make = (server: Server, identity: string) =>
+      NetworkConfig.CustomNet({
+        networkPassphrase: "same logical network",
+        rpcConnection: { server, identity },
+      });
+    const a = createColibriConfig({ network: make(first, "world-a") });
+    const b = createColibriConfig({ network: make(second, "world-b") });
+    const explicit = createColibriConfig({
+      network: make(first, "world-a"),
+      scope: "caller",
+    });
+    assert(a.network.rpcConnection?.server === first);
+    assert(b.network.rpcConnection?.server === second);
+    assertEquals(a.network.rpcUrl, undefined);
+    assertEquals(a.scope, "world-a");
+    assertEquals(b.scope, "world-b");
+    assertEquals(explicit.scope, "caller");
+    assert(Object.isFrozen(a.network.rpcConnection));
+    a.destroy();
+    b.destroy();
+    explicit.destroy();
+  });
   it("unsubscribes the prior wallet when switching directly to another connector", async () => {
     let cleanup = 0;
     let stale!: (value: WalletConnection | null) => void;

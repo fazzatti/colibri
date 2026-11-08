@@ -1,0 +1,13 @@
+{
+  "type": "test-fixture",
+  "purpose": "Official tiny guest stores native ConfigUpgradeSet bytes in actual Core governance comparisons; no direct database injection.",
+  "license": "Apache-2.0",
+  "copyright": "Stellar Development Foundation and contributors",
+  "sha256": "4b9316721487281d8201e1c6044544400f120253487971e339eb23a465516935",
+  "bytes": 460,
+  "sourceRepository": "https://github.com/stellar/rs-soroban-env",
+  "upstreamArtifact": "soroban-test-wasms/wasm-workspace/opt/20/soroban_write_upgrade_bytes_contract.wasm",
+  "existingQualifiedCopy": "official-write-upgrade-bytes.wasm",
+  "acquisition": "Reused a byte-identical upstream test artifact; provenance and SHA-256 retained.",
+  "lastUpdated": "2026-10-22"
+}

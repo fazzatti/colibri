@@ -1,0 +1,137 @@
+--- a/src/main/CommandHandler.cpp
++++ b/src/main/CommandHandler.cpp
+@@ -1,3 +1,9 @@
++#include "util/ManualClock.h"
++#include "crypto/Hex.h"
++#include "bucket/BucketManager.h"
++#include "bucket/LiveBucket.h"
++#include "bucket/LiveBucketList.h"
++#include "crypto/SHA.h"
+ #include "util/FixtureLedgerTime.h"
+ // Copyright 2014 Stellar Development Foundation and contributors. Licensed
+ // under the Apache License, Version 2.0. See the COPYING file at the root
+@@ -132,6 +138,124 @@
+     addRoute("dumpproposedsettings", &CommandHandler::dumpProposedSettings);
+     addRoute("self-check", &CommandHandler::selfCheck);
+     addRoute("sorobaninfo", &CommandHandler::sorobanInfo);
++    // Experimental host-delta fixture import. Only disposable stopped-world
++    // candidates may be published, and every successful import requires restart.
++    mServer->addRoute("colibri-import-delta", [this](std::string const& params,
++                                                   std::string& response) {
++        Json::Value result;
++        try {
++            if (!mIsReady || !mApp.getConfig().RUN_STANDALONE ||
++                !mApp.getConfig().MANUAL_CLOSE || mApp.getConfig().PUBLIC_HTTP_PORT ||
++                !isExplicitClock(mApp.getClock()))
++                throw std::invalid_argument("Delta import requires a private standalone explicit-clock candidate");
++            std::map<std::string, std::string> values;
++            http::server::server::parseParams(params, values);
++            if (values.size() < 3 || values.size() > 4 || !values.contains("changes") ||
++                !values.contains("expectedHash") || !values.contains("revision") ||
++                values.at("changes").size() > 32768 || values.at("revision") != "1")
++                throw std::invalid_argument("Expected bounded XDR changes, exact hash and fixture revision 1");
++            if (values.size() == 4 && (!values.contains("fail") || values.at("fail") != "before-persist"))
++                throw std::invalid_argument("Unsupported failure injection");
++            auto& lm = mApp.getLedgerManager();
++            auto previous = lm.getLastClosedLedgerHeader();
++            if (binToHex(previous.hash) != values.at("expectedHash") ||
++                previous.header.ledgerVersion != 29)
++                throw std::invalid_argument("Candidate identity changed or protocol unsupported");
++            std::vector<uint8_t> bytes;
++            decoder::decode_b64(values.at("changes"), bytes);
++            LedgerEntryChanges changes;
++            xdr::xdr_from_opaque(bytes, changes);
++            if (changes.empty() || changes.size() > 64)
++                throw std::invalid_argument("Expected 1 to 64 change records");
++            std::map<LedgerKey, LedgerEntry> states;
++            std::map<LedgerKey, std::optional<LedgerEntry>> mutations;
++            std::vector<LedgerEntry> created, updated;
++            std::vector<LedgerKey> removed;
++            {
++            LedgerTxn check(mApp.getLedgerTxnRoot());
++            for (auto const& change : changes) {
++                LedgerKey key;
++                std::optional<LedgerEntry> entry;
++                switch (change.type()) {
++                case LEDGER_ENTRY_STATE: entry = change.state(); break;
++                case LEDGER_ENTRY_CREATED: entry = change.created(); break;
++                case LEDGER_ENTRY_UPDATED: entry = change.updated(); break;
++                case LEDGER_ENTRY_REMOVED: key = change.removed(); break;
++                default: throw std::invalid_argument("Unsupported change kind");
++                }
++                if (entry) key = LedgerEntryKey(*entry);
++                if (key.type() != CONTRACT_DATA && key.type() != TTL)
++                    throw std::invalid_argument("Experimental delta accepts contract data and TTL only");
++                if (entry && (entry->lastModifiedLedgerSeq > previous.header.ledgerSeq || entry->ext.v() != 0))
++                    throw std::invalid_argument("Invalid fixture entry metadata");
++                auto existing = check.load(key);
++                if (change.type() == LEDGER_ENTRY_STATE) {
++                    if (!existing || existing.current() != *entry || !states.emplace(key,*entry).second)
++                        throw std::invalid_argument("Expected prior entry does not match Core");
++                    continue;
++                }
++                if (!mutations.emplace(key,entry).second)
++                    throw std::invalid_argument("Duplicate mutation");
++                if (change.type() == LEDGER_ENTRY_CREATED) {
++                    if (existing || states.contains(key)) throw std::invalid_argument("Creation replaces existing entry");
++                    created.push_back(*entry);
++                } else {
++                    if (!existing || !states.contains(key)) throw std::invalid_argument("Mutation lacks exact prior state");
++                    if (entry) updated.push_back(*entry); else removed.push_back(key);
++                }
++            }
++            for (auto const& [key, state] : states)
++                if (!mutations.contains(key)) throw std::invalid_argument("Unpaired state record");
++            for (auto const& [key, entry] : mutations) {
++                if (key.type() == TTL) {
++                    if (entry && entry->data.ttl().liveUntilLedgerSeq < previous.header.ledgerSeq)
++                        throw std::invalid_argument("Expired TTL is not a resident fixture");
++                    continue;
++                }
++                LedgerKey ttlKey(TTL);
++                ttlKey.ttl().keyHash = xdrSha256(key);
++                auto t = mutations.find(ttlKey);
++                if (!entry) {
++                    if (t == mutations.end() || t->second)
++                        throw std::invalid_argument("Deletion must include its TTL deletion");
++                } else if (t != mutations.end()) {
++                    if (!t->second) throw std::invalid_argument("Resident entry cannot lose TTL");
++                } else {
++                    auto ttl = check.load(ttlKey);
++                    if (!ttl || ttl.current().data.ttl().liveUntilLedgerSeq < previous.header.ledgerSeq)
++                        throw std::invalid_argument("Resident entry requires a live TTL");
++                }
++            }
++            }
++            auto& bm = mApp.getBucketManager();
++            auto& io = mApp.getClock().getIOContext();
++            auto delta = LiveBucket::fresh(bm, previous.header.ledgerVersion,
++                created, updated, removed, false, io, true);
++            auto& level = bm.getLiveBucketList().getLevel(0);
++            auto merged = LiveBucket::merge(bm, previous.header.ledgerVersion,
++                level.getCurr(), delta, {}, true, false, io, true);
++            if (values.contains("fail")) throw std::runtime_error("Injected candidate failure before checkpoint persistence");
++            level.setCurr(merged);
++            auto changed = previous;
++            bm.snapshotLedger(changed.header);
++            changed.header.skipList = previous.header.skipList;
++            changed.hash = xdrSha256(changed.header);
++            lm.markApplyStateReset();
++            lm.setLastClosedLedger(changed, false);
++            result["fixtureRevision"] = 1;
++            result["oldHash"] = binToHex(previous.hash);
++            result["newHash"] = binToHex(changed.hash);
++            result["ledger"] = changed.header.ledgerSeq;
++            result["closeTime"] = Json::UInt64(changed.header.scpValue.closeTime);
++            result["created"] = Json::UInt64(created.size());
++            result["updated"] = Json::UInt64(updated.size());
++            result["removed"] = Json::UInt64(removed.size());
++            result["requiresRestart"] = true;
++            result["history"] = "experimental synthetic fixture revision; previous history stays prior revision";
++        } catch (std::exception const& e) { result["exception"] = e.what(); }
++        response = result.toStyledString();
++    });
++
+ 
+ #ifdef BUILD_TESTS
+     addRoute("generateload", &CommandHandler::generateLoad);

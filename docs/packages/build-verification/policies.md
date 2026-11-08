@@ -78,4 +78,4 @@ proof that a signature was verified.
 `docker.containerNamePrefix` changes only the human-readable name prefix.
 Colibri always appends a unique execution ID and never reuses a prior build
 container. It is independent of
-[Quickstart’s reusable named-ledger lifecycle](../test-tooling/lifecycle.md).
+[Quickstart’s reusable named-ledger lifecycle](../test-tooling/quickstart/lifecycle.md).

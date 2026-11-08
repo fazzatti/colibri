@@ -1,16 +1,14 @@
 /** Generate declarations using one pinned compiler, independent of runtime lanes. */
 import { resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import { readPackageInventory } from "../package-inventory.ts";
-import {
-  type ApiChange,
-  type ApiSnapshot,
-  compareApis,
-  type Json,
-  normalizeDeclaration,
-} from "./api-model.ts";
+import { type ApiChange, type ApiSnapshot, compareApis } from "./api-model.ts";
 import { readPlan } from "./model.ts";
-import { declarationImport, generateDocumentation } from "./documentation.ts";
+import { DeclarationSnapshots } from "./api-symbols.ts";
+import { type BaselineCapture, releaseBaseline } from "./api-baseline.ts";
+import {
+  type ReferenceAttribution,
+  referenceAttributions,
+} from "./api-attribution.ts";
 import { git, planPath, repositoryRoot } from "./repository.ts";
 
 const update = Deno.args.includes("--update");
@@ -18,45 +16,10 @@ const report = {
   toolchain: Deno.version,
   changes: [] as ApiChange[],
   unreviewed: [] as ApiChange[],
+  baselineCapture: undefined as BaselineCapture | undefined,
+  referenceAttributions: undefined as ReferenceAttribution[] | undefined,
 };
 
-type Declaration = {
-  location: { filename: string };
-  kind: string;
-  def: { tsType?: { kind: string; value: string } };
-};
-type Symbol = { name: string; declarations: Declaration[] };
-const cache = new Map<string, Symbol[]>();
-async function loadSymbols(absolute: string): Promise<Symbol[]> {
-  const known = cache.get(absolute);
-  if (known) return known;
-  const data = JSON.parse(
-    await generateDocumentation(repositoryRoot, absolute),
-  );
-  if (data.version !== 2) {
-    throw new Error("API_SCHEMA: unsupported Deno doc JSON version");
-  }
-  const symbols = data.nodes[pathToFileURL(absolute).href]?.symbols;
-  if (!Array.isArray(symbols)) {
-    throw new Error(`API_MISSING_ENTRYPOINT: ${absolute}`);
-  }
-  cache.set(absolute, symbols);
-  return symbols;
-}
-function symbolMap(symbols: Symbol[]): Record<string, Json> {
-  return Object.fromEntries(
-    symbols.map((
-      symbol,
-    ): [string, Json] => [
-      symbol.name,
-      normalizeDeclaration(
-        symbol.declarations as unknown as Json,
-        pathToFileURL(repositoryRoot + "/").href,
-      ),
-    ])
-      .sort(([a], [b]) => a.localeCompare(b)),
-  );
-}
 try {
   if (Deno.version.deno !== "2.9.6") {
     throw new Error(
@@ -65,42 +28,13 @@ try {
   }
   const baselinePath = "_tools/releases/public-api.json";
   const packages = await readPackageInventory(repositoryRoot);
-  const scopes = await Promise.all(packages.map(async (pkg) => ({
-    directory: resolve(repositoryRoot, pkg.root),
-    imports: JSON.parse(
-      await Deno.readTextFile(resolve(repositoryRoot, pkg.root, "deno.json")),
-    ).imports ?? {},
-  })));
+  const declarations = new DeclarationSnapshots(repositoryRoot);
   const current: ApiSnapshot = {};
   for (const pkg of packages) {
     for (const [name, path] of Object.entries(pkg.exports)) {
       const absolute = resolve(repositoryRoot, pkg.root, path);
-      const symbols = await loadSymbols(absolute);
       const entrypoint = `${pkg.name}${name === "." ? "" : name.slice(1)}`;
-      current[entrypoint] = symbolMap(symbols);
-      // `export const BTX_ERRORS: typeof BuildTransactionErrors` is a real
-      // public namespace. Deno doc leaves it as a name: include its members too.
-      for (const symbol of symbols) {
-        for (const declaration of symbol.declarations) {
-          const type = declaration.def?.tsType;
-          if (
-            declaration.kind !== "variable" || type?.kind !== "typeQuery" ||
-            !/^\w+$/.test(type.value)
-          ) continue;
-          const filename = fileURLToPath(declaration.location.filename);
-          const source = await Deno.readTextFile(filename);
-          const imported = new RegExp(
-            `import\\s+\\*\\s+as\\s+${type.value}\\s+from\\s+["']([^"']+)["']`,
-          ).exec(source)?.[1];
-          if (!imported) continue;
-          const target = declarationImport(filename, imported, scopes);
-          if (target) {
-            current[entrypoint][`${symbol.name}::members`] = symbolMap(
-              await loadSymbols(target),
-            );
-          }
-        }
-      }
+      current[entrypoint] = await declarations.snapshot(absolute);
     }
   }
   const serialized = JSON.stringify(current, null, 2) + "\n";
@@ -138,12 +72,37 @@ try {
         await git(repositoryRoot, "show", `${plan.base}:${baselinePath}`),
       )
       : {};
-    const changes = compareApis(before, current);
+    const baseline = await releaseBaseline(
+      repositoryRoot,
+      plan.base,
+      before,
+      (capture) => {
+        report.baselineCapture = capture;
+      },
+    );
+    const changes = compareApis(baseline, current);
     report.changes = changes;
+    const attributions = await referenceAttributions(
+      repositoryRoot,
+      baseline,
+      current,
+      changes,
+      packages,
+      plan,
+    );
+    if (attributions.length) report.referenceAttributions = attributions;
+    const reviewedReferences = new Set(
+      attributions.map((item) =>
+        JSON.stringify([item.entrypoint, item.symbol])
+      ),
+    );
     for (const pkg of packages) {
       const relevant = changes.filter((change) =>
-        change.entrypoint === pkg.name ||
-        change.entrypoint.startsWith(`${pkg.name}/`)
+        (change.entrypoint === pkg.name ||
+          change.entrypoint.startsWith(`${pkg.name}/`)) &&
+        !reviewedReferences.has(
+          JSON.stringify([change.entrypoint, change.symbol]),
+        )
       );
       if (!relevant.length) continue;
       const intent = plan.packages[pkg.name];

@@ -64,7 +64,8 @@ export const TransferEventSchema: EventSchema<
  * const filter = TransferEvent.toTopicFilter({ from: "G..." });
  */
 export class TransferEvent extends EventTemplate<typeof TransferEventSchema> {
-  static override schema = TransferEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof TransferEventSchema = TransferEventSchema;
 
   /**
    * Checks if an event matches the SEP-41 TransferEvent schema.

@@ -61,7 +61,8 @@ export const ApproveEventSchema: EventSchema<
  * const filter = ApproveEvent.toTopicFilter({ from: "G..." });
  */
 export class ApproveEvent extends EventTemplate<typeof ApproveEventSchema> {
-  static override schema = ApproveEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof ApproveEventSchema = ApproveEventSchema;
 
   /** Checks the topics and both SEP-41 approve data representations. */
   static override is(event: Event): boolean {

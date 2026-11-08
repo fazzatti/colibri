@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "verifiedAt": "2026-10-13T05:02:12.685163+00:00",
+  "scope": "Pinned unmodified Core29 local source build, executable identity and startup/read/dispose checks on protocols28/29 under Deno2.7.11 and installed Node22.12/24.1. Full signed transaction/Soroban qualification remains pending direct owner approval.",
+  "sourceCommit": "a9d72b0cac3a89ebbcf926af449ac73089e0f8f7",
+  "sourceCleanAfterBootstrap": true,
+  "submodules": "All direct and recursive pins verified against source-lock.json before and after bootstrap.",
+  "newTools": [
+    {
+      "name": "automake",
+      "version": "1.19",
+      "url": "https://ftpmirror.gnu.org/automake/automake-1.19.tar.xz",
+      "sha256": "e3e2c2e3abf37898138db5b6c1d1dc35c9160c5978be7947d2c741705251d445",
+      "versionOutput": "automake (GNU automake) 1.19",
+      "executableSha256": "5abf4c589fe7f6001e42c7523eb228cee8229631ed7cda0cd1890481876ba69b",
+      "approval": "Supported require_escalated call accepted and executed; source archive verified before build.",
+      "installationScope": "Isolated temporary prefix; no system installation or configuration changes."
+    },
+    {
+      "name": "pkgconf",
+      "version": "3.0.8",
+      "url": "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.8.tar.xz",
+      "sha256": "943f0bc88bcaeceb630b00262e2a8ad5ea4fac3fba72a4267d8b9ec6b35d1194",
+      "versionOutput": "3.0.8",
+      "executableSha256": "66ecc78e5ad10f31af02275995d0ca1748e7cac99e520c2b83d7723df3d2a225",
+      "approval": "Supported require_escalated call accepted and executed; source archive verified before build.",
+      "installationScope": "Isolated temporary prefix; no system installation or configuration changes."
+    },
+    {
+      "name": "bison",
+      "version": "3.8.2",
+      "url": "https://ftpmirror.gnu.org/bison/bison-3.8.2.tar.xz",
+      "sha256": "9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2",
+      "versionOutput": "bison (GNU Bison) 3.8.2",
+      "executableSha256": "95e70bfb89235d12ce3524e2d374ebef8187e9dda1bc143510c22f7f28e870de",
+      "approval": "Supported require_escalated call accepted and executed; source archive verified before build.",
+      "installationScope": "Isolated temporary prefix; no system installation or configuration changes."
+    }
+  ],
+  "existingToolchain": {
+    "os": "macOS27.0.1 (26A434)",
+    "architecture": "arm64",
+    "macosSdk": "27.0",
+    "compiler": "Apple clang21.0.0 (clang-2100.3.34.2)",
+    "rustc": "1.95.0 (59807616e 2026-04-14)",
+    "cargo": "1.95.0 (f2d3ce0bd 2026-03-21)",
+    "autoconf": "2.72",
+    "gnuLibtool": "2.5.4",
+    "flex": "2.6.4",
+    "make": "GNU Make3.81"
+  },
+  "verifiedStages": [
+    "Official release has source archives only; no uploaded compatible macOS executable",
+    "Pinned clean Core29 source plus all submodules",
+    "libsodium and xdrpp bootstrap",
+    "Stock Core autogen.sh --skip-submodules",
+    "Stock configure --disable-postgres --disable-tests",
+    "Installed Bison2.3 fails the Core query parser requirement; isolated Bison3.8.2 clears that stage",
+    "Full non-fastdev stock Core29 compilation and linking completed with make exit0 and the recorded debug-symbol-only Cargo profile variation",
+    "Executable version, maximum protocol, current embedded host, SHA256 and system-only dynamic libraries verified",
+    "Startup/read/dispose-only protocols28/29 passed under source Deno2.7.11 and the final installed Node22.12/24.1 package with identical initial ledger hashes",
+    "Owned compiler intermediates removed; executable and all26144 recursively tracked source-file hashes preserved; no owned process remains"
+  ],
+  "buildState": "Completed successfully with make exit0. Trusted local binary built from clean pinned source; full signed transaction qualification remains pending direct owner approval.",
+  "constraints": [
+    "No Core source patches; no fastdev or next-protocol flags",
+    "No global tool/environment/security setting changes",
+    "Fresh stock Soroban genesis limits include 2000-byte WASM maximum, 3200-byte per-transaction disk-read/write caps, 2500000 instructions",
+    "Signed local Soroban upload/deploy/invoke probe was denied before execution; direct owner approval remains pending"
+  ],
+  "evidenceFiles": [
+    "preflight-core29-ready.json",
+    "preflight-after-bootstrap.json",
+    "core-autogen.log",
+    "core-configure.log",
+    "core-build.log",
+    "core-build-bison.log",
+    "bison-receipt.json",
+    "soroban-probe-denied.json",
+    "guarded-build.json",
+    "disk-guard.log",
+    "core-build-guarded.log",
+    "rust-host-compiler-flags.json",
+    "core29-version.txt",
+    "core29-linked-libraries.txt",
+    "core29-manifest.json",
+    "startup-only.mjs",
+    "startup-receipt.json",
+    "deno-2.7.11-core29-startup.log",
+    "node-22.12-core29-startup.log",
+    "node-24.1-core29-startup.log",
+    "cleanup-receipt.json",
+    "cleanup-summary.json",
+    "tracked-source-before-cleanup.json",
+    "processes-final.json",
+    "preflight-after-cleanup-ready.json"
+  ],
+  "evidenceDirectory": "/tmp/colibri-env-results/core-followup",
+  "reproducibility": "Inputs are pinned; no bit-for-bit reproducible binary claim and no supported executable catalog entry.",
+  "spaceAtFailure": {
+    "sourceAndPartialOutputs": "1.7GiB",
+    "isolatedCargoCache": "279MiB",
+    "isolatedBuildTools": "89MiB",
+    "evidence": "16MiB",
+    "generatedObjectsBytes": 678401920,
+    "generatedArchivesBytes": 44897800
+  },
+  "buildProfileVariation": {
+    "CARGO_PROFILE_RELEASE_DEBUG": "false",
+    "scope": "Process-local Cargo release debug-symbol suppression only. All9 host rustc commands and the Core Rust bridge retained opt-level=3 and carried strip=debuginfo; p26-p29 retained overflow-checks=on; no debug-assertions override. No source patches.",
+    "CXXFLAGS": "Original generated flags retained, including -O2 and -gdwarf-3."
+  },
+  "executable": {
+    "sha256": "3a7e17996a7a968baa47d30f8c712adac328c90da9c59e8fcdb741451376a262",
+    "version": "v29.0.0",
+    "maximumProtocol": 29,
+    "target": "Mach-O64 arm64",
+    "embeddedCurrentHost": {
+      "version": "29.0.0",
+      "revision": "a721944b5a4ea830a4bf5c2dbb8dbe8c1e1354c5"
+    },
+    "linkedLibraries": [
+      "/usr/lib/libSystem.B.dylib",
+      "/usr/lib/libc++.1.dylib"
+    ],
+    "distribution": "Local build; not an official distributed binary; no supported public executable catalog entry."
+  },
+  "sourceCleanAfterBuildAndCleanup": true,
+  "runtimeChecks": {
+    "receipt": "startup-receipt.json",
+    "protocols": [
+      28,
+      29
+    ],
+    "runtimes": [
+      "Deno2.7.11 source",
+      "Node22.12.0 installed npm artifact",
+      "Node24.1.0 installed npm artifact"
+    ],
+    "scope": "Startup, initial empty ledger, SDK read-only facade and disposal only. No signed transactions, account creation, contract upload/deployment/invocation, replay or protocol upgrade tested on this Core29 binary.",
+    "initialHashes": {
+      "28": "27b32e115d1528ea2724f95ab0c90db01198381d5707a7f089e06ec08f11f3f1",
+      "29": "98d7be1aa2f2226f17b7084e030df5109b034541e1d0a2743d593ea2c2d23a3b"
+    },
+    "artifactSha256": "f80f04e812ff36b9629114e4dccb2a77c347dcf3ad7aae43705f094d4ef78662"
+  },
+  "cleanup": {
+    "removedDirectories": [
+      "/tmp/colibri-core29-source/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p21/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p22/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p23/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p24/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p25/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p26/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p27/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p28/target",
+      "/tmp/colibri-core29-source/src/rust/soroban/p29/target"
+    ],
+    "removedNativeIntermediateCount": 576,
+    "removedFileCount": 12198,
+    "logicalBytesSum": 5311060246,
+    "allocatedBytesSum": 5349330944,
+    "diskFreeBeforeBytes": 2985984000,
+    "diskFreeAfterBytes": 8110080000,
+    "observedDiskFreeDeltaBytes": 5124096000,
+    "diskFreeDeltaCaveat": "Host-wide observed delta can also reflect other concurrent tasks; removed paths and per-file sizes are recorded separately.",
+    "source": {
+      "commit": "a9d72b0cac3a89ebbcf926af449ac73089e0f8f7",
+      "trackedRecursiveFileCount": 26144,
+      "sha256Before": "0607581fa343b181b7db44a34d81cfbee82aab533759f0faa0d0f7b1446d1ae7",
+      "sha256After": "0607581fa343b181b7db44a34d81cfbee82aab533759f0faa0d0f7b1446d1ae7",
+      "statusCleanAfter": true,
+      "fileManifest": "tracked-source-before-cleanup.json"
+    },
+    "binary": {
+      "path": "/tmp/colibri-core29-source/src/stellar-core",
+      "sha256Before": "3a7e17996a7a968baa47d30f8c712adac328c90da9c59e8fcdb741451376a262",
+      "sha256After": "3a7e17996a7a968baa47d30f8c712adac328c90da9c59e8fcdb741451376a262",
+      "versionAfter": "v29.0.0"
+    },
+    "receipt": "cleanup-receipt.json",
+    "processReceipt": "processes-final.json",
+    "ownedProcessesRemaining": 0
+  },
+  "postCleanupPreflight": "Ready: clean pinned source and every direct/nested submodule retained; exact existing Rust1.95.0 plus isolated approved tools available. Earlier preflight-after-cleanup.json used an incorrect PATH prefix without /bin and omitted rustup; the corrected process-local PATH check passed without installation or environment mutation."
+}

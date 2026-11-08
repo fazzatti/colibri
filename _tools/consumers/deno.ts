@@ -1,5 +1,6 @@
 /** Run the preserved consumers on Deno without workspace package substitution. */
 import { consumerFiles } from "./fixtures.ts";
+import { checkDenoEnvConsumer } from "../env-consumers/compatibility.ts";
 import { checkResolvedSdk, command, prepareSource } from "./environment.ts";
 
 export async function checkDenoConsumer(sdk: string): Promise<void> {
@@ -27,6 +28,7 @@ export async function checkDenoConsumer(sdk: string): Promise<void> {
         `fixtures/${fixture}`,
       ], temporary);
     }
+    await checkDenoEnvConsumer(temporary);
     console.log(
       `Deno consumer passed: ${Deno.version.deno} / TS ${Deno.version.typescript} / SDK selection ${sdk}`,
     );

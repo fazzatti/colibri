@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-10-13T13:16:52.748Z",
+  "kind": "regenerated, not byte-recovered original",
+  "sourceRun": "run-JECzit",
+  "sourceRunReceiptSha256": "7538b8be75516dbc1c8c8534044f7cefd4e6c634111b8efe393f4e368a96d84c",
+  "generatorProbeSha256": "307a62493bda55fb873317a02c33df6614e2d2cc0d09959868187f9b6d357378",
+  "fixtureSha256": "816f0439e3a29827adc2bc39488164eb8ac034a00e1d9dfe707a392cc5f532b9",
+  "binarySha256": "b63ba3b496a9a4124f279d5de7e516c5ff0c82b3901a0a3cfb9a6f6ca8e3d00a",
+  "protocol": 20,
+  "stockGenesis": true,
+  "network": "private isolated Core test ledger",
+  "ledgerSequence": 3,
+  "closeTime": "1700001000",
+  "syntheticAccountSeedByte": 41,
+  "historicalFixtureHash": null,
+  "originalBytesRecovered": false
+}

@@ -18,6 +18,7 @@
     "../../../plugins/sep29/**/*.ts",
     "../../../test-tooling/**/*.ts",
     "../../../contract-bindings/**/*.ts",
-    "../../../react/**/*.ts"
+    "../../../react/**/*.ts",
+    "../../../test-ledger-engines/**/*.ts"
   ]
 }

@@ -53,6 +53,35 @@ requires an interoperability review; its version number alone does not determine
 Colibri's bump. Colibri does not hide an incompatible SDK change behind a new
 wrapper solely to avoid a major release.
 
+## In-process tests and bound RPC connections
+
+Core **3.1.0** adds the optional
+[`NetworkConfig.rpcConnection`](../core/network.md#bind-an-existing-rpc-client)
+descriptor and focused account/signer exports. Existing URL configurations and
+explicit client injection remain supported. Consumers that accept both arguments
+prefer explicit `rpc`, then the bound server, then URL construction; APIs with
+exclusive connection alternatives retain that requirement.
+
+| Package             | Version carrying the connection/Env feature        |
+| ------------------- | -------------------------------------------------- |
+| Core                | 3.1.0                                              |
+| React               | 0.7.0                                              |
+| RPC Streamer        | 3.1.0                                              |
+| WebAuth             | 3.1.0                                              |
+| Channel Accounts    | 3.2.0                                              |
+| Test Tooling        | 2.1.0                                              |
+| Test Ledger Engines | 0.1.0, optional initial historical-profile catalog |
+
+React, RPC Streamer, WebAuth, Channel Accounts and Test Tooling require Core
+`^3.1.0` for this public connection field. A connection reuses an actual native
+SDK server; it does not provide signing authority or add capabilities to its
+backend. For portable tests, pass
+[`env.networkConfig`](../packages/test-tooling/env.md#use-ordinary-colibri-clients)
+to ordinary clients and keep signers explicit.
+[Env snapshots](../packages/test-tooling/env/snapshots.md#reset-and-fork-a-world)
+remain tied to the exact engine/profile and supported schema; they are not
+cross-protocol migration files.
+
 ## Core 3.0 and SDK 17.2.1 migration
 
 This release requires Stellar JavaScript SDK **17.2.1 or later within 17.x**.

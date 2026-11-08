@@ -52,6 +52,22 @@ describe("native streamer connections", () => {
       );
     }
   });
+  it("uses a bound native client without a URL in all constructors", () => {
+    const rpc = new Server(url, { allowHttp: true });
+    const bound = NetworkConfig.CustomNet({
+      networkPassphrase: "test",
+      rpcConnection: { server: rpc, identity: "world" },
+    });
+    for (
+      const create of [
+        createEventStreamer,
+        createLedgerStreamer,
+        (config: EventStreamerConfig) => new RPCStreamer(config),
+      ]
+    ) {
+      assertEquals(create({ networkConfig: bound }).rpc, rpc);
+    }
+  });
   it("rejects ambiguous runtime inputs and invalid URLs with occurrence-specific errors", () => {
     const rpc = new Server("https://rpc.example.com");
     const cases: [unknown, Code][] = [

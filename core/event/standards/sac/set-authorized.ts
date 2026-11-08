@@ -62,7 +62,9 @@ export const SetAuthorizedEventSchema: EventSchema<
 export class SetAuthorizedEvent extends EventTemplate<
   typeof SetAuthorizedEventSchema
 > {
-  static override schema = SetAuthorizedEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof SetAuthorizedEventSchema =
+    SetAuthorizedEventSchema;
 
   /** The address being (de-)authorized. */
   get account(): string {

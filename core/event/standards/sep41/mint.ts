@@ -58,7 +58,8 @@ export const MintEventSchema: EventSchema<
  * const filter = MintEvent.toTopicFilter({ to: "G..." });
  */
 export class MintEvent extends EventTemplate<typeof MintEventSchema> {
-  static override schema = MintEventSchema;
+  /** Schema used to validate and decode this event. */
+  static override schema: typeof MintEventSchema = MintEventSchema;
 
   /**
    * Checks if an event matches the SEP-41 MintEvent schema.

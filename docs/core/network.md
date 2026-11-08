@@ -77,14 +77,73 @@ Network presets are configuration, not endpoint health checks or guarantees of
 archive retention. Public provider availability, rate limits, and credentials
 are controlled by the provider.
 
-| Field               | Type       | Description                          |
-| ------------------- | ---------- | ------------------------------------ |
-| `rpcUrl`            | `string?`  | Soroban RPC endpoint                 |
-| `archiveRpcUrl`     | `string?`  | Archive RPC endpoint for older data  |
-| `horizonUrl`        | `string?`  | Horizon endpoint                     |
-| `friendbotUrl`      | `string?`  | Friendbot endpoint for test networks |
-| `allowHttp`         | `boolean?` | Allow non-HTTPS endpoints            |
-| `networkPassphrase` | `string`   | Stellar network passphrase           |
+| Field               | Type             | Description                                  |
+| ------------------- | ---------------- | -------------------------------------------- |
+| `rpcUrl`            | `string?`        | Soroban RPC endpoint                         |
+| `rpcConnection`     | `RpcConnection?` | Bound native SDK server and runtime identity |
+| `archiveRpcUrl`     | `string?`        | Archive RPC endpoint for older data          |
+| `horizonUrl`        | `string?`        | Horizon endpoint                             |
+| `friendbotUrl`      | `string?`        | Friendbot endpoint for test networks         |
+| `allowHttp`         | `boolean?`       | Allow non-HTTPS endpoints                    |
+| `networkPassphrase` | `string`         | Stellar network passphrase                   |
+
+## Bind an existing RPC client
+
+`CustomNet` can carry an existing native Stellar SDK `Server` through
+`rpcConnection: { server, identity }`. This lets ordinary clients reuse a custom
+transport or an [in-process Env](../packages/test-tooling/env.md) without
+passing the same `rpc` argument at every call site. A bound configuration does
+not need an RPC URL.
+
+This complete helper constructs a contract client from a caller-owned server.
+Construction performs no RPC request. Supply the server's actual network
+passphrase, a stable identity for that data source, and the contract address:
+
+<!-- deno-check -->
+
+```ts
+import { Contract, type ContractId } from "@colibri/core";
+import { NetworkConfig } from "@colibri/core/network";
+import type { rpc } from "stellar-sdk";
+
+export function contractForConnection(
+  server: rpc.Server,
+  identity: string,
+  networkPassphrase: string,
+  contractId: ContractId,
+): Contract {
+  const networkConfig = NetworkConfig.CustomNet({
+    networkPassphrase,
+    rpcConnection: { server, identity },
+  });
+  return new Contract({ networkConfig, contractConfig: { contractId } });
+}
+```
+
+The configuration copies and freezes the descriptor. Its `server` remains the
+same client object, owned by the caller; Colibri does not clone it, change its
+transport options or close it. `identity` is a nonempty runtime cache identity,
+not a network passphrase, endpoint or credential. Independent in-memory worlds
+need different identities even when they share a passphrase. Preserve an
+identity while reusing one connection, and construct a new configuration when
+replacing the descriptor. A malformed descriptor raises
+[`NET_003`](../reference/errors/core-network.md).
+
+Clients that accept both `rpc` and `networkConfig`, including `Contract` and the
+built-in pipelines, resolve them in this order:
+
+1. An explicit `rpc` argument.
+2. `networkConfig.rpcConnection.server`.
+3. A new server using `networkConfig.rpcUrl` and `allowHttp`.
+
+The supplied server already owns its HTTP/transport configuration. Binding it
+does not verify that it serves the configured passphrase or add capabilities to
+its backend. [`LedgerEntries`](ledger-entries.md) still accepts exactly one of
+`rpc` or `networkConfig`; choose the latter to use a bound connection.
+[RPC Streamer](../packages/rpc-streamer/configuration.md) likewise keeps its
+exclusive connection alternatives. Runtime clients belong in the running
+application; persist endpoint/configuration data rather than serializing a
+server instance.
 
 ## Choosing RPC Endpoints
 
@@ -127,7 +186,7 @@ import {
   LocalSigner,
   NetworkConfig,
 } from "@colibri/core";
-import { Operation } from "npm:@stellar/stellar-sdk";
+import { Operation } from "stellar-sdk";
 
 const network = NetworkConfig.TestNet();
 const signer = LocalSigner.fromSecret("S...");

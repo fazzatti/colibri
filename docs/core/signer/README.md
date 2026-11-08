@@ -4,6 +4,13 @@ The Signer module defines independent capabilities for transaction envelopes and
 Soroban authorization entries. A Soroban configuration can mix signers that
 implement either capability.
 
+The focused `@colibri/core/signers` entrypoint exports `LocalSigner` and shared
+signer types, including `KeypairSigner`, `EnvelopeSigner` and `AuthEntrySigner`.
+The existing Core root exports remain available for all signer implementations.
+A [public account identity](../account.md) or bound
+[network connection](../network.md#bind-an-existing-rpc-client) supplies no
+signer; each write still selects its required capabilities explicitly.
+
 ## Signer Capabilities
 
 ```ts

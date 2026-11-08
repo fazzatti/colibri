@@ -53,7 +53,9 @@ export async function copyRuntime(from: string, to: string): Promise<void> {
     const source = resolve(from, entry.name);
     const target = resolve(to, entry.name);
     if (entry.isDirectory) await copyRuntime(source, target);
-    else if (entry.isFile && /(?:\.ts|\.json|\.md|LICENSE)$/.test(entry.name)) {
+    else if (
+      entry.isFile && /(?:\.ts|\.json|\.md|\.txt|LICENSE)$/.test(entry.name)
+    ) {
       await Deno.copyFile(source, target);
     }
   }

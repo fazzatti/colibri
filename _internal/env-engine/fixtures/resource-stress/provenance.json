@@ -1,0 +1,54 @@
+{
+  "format": "colibri-env-guest-fixture-v1",
+  "purpose": "task1114 actual CPU/memory/output/entry/depth tests; no business authorization mock",
+  "target": "wasm32v1-none",
+  "sdk": "28.0.0",
+  "buildCommand": [
+    "stellar",
+    "contract",
+    "build",
+    "--manifest-path",
+    "_internal/env-engine/fixtures/resource-stress/Cargo.toml",
+    "--locked",
+    "--optimize",
+    "--config-dir",
+    "$fixture_config",
+    "--no-cache",
+    "--out-dir",
+    "$fixture_artifacts"
+  ],
+  "compilerSelection": "rustup toolchain 1.96.0-aarch64-apple-darwin: rustc",
+  "buildSettings": {
+    "offline": true,
+    "locked": true,
+    "optimize": true,
+    "sourceDateEpoch": 0,
+    "singleJob": true
+  },
+  "wasm": {
+    "sha256": "00e341711377fdcb153c5d0af3751e09511d27c3160c645a2cb523406d7dd99e",
+    "byteLength": 1934
+  },
+  "sourceFiles": {
+    "_internal/env-engine/fixtures/resource-stress/Cargo.toml": "d3b22fa6130a525853fb2654b2fa45276023e595c83f654034979687820256d4",
+    "_internal/env-engine/fixtures/resource-stress/Cargo.lock": "a6a7fc21f14141540420c8ab3a31853b8bfc642b8b2f8612a297778c6ab65f27",
+    "_internal/env-engine/fixtures/resource-stress/src/lib.rs": "e33b788dd29dccc53c5bc245716d0e23d52377caf92888ab35b7c61ca17210e5"
+  },
+  "exports": [
+    "burn",
+    "deep",
+    "grow",
+    "output",
+    "store"
+  ],
+  "qualification": {
+    "profiles": [
+      28,
+      29
+    ],
+    "directHelperObservationSteps": 58,
+    "originalSignedCoreApplicationParityEstablished": false,
+    "libraryEngineAdoption": false
+  },
+  "buildEvidence": "task1114-resource-guest-build-20261102-02"
+}

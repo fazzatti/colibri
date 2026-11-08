@@ -1,0 +1,322 @@
+--- a/src/herder/HerderImpl.cpp
++++ b/src/herder/HerderImpl.cpp
+@@ -1,3 +1,4 @@
++#include "util/FixtureLedgerTime.h"
+ // Copyright 2014 Stellar Development Foundation and contributors. Licensed
+ // under the Apache License, Version 2.0. See the COPYING file at the root
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+@@ -581,7 +582,7 @@
+ HerderImpl::broadcast(SCPEnvelope const& e)
+ {
+     ZoneScoped;
+-    if (!mApp.getConfig().MANUAL_CLOSE)
++    if (!mApp.getConfig().MANUAL_CLOSE || hasFixtureLedgerTime(mApp.getClock()))
+     {
+         auto m = std::make_shared<StellarMessage>();
+         m->type(SCP_MESSAGE);
+@@ -717,7 +718,7 @@
+ 
+     if (enforceRecent)
+     {
+-        auto now = VirtualClock::to_time_t(mApp.getClock().system_now());
++        auto now = VirtualClock::to_time_t(fixtureLedgerTime(mApp.getClock()));
+         if (now >= mApp.getConfig().MAXIMUM_LEDGER_CLOSETIME_DRIFT)
+         {
+             ctCutoff = now - mApp.getConfig().MAXIMUM_LEDGER_CLOSETIME_DRIFT;
+@@ -1211,7 +1212,7 @@
+ std::chrono::milliseconds
+ HerderImpl::ctValidityOffset(uint64_t ct, std::chrono::milliseconds maxCtOffset)
+ {
+-    auto maxCandidateCt = mApp.getClock().system_now() + maxCtOffset +
++    auto maxCandidateCt = fixtureLedgerTime(mApp.getClock()) + maxCtOffset +
+                           Herder::MAX_TIME_SLIP_SECONDS;
+     auto minCandidateCt = VirtualClock::from_time_t(ct);
+ 
+@@ -1376,7 +1377,7 @@
+     //
+     // where nominationBudget is the slow-nomination allowance described above.
+     auto externalizedSystemTime = VirtualClock::from_time_t(consensusCloseTime);
+-    auto currentSystemTime = mApp.getClock().system_now();
++    auto currentSystemTime = fixtureLedgerTime(mApp.getClock());
+     auto timeSinceNetworkLedgerStart =
+         std::chrono::duration_cast<std::chrono::milliseconds>(
+             currentSystemTime - externalizedSystemTime);
+@@ -1679,7 +1680,7 @@
+     // close time. We don't know how much time it will take to reach consensus
+     // so this is the most appropriate value to use as closeTime.
+     uint64_t nextCloseTime =
+-        VirtualClock::to_time_t(mApp.getClock().system_now());
++        VirtualClock::to_time_t(fixtureLedgerTime(mApp.getClock()));
+     if (ledgerSeqToTrigger == lcl.header.ledgerSeq + 1)
+     {
+         auto it = mDriftCTSlidingWindow.find(ledgerSeqToTrigger);
+--- a/src/herder/HerderSCPDriver.cpp
++++ b/src/herder/HerderSCPDriver.cpp
+@@ -1,3 +1,4 @@
++#include "util/FixtureLedgerTime.h"
+ // Copyright 2017 Stellar Development Foundation and contributors. Licensed
+ // under the Apache License, Version 2.0. See the COPYING file at the root
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+@@ -283,7 +284,7 @@
+     }
+ 
+     // Check closeTime (not too far in future)
+-    uint64_t timeNow = mApp.timeNow();
++    uint64_t timeNow = VirtualClock::to_time_t(fixtureLedgerTime(mApp.getClock()));
+     if (b.closeTime > timeNow + Herder::MAX_TIME_SLIP_SECONDS.count())
+     {
+         CLOG_TRACE(Herder,
+--- a/src/main/ApplicationImpl.cpp
++++ b/src/main/ApplicationImpl.cpp
+@@ -1,3 +1,4 @@
++#include "util/FixtureLedgerTime.h"
+ // Copyright 2014 Stellar Development Foundation and contributors. Licensed
+ // under the Apache License, Version 2.0. See the COPYING file at the root
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+@@ -991,6 +992,14 @@
+             setManualCloseVirtualTime(manualCloseTime);
+             advanceToLedgerBeforeManualCloseTarget(targetLedgerSeq);
+         }
++        else if (hasFixtureLedgerTime(getClock()))
++        {
++            if (!manualCloseTime)
++                throw std::invalid_argument("Fixture overlay close requires explicit closeTime");
++            auto const& last = getLedgerManager().getLastClosedLedgerHeader().header;
++            prepareFixtureLedgerTime(getClock(), last.ledgerSeq,
++                last.scpValue.closeTime, targetLedgerSeq, *manualCloseTime);
++        }
+         else
+         {
+             // These may only be specified if RUN_STANDALONE is configured.
+--- a/src/main/CommandHandler.cpp
++++ b/src/main/CommandHandler.cpp
+@@ -1,3 +1,4 @@
++#include "util/FixtureLedgerTime.h"
+ // Copyright 2014 Stellar Development Foundation and contributors. Licensed
+ // under the Apache License, Version 2.0. See the COPYING file at the root
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+@@ -344,7 +345,8 @@
+     std::map<std::string, std::string> retMap;
+     http::server::server::parseParams(params, retMap);
+ 
+-    if (!retMap.empty() && !mApp.getConfig().RUN_STANDALONE)
++    if (!retMap.empty() && !mApp.getConfig().RUN_STANDALONE &&
++        !hasFixtureLedgerTime(mApp.getClock()))
+     {
+         throw std::invalid_argument(
+             "The 'manualclose' command accepts parameters only if the "
+@@ -354,6 +356,17 @@
+     auto manualLedgerSeq = parseOptionalParam<uint32_t>(retMap, "ledgerSeq");
+     auto manualCloseTime = parseOptionalParam<TimePoint>(retMap, "closeTime");
+ 
++    if (retMap.contains("prepare"))
++    {
++        if (retMap.at("prepare") != "true" || mApp.getConfig().NODE_IS_VALIDATOR ||
++            !manualLedgerSeq || !manualCloseTime)
++            throw std::invalid_argument("Fixture preparation requires a reader, ledgerSeq and closeTime");
++        auto const& last = mApp.getLedgerManager().getLastClosedLedgerHeader().header;
++        prepareFixtureLedgerTime(mApp.getClock(), last.ledgerSeq,
++            last.scpValue.closeTime, *manualLedgerSeq, *manualCloseTime);
++        retStr = "Prepared fixture ledger time; no ledger was applied";
++        return;
++    }
+     retStr = mApp.manualClose(manualLedgerSeq, manualCloseTime);
+ }
+ 
+--- a/src/main/CommandLine.cpp
++++ b/src/main/CommandLine.cpp
+@@ -1,3 +1,4 @@
++#include "util/FixtureLedgerTime.h"
+ // Copyright 2018 Stellar Development Foundation and contributors. Licensed
+ // under the Apache License, Version 2.0. See the COPYING file at the root
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+@@ -1569,6 +1570,7 @@
+     std::string stream;
+     bool waitForConsensus = false;
+     bool explicitClock = false;
++    bool ledgerClock = false;
+     return runWithHelp(
+         args,
+         {configurationParser(configOption),
+@@ -1576,7 +1578,9 @@
+          metadataOutputStreamParser(stream),
+          waitForConsensusParser(waitForConsensus),
+          clara::Opt(explicitClock)["--colibri-explicit-clock"](
+-             "Local fixture only: hold standalone manual time while idle")},
++             "Local fixture only: hold standalone manual time while idle"),
++         clara::Opt(ledgerClock)["--colibri-ledger-clock"](
++             "Local fixture only: explicit ledger time with live runtime timers")},
+         [&] {
+             Config cfg;
+             std::shared_ptr<VirtualClock> clock;
+@@ -1593,6 +1597,16 @@
+                 {
+                     throw std::invalid_argument(
+                         "Explicit clock requires a standalone manual validator");
++                }
++                if (ledgerClock && (explicitClock || cfg.RUN_STANDALONE ||
++                    cfg.PUBLIC_HTTP_PORT || !cfg.HTTP_PORT ||
++                    cfg.MANUAL_CLOSE != cfg.NODE_IS_VALIDATOR ||
++                    cfg.QUORUM_SET.threshold != 1 ||
++                    cfg.QUORUM_SET.validators.size() != 1 ||
++                    !cfg.QUORUM_SET.innerSets.empty() ||
++                    (cfg.NODE_IS_VALIDATOR && cfg.QUORUM_SET.validators[0] != cfg.NODE_SEED.getPublicKey())))
++                {
++                    throw std::invalid_argument("Fixture ledger clock requires local overlay HTTP, a single-validator quorum, and a manual validator or non-manual reader");
+                 }
+                 cfg.DISABLE_BUCKET_GC = disableBucketGC;
+                 maybeSetMetadataOutputStream(cfg, stream);
+@@ -1622,12 +1636,19 @@
+ 
+                 // Second, setup the app with the final configuration.
+                 clock = std::make_shared<VirtualClock>(clockMode);
++                if (ledgerClock) requestFixtureOverlayLoopback(*clock);
+                 app = setupApp(cfg, *clock);
+                 if (!app)
+                 {
+                     LOG_ERROR(DEFAULT_LOG,
+                               "Unable to setup the application to run");
+                     return 1;
++                }
++                if (ledgerClock)
++                {
++                    app->start();
++                    initializeFixtureLedgerTime(*clock, app->getLedgerManager()
++                        .getLastClosedLedgerHeader().header.scpValue.closeTime);
+                 }
+                 if (explicitClock)
+                 {
+--- a/src/overlay/PeerDoor.cpp
++++ b/src/overlay/PeerDoor.cpp
+@@ -3,6 +3,7 @@
+ // of this distribution or at http://www.apache.org/licenses/LICENSE-2.0
+ 
+ #include "PeerDoor.h"
++#include "util/FixtureLedgerTime.h"
+ #include "Peer.h"
+ #include "main/Application.h"
+ #include "main/Config.h"
+@@ -30,7 +31,11 @@
+ 
+     if (!mApp.getConfig().RUN_STANDALONE)
+     {
+-        tcp::endpoint endpoint(tcp::v4(), mApp.getConfig().PEER_PORT);
++        tcp::endpoint endpoint(
++            fixtureOverlayLoopback(mApp.getClock())
++                ? asio::ip::address_v4::loopback()
++                : asio::ip::address_v4::any(),
++            mApp.getConfig().PEER_PORT);
+         CLOG_INFO(Overlay, "Binding to endpoint {}:{}",
+                   endpoint.address().to_string(), endpoint.port());
+         mAcceptor.open(endpoint.protocol());
+--- /dev/null
++++ b/src/util/FixtureLedgerTime.h
+@@ -0,0 +1,15 @@
++#pragma once
++#include "util/Timer.h"
++#include <cstdint>
++namespace stellar
++{
++void requestFixtureOverlayLoopback(VirtualClock& clock);
++bool fixtureOverlayLoopback(VirtualClock const& clock);
++// Private local-fixture policy; transport/steady timers retain their upstream clock.
++bool hasFixtureLedgerTime(VirtualClock const& clock);
++VirtualClock::system_time_point fixtureLedgerTime(VirtualClock const& clock);
++void initializeFixtureLedgerTime(VirtualClock& clock, uint64_t savedTime);
++void prepareFixtureLedgerTime(VirtualClock& clock, uint32_t currentLedger,
++                             uint64_t lastTime, uint32_t nextLedger,
++                             uint64_t nextTime);
++}
+--- a/src/util/Timer.cpp
++++ b/src/util/Timer.cpp
+@@ -4,6 +4,8 @@
+ 
+ #include "util/Timer.h"
+ #include "util/ManualClock.h"
++#include "util/FixtureLedgerTime.h"
++#include <unordered_map>
+ #include "main/Application.h"
+ #include "util/GlobalChecks.h"
+ #include "util/Logging.h"
+@@ -24,6 +26,8 @@
+ {
+ std::mutex explicitClockMutex;
+ std::unordered_set<VirtualClock const*> explicitClocks;
++std::unordered_map<VirtualClock const*, uint64_t> fixtureLedgerTimes;
++std::unordered_set<VirtualClock const*> fixtureLoopbackClocks;
+ }
+ void
+ setExplicitClock(VirtualClock& clock, bool enabled)
+@@ -44,6 +48,63 @@
+     return explicitClocks.contains(&clock);
+ }
+ 
++
++void
++requestFixtureOverlayLoopback(VirtualClock& clock)
++{
++    releaseAssert(threadIsMain());
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    fixtureLoopbackClocks.insert(&clock);
++}
++bool
++fixtureOverlayLoopback(VirtualClock const& clock)
++{
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    return fixtureLoopbackClocks.contains(&clock);
++}
++bool
++hasFixtureLedgerTime(VirtualClock const& clock)
++{
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    return fixtureLedgerTimes.contains(&clock);
++}
++VirtualClock::system_time_point
++fixtureLedgerTime(VirtualClock const& clock)
++{
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    auto it = fixtureLedgerTimes.find(&clock);
++    return it == fixtureLedgerTimes.end() ? clock.system_now()
++        : VirtualClock::from_time_t(it->second);
++}
++void
++initializeFixtureLedgerTime(VirtualClock& clock, uint64_t savedTime)
++{
++    releaseAssert(threadIsMain());
++    if (clock.getMode() != VirtualClock::REAL_TIME || savedTime > 7258118400ULL)
++        throw std::invalid_argument("Fixture ledger policy requires real runtime time and a representable saved time");
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    if (!fixtureLedgerTimes.emplace(&clock, savedTime).second)
++        throw std::invalid_argument("Fixture ledger policy already initialized");
++}
++void
++prepareFixtureLedgerTime(VirtualClock& clock, uint32_t currentLedger,
++                        uint64_t lastTime, uint32_t nextLedger, uint64_t nextTime)
++{
++    releaseAssert(threadIsMain());
++    if (currentLedger >= 2147483646U || nextLedger != currentLedger + 1 ||
++        nextTime <= lastTime || nextTime > 7258118400ULL)
++        throw std::invalid_argument("Fixture close requires exactly the next ledger and an increasing representable time");
++    std::lock_guard<std::mutex> lock(explicitClockMutex);
++    auto it = fixtureLedgerTimes.find(&clock);
++    if (it == fixtureLedgerTimes.end())
++        throw std::invalid_argument("Fixture ledger policy is disabled");
++    // A prepared close cannot silently change while consensus/application may be in flight.
++    if (it->second != lastTime && it->second != nextTime)
++        throw std::invalid_argument("A different fixture close is already prepared; reconcile native state");
++    if (nextTime < it->second)
++        throw std::invalid_argument("Fixture ledger time cannot move backwards");
++    it->second = nextTime;
++}
+ 
+ static std::chrono::milliseconds const CRANK_TIME_SLICE(500);
+ static size_t const CRANK_EVENT_SLICE = 100;
+@@ -570,6 +631,8 @@
+     cancelAllEvents();
+     std::lock_guard<std::mutex> lock(explicitClockMutex);
+     explicitClocks.erase(this);
++    fixtureLedgerTimes.erase(this);
++    fixtureLoopbackClocks.erase(this);
+ }
+ 
+ size_t

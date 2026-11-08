@@ -132,6 +132,9 @@ export async function prepareArtifacts(
         outDir,
         mappings,
         shims: {},
+        // These artifacts target modern ESM runtimes with native import.meta.
+        // dnt's legacy import-meta ponyfill imports Node-only modules into browsers.
+        polyfills: { importMeta: false },
         test: false,
         scriptModule: false,
         compilerOptions: {
@@ -161,6 +164,26 @@ export async function prepareArtifacts(
           resolve(outDir, "esm", "src"),
         );
       }
+      if (
+        ["@colibri/test-tooling", "@colibri/test-ledger-engines"].includes(
+          pkg.name,
+        )
+      ) {
+        const engineDirectory = pkg.name === "@colibri/test-tooling"
+          ? "env/engine/artifacts"
+          : "engines";
+        const sourceEngines = resolve(source, pkg.root, engineDirectory);
+        const outputEngines = resolve(outDir, "esm", engineDirectory);
+        await Deno.mkdir(outputEngines, { recursive: true });
+        for await (const file of Deno.readDir(sourceEngines)) {
+          if (file.isFile && /\.(json|txt)$/.test(file.name)) {
+            await Deno.copyFile(
+              resolve(sourceEngines, file.name),
+              resolve(outputEngines, file.name),
+            );
+          }
+        }
+      }
       // dnt uses local dependency tarballs to build declarations. Portable artifacts
       // retain the advertised range and are installed together by the consumer.
       const manifestPath = resolve(outDir, "package.json");
@@ -189,11 +212,8 @@ export async function prepareArtifacts(
       const target = resolve(destination, filename);
       await Deno.copyFile(resolve(outDir, filename), target);
       artifacts.set(pkg.name, target);
-      // dnt roots the recorder-only artifact at recorder/, since the Docker
-      // entrypoint is deliberately excluded from this portable package build.
-      const declarationRoot = pkg.name === "@colibri/test-tooling"
-        ? `${pkg.root}/recorder`
-        : pkg.root;
+      // Portable recorder and Env entrypoints share the package root.
+      const declarationRoot = pkg.root;
       await replaceDeclarations(outDir, declarationRoot, declarations);
       await command("npm", ["pack", "--ignore-scripts", "--quiet"], outDir);
       const declarationTarget = resolve(

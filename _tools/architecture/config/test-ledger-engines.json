@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "baseUrl": "../../..",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "paths": {
+      "@/*": [
+        "test-ledger-engines/*"
+      ]
+    },
+    "skipLibCheck": true
+  },
+  "include": [
+    "../../../test-ledger-engines/**/*.ts"
+  ],
+  "exclude": [
+    "../../../test-ledger-engines/**/*.test.ts"
+  ]
+}

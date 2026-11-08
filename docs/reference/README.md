@@ -7,19 +7,20 @@ exact current signatures.
 
 ## Packages and entrypoints
 
-| Package                                                                       | Developer guide                                        | Full API                                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------- |
-| [`@colibri/contract-bindings`](../packages/contract-bindings.md)              | [Binding generation](../packages/contract-bindings.md) | [Symbols](https://jsr.io/@colibri/contract-bindings/doc)       |
-| [`@colibri/core`](../core/overview.md)                                        | [Core](../core/overview.md)                            | [Symbols](https://jsr.io/@colibri/core/doc)                    |
-| [`@colibri/react`](../packages/react.md)                                      | [React applications](../packages/react.md)             | [Symbols](https://jsr.io/@colibri/react/doc)                   |
-| [`@colibri/rpc-streamer`](../packages/rpc-streamer.md)                        | [Streaming](../packages/rpc-streamer.md)               | [Symbols](https://jsr.io/@colibri/rpc-streamer/doc)            |
-| [`@colibri/webauth`](../packages/webauth.md)                                  | [WebAuth](../packages/webauth.md)                      | [Symbols](https://jsr.io/@colibri/webauth/doc)                 |
-| [`@colibri/build-verification`](../packages/build-verification.md)            | [Verification](../packages/build-verification.md)      | [Symbols](https://jsr.io/@colibri/build-verification/doc)      |
-| [`@colibri/identicon`](../packages/identicon.md)                              | [Identicons](../packages/identicon.md)                 | [Symbols](https://jsr.io/@colibri/identicon/doc)               |
-| [`@colibri/plugin-fee-bump`](../packages/plugins/fee-bump.md)                 | [Fee sponsorship](../packages/plugins/fee-bump.md)     | [Symbols](https://jsr.io/@colibri/plugin-fee-bump/doc)         |
-| [`@colibri/plugin-sep29`](../packages/plugins/sep29.md)                       | [Memo requirements](../packages/plugins/sep29.md)      | [Symbols](https://jsr.io/@colibri/plugin-sep29/doc)            |
-| [`@colibri/plugin-channel-accounts`](../packages/plugins/channel-accounts.md) | [Channels](../packages/plugins/channel-accounts.md)    | [Symbols](https://jsr.io/@colibri/plugin-channel-accounts/doc) |
-| [`@colibri/test-tooling`](../packages/test-tooling.md)                        | [Quickstart](../packages/test-tooling.md)              | [Symbols](https://jsr.io/@colibri/test-tooling/doc)            |
+| Package                                                                       | Developer guide                                               | Full API                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------- |
+| [`@colibri/contract-bindings`](../packages/contract-bindings.md)              | [Binding generation](../packages/contract-bindings.md)        | [Symbols](https://jsr.io/@colibri/contract-bindings/doc)       |
+| [`@colibri/core`](../core/overview.md)                                        | [Core](../core/overview.md)                                   | [Symbols](https://jsr.io/@colibri/core/doc)                    |
+| [`@colibri/react`](../packages/react.md)                                      | [React applications](../packages/react.md)                    | [Symbols](https://jsr.io/@colibri/react/doc)                   |
+| [`@colibri/rpc-streamer`](../packages/rpc-streamer.md)                        | [Streaming](../packages/rpc-streamer.md)                      | [Symbols](https://jsr.io/@colibri/rpc-streamer/doc)            |
+| [`@colibri/webauth`](../packages/webauth.md)                                  | [WebAuth](../packages/webauth.md)                             | [Symbols](https://jsr.io/@colibri/webauth/doc)                 |
+| [`@colibri/build-verification`](../packages/build-verification.md)            | [Verification](../packages/build-verification.md)             | [Symbols](https://jsr.io/@colibri/build-verification/doc)      |
+| [`@colibri/identicon`](../packages/identicon.md)                              | [Identicons](../packages/identicon.md)                        | [Symbols](https://jsr.io/@colibri/identicon/doc)               |
+| [`@colibri/plugin-fee-bump`](../packages/plugins/fee-bump.md)                 | [Fee sponsorship](../packages/plugins/fee-bump.md)            | [Symbols](https://jsr.io/@colibri/plugin-fee-bump/doc)         |
+| [`@colibri/plugin-sep29`](../packages/plugins/sep29.md)                       | [Memo requirements](../packages/plugins/sep29.md)             | [Symbols](https://jsr.io/@colibri/plugin-sep29/doc)            |
+| [`@colibri/plugin-channel-accounts`](../packages/plugins/channel-accounts.md) | [Channels](../packages/plugins/channel-accounts.md)           | [Symbols](https://jsr.io/@colibri/plugin-channel-accounts/doc) |
+| [`@colibri/test-tooling`](../packages/test-tooling.md)                        | [Test infrastructure](../packages/test-tooling.md)            | [Symbols](https://jsr.io/@colibri/test-tooling/doc)            |
+| [`@colibri/test-ledger-engines`](../packages/test-ledger-engines.md)          | [Historical test engines](../packages/test-ledger-engines.md) | [Symbols](https://jsr.io/@colibri/test-ledger-engines/doc)     |
 
 Use the package API links above for exact supported subpaths. Build Verification
 separates its
@@ -53,6 +54,20 @@ consumer imports.
 | Binary/XDR, decimal, assertion, type guard helpers                            | [Shared helpers](../core/helpers.md)                                                                                                                    |
 | Friendbot tools                                                               | [Friendbot](../core/tools/friendbot.md)                                                                                                                 |
 | Error classes, registries, diagnostics                                        | [Handling errors](../core/error.md), [Every error context](errors/README.md)                                                                            |
+
+## Test Tooling module map
+
+| Surface                                                | Developer guide                                                                 | Full API                                                                 |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Portable host environment and current profile          | [In-process contracts](../packages/test-tooling/env.md)                         | [`/env`](https://jsr.io/@colibri/test-tooling/doc/env)                   |
+| Model RPC, injected SDK server and Web Request handler | [Local RPC clients](../packages/test-tooling/env/rpc.md)                        | [`/env/rpc`](https://jsr.io/@colibri/test-tooling/doc/env/rpc)           |
+| Optional Node/Deno HTTP listener                       | [HTTP boundary](../packages/test-tooling/env/rpc.md#exercise-the-http-boundary) | [`/env/rpc/node`](https://jsr.io/@colibri/test-tooling/doc/env/rpc/node) |
+| Explicit native Core subprocess                        | [Pinned Core world](../packages/test-tooling/env/native-core.md)                | [`/env/core`](https://jsr.io/@colibri/test-tooling/doc/env/core)         |
+| Historical engine catalog                              | [Profile selection](../packages/test-ledger-engines.md)                         | [Catalog](https://jsr.io/@colibri/test-ledger-engines/doc)               |
+
+These entrypoints have different
+[execution-fidelity boundaries](../packages/test-tooling/env/fidelity.md). The
+portable entrypoints do not require Docker or start a native listener.
 
 ## Version and example scope
 

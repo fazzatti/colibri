@@ -40,7 +40,23 @@ import {
 /**
  * All SAC events, schemas, and type guards.
  */
-export const SACEvents = {
+export const SACEvents: {
+  readonly VERSION: "P23";
+  readonly MintEvent: typeof MintEvent;
+  readonly TransferEvent: typeof TransferEvent;
+  readonly ApproveEvent: typeof ApproveEvent;
+  readonly BurnEvent: typeof BurnEvent;
+  readonly ClawbackEvent: typeof ClawbackEvent;
+  readonly SetAdminEvent: typeof SetAdminEvent;
+  readonly SetAuthorizedEvent: typeof SetAuthorizedEvent;
+  readonly MintEventSchema: typeof MintEventSchema;
+  readonly TransferEventSchema: typeof TransferEventSchema;
+  readonly ApproveEventSchema: typeof ApproveEventSchema;
+  readonly BurnEventSchema: typeof BurnEventSchema;
+  readonly ClawbackEventSchema: typeof ClawbackEventSchema;
+  readonly SetAdminEventSchema: typeof SetAdminEventSchema;
+  readonly SetAuthorizedEventSchema: typeof SetAuthorizedEventSchema;
+} = {
   /** SAC specification version (Protocol 23+) */
   VERSION: "P23",
   // Events

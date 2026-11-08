@@ -36,8 +36,15 @@ Soroban packages:
   swapping a pooled channel into classic and invoke-contract runs.
 - `plugins/sep29/`: opt-in, RPC-first memo requirement checking, standalone or
   at the send-transaction step. No memo mutation or default installation.
-- `test-tooling/`: Quickstart helpers and observational test execution recording
-  with optional JSON/HTML evidence and profiling artifacts.
+- `test-tooling/`: Quickstart helpers, observational test execution recording
+  with optional JSON/HTML evidence and profiling artifacts, and explicit
+  test-ledger providers. Portable `Env` executes a pinned Soroban host;
+  `RpcModel` adds deterministic client-test behavior; the optional native Core
+  provider requires an exact executable manifest. Keep their execution,
+  transaction-application and runtime boundaries explicit.
+- `test-ledger-engines/`: an optional catalog of explicitly supported, pinned
+  historical host profiles for the public Test Tooling Env API. Do not promise
+  every historical protocol or resolve a floating latest engine.
 - `_internal/`: internal-only fixtures, env helpers, compiled WASM files, Rust
   contracts, and test-only support code. This directory is not a published
   package.
@@ -64,6 +71,9 @@ deno task test:architecture
 deno task test
 deno task test:unit
 deno task test:integration
+deno task test:env
+deno task test:env:core
+deno task test:env:core:controlled
 deno task test:file <path>
 ```
 
@@ -89,6 +99,18 @@ What they mean:
 - `deno task test`: run the full suite, including unit and integration tests.
 - `deno task test:unit`: run fast unit coverage without integration tests.
 - `deno task test:integration`: run integration tests only.
+- `deno task test:env`: run the focused bundled-engine, historical-catalog and
+  local Env/RPC suite, including controlled native-process fixtures; no Docker
+  or native Core executable is required.
+- `deno task test:env:core`: run native Core qualification with explicitly
+  supplied `COLIBRI_CORE_BINARY` and `COLIBRI_CORE_MANIFEST` paths.
+- `deno task test:env:core:controlled`: run the shared portable/native account
+  lifecycle checks and P28/P29 payer comparisons with an explicitly qualified
+  query/clock executable and manifest. This subset does not qualify the full
+  contract/RPC scenario matrix.
+- `deno task test:env:core:payer`: compare self-paid SAC trust, subsequent payer
+  use, native transfers, refunds and rollback against actual Core. Both
+  protocols and every case must run; see `_tools/env-core/README.md`.
 - `deno task test:file <path>`: run a specific test file with the same base
   flags as the rest of the repo.
 
@@ -161,9 +183,10 @@ GitHub Actions behavior matters when changing structure or versions:
   complete stable error-code reference. Review unknown and passthrough
   boundaries deliberately; do not conflate caller-owned errors with missing SDK
   wrappers.
-- CRAP runs in an independent early quality job against unit-test coverage. The
-  final coverage job still merges every unit and integration profile before
-  uploading the repository-wide report to Codecov.
+- CRAP runs in an independent early quality job against unit coverage plus the
+  bundled Env and historical-catalog runtime corpus. The final coverage job
+  still merges every unit and integration profile before uploading the
+  repository-wide report to Codecov.
 - CI runs lint, type, and JSR documentation checks once, while every package's
   complete test suite runs in a required parallel job. Build verification uses
   separate local, Quickstart, and external-network shards so its Docker and
@@ -201,6 +224,7 @@ Current package version sources:
 - `plugins/channel-accounts/deno.json`
 - `plugins/sep29/deno.json`
 - `test-tooling/deno.json`
+- `test-ledger-engines/deno.json`
 
 Release implications:
 

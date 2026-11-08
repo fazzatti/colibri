@@ -3,6 +3,10 @@
 `LocalSigner` is Colibri's in-memory signer implementation. It is convenient for
 development, testing, CI, and local tooling.
 
+Import it from `@colibri/core/signers` when only the signer API is needed, or
+use the existing `@colibri/core` root export. Both expose the same
+implementation.
+
 {% hint style="info" %} `LocalSigner` keeps the secret key inside a closure and
 does not expose it through public object properties. {% endhint %}
 
@@ -46,7 +50,7 @@ This complete example runs offline after installing Core and Stellar SDK:
 <!-- deno-check -->
 
 ```ts
-import { LocalSigner } from "@colibri/core";
+import { LocalSigner } from "@colibri/core/signers";
 import { Keypair } from "npm:@stellar/stellar-sdk@^17.2.1";
 
 const keypair = Keypair.random();

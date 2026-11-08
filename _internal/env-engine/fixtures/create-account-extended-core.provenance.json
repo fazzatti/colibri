@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "generatedBy": "_internal/env-engine/scripts/generate-create-account-extended.ts",
+  "generatorSha256": "4f11ce076bd1f31b4f350326c28ece3220b92f091577fa462536fb792d9246c6",
+  "matrix": "_internal/tests/env/creation-matrix.ts",
+  "matrixSha256": "f9792177781b97be192961b2beaccc68296f68d927ff059554b880f4394ac32f",
+  "coreRevision": "a9d72b0cac3a89ebbcf926af449ac73089e0f8f7",
+  "coreSha256": "380ab48642bd5ad59f6c3e9fce51413ebc03981c4c4b37917d68104121333e14",
+  "corpusSha256": "35e417d7d779338a4f305365f253a7dccbb67ad3124a1425f5a39a5e2f324f27",
+  "cases": 520,
+  "casesPerProtocol": 260,
+  "classicEventsEnabled": true,
+  "testingHighLimits": false,
+  "verifiedAt": "2026-10-22T20:08:42.275491+00:00",
+  "sourceRun": "account-creation-extended-core-reference",
+  "sourceReceiptSha256": "f03955e3d9f3cdb2b97c714a489ab1c727d3f52684a511c51f1fdc51c10e553d",
+  "scope": "Exact original actual-Core observations, actors, wire/result/fee/meta/native state; generated and revalidated across bounded continuations. Public Env comparisons are a separate gate.",
+  "prefixProvenanceSha256": "398c1c8a2b18a2c6143b4a287f61d3df6e0bd452f27b595a59df3ca7e5c928bc"
+}

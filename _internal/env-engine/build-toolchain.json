@@ -1,0 +1,7 @@
+{
+  "rustcCommit": "0ed41eb4142dda2df61eb1145a312c1a9d62eb56",
+  "rustc": "rustc 1.100.0-nightly (0ed41eb41 2026-09-04)",
+  "cargo": "cargo 1.100.0-nightly (b2e9d5f9d 2026-09-02)",
+  "wasmTarget": "wasm32-unknown-unknown",
+  "reason": "Release, instrumented WASM and native differential execution share compiler diagnostic semantics. Do not substitute a floating toolchain."
+}

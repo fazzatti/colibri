@@ -167,6 +167,9 @@ jobs:
           - package: test-tooling
             path: test-tooling
             test_flags: --parallel
+          - package: test-ledger-engines
+            path: test-ledger-engines
+            test_flags: --parallel
 
     steps:
       - name: Setup repo
@@ -312,7 +315,14 @@ jobs:
       - name: Generate unit coverage
         run: deno task test:unit
 
-      - name: Generate unit coverage report
+      # These runtime-boundary tests use bundled WASM and controlled loopback
+      # fixtures, so they can qualify Env orchestration in the early job.
+      - name: Include local Env integration coverage
+        run: >-
+          deno test -A --parallel --coverage=coverage --coverage-raw-data-only
+          test-tooling/env test-ledger-engines
+
+      - name: Generate early complexity coverage report
         run: deno coverage --lcov --output=coverage.lcov coverage
 
       - name: Enforce CRAP threshold
@@ -354,7 +364,7 @@ jobs:
           --filter='__coverage_cache_prime_never_matches__'
           --coverage=coverage-prime --coverage-raw-data-only
           core build-verification contract-bindings identicon webauth rpc-streamer react
-          plugins/fee-bump plugins/channel-accounts plugins/sep29 test-tooling
+          plugins/fee-bump plugins/channel-accounts plugins/sep29 test-tooling test-ledger-engines
 
       - name: Generate aggregate coverage report
         run: deno coverage --lcov --output=coverage.lcov coverage/coverage-*
@@ -392,7 +402,7 @@ jobs:
       - name: Build combined test evidence report
         run: >-
           deno task test:record:merge artifacts/colibri-shards artifacts/colibri-report
-          --expected=core,webauth,contract-bindings,react,identicon,rpc-streamer,plugin-fee-bump,plugin-channel-accounts,plugin-sep29,test-tooling,build-verification-local,build-verification-quickstart,build-verification-external
+          --expected=core,webauth,contract-bindings,react,identicon,rpc-streamer,plugin-fee-bump,plugin-channel-accounts,plugin-sep29,test-tooling,test-ledger-engines,build-verification-local,build-verification-quickstart,build-verification-external
       - name: Upload combined JSON and offline HTML
         if: always()
         uses: actions/upload-artifact@v4

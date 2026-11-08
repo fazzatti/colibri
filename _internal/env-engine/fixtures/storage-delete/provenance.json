@@ -1,0 +1,66 @@
+{
+  "format": "colibri-env-guest-fixture-v1",
+  "purpose": "Real storage deletion, rollback, snapshot replay and variable-size event tests",
+  "target": "wasm32v1-none",
+  "sdk": "28.0.0",
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "stellarCli": "stellar 26.1.0 (1228cff8022b804659750b94b315932b0e0f3f6a)\nstellar-xdr 26.0.1 (b0436c147ec871e4f4e503e764f4c3944960d858)\nxdr curr (cff714a5ebaaaf2dac343b3546c2df73f0b7a36e)",
+  "wasm": {
+    "sha256": "61f659ae3087759bf66d987fefa92b37132556502a3e9efced8b72df265880e1",
+    "byteLength": 2492
+  },
+  "exports": [
+    "emit",
+    "get",
+    "put",
+    "remove",
+    "write_remove_fail"
+  ],
+  "sourceFiles": {
+    "_internal/env-engine/fixtures/storage-delete/Cargo.toml": "0bce52c2e0b7c034052b4250b0cceaf97cbb3f9372caba56043efa708b1b4108",
+    "_internal/env-engine/fixtures/storage-delete/Cargo.lock": "2f82bfce519e9dc2aafcb6c41a23679ffaa4c1697b7846d0adf265daedfe54cb",
+    "_internal/env-engine/fixtures/storage-delete/src/lib.rs": "a2bd212514e3545fc74f02bdd04266f3dce46389752bc0d1e536274d91ee1467"
+  },
+  "upstream": [
+    {
+      "crate": "soroban-env-common",
+      "version": "28.0.2",
+      "registryChecksum": "610bb12ee937a56c2b629f8eb16efb7e47607cba4e79ab0c24132b9a53dd19a0",
+      "modified": false
+    },
+    {
+      "crate": "soroban-env-guest",
+      "version": "28.0.2",
+      "registryChecksum": "7d383176b27bb286f718ab0ff5713bd9b01132089151266359bd9b20f38684cf",
+      "modified": false
+    },
+    {
+      "crate": "soroban-sdk",
+      "version": "28.0.0",
+      "registryChecksum": "e4946477e75667215a25b652b0febb446485686c944d364c117c903e3fb98bab",
+      "modified": false
+    },
+    {
+      "crate": "soroban-sdk-macros",
+      "version": "28.0.0",
+      "registryChecksum": "168f2d2c3fd4da57584c71e0a8315a8e656486495bc53e18c93b8ec4db085438",
+      "modified": false
+    },
+    {
+      "crate": "stellar-xdr",
+      "version": "28.0.0",
+      "registryChecksum": "f93d09ff8b9f919b084f664003c4c546ac66a76affd5429460dbe29f4b326f8e",
+      "modified": false
+    }
+  ],
+  "buildCommand": "sh _internal/env-engine/scripts/build-storage-delete.sh",
+  "buildSettings": {
+    "offline": true,
+    "locked": true,
+    "sourceDateEpoch": 0,
+    "optimize": false,
+    "specShaking": "Stellar CLI"
+  },
+  "replacesOriginalFixture": false
+}

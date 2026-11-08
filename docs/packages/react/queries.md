@@ -31,12 +31,14 @@ retains Core's canonical decoded value.
 ## Identity and custom policies
 
 Keys include the network passphrase, provider `scope`, feature and canonical
-arguments. Give different scopes to RPC sources or custom pipelines/discovery
-policies that can return different data for otherwise identical inputs. For a
-generated contract, keys also include its address, RPC URL and a SHA-256
-fingerprint of its ABI. Spec reads also use that fingerprint. Current XDR is
-checked before reusing a cached digest, including when a spec mutates in place.
-The fingerprint identifies the supplied ABI; it does not verify deployed Wasm.
+arguments. The default scope is the bound RPC connection's `identity`, then its
+URL, then `"default"`; an explicit config `scope` takes precedence. Give
+different scopes to RPC sources or custom pipelines/discovery policies that can
+return different data for otherwise identical inputs. For a generated contract,
+keys also include its address, RPC URL and a SHA-256 fingerprint of its ABI.
+Spec reads also use that fingerprint. Current XDR is checked before reusing a
+cached digest, including when a spec mutates in place. The fingerprint
+identifies the supplied ABI; it does not verify deployed Wasm.
 
 `queryValue` supports bigint, bytes, maps and XDR-serializable inputs. It
 rejects unsupported class instances, cyclic values and non-finite numbers. This

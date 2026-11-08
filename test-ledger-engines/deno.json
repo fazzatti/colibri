@@ -1,0 +1,32 @@
+{
+  "name": "@colibri/test-ledger-engines",
+  "version": "0.1.0",
+  "license": "MIT",
+  "imports": {
+    "@/": "./",
+    "@colibri/test-tooling": "jsr:@colibri/test-tooling@^2.1.0"
+  },
+  "exports": {
+    ".": "./mod.ts"
+  },
+  "lint": {
+    "plugins": [
+      "../_tools/lint/enum-requires-own-file.ts",
+      "../_tools/lint/no-relative-imports.ts"
+    ]
+  },
+  "publish": {
+    "include": [
+      "./**/*.ts",
+      "./engines/*.json",
+      "./README.md",
+      "./LICENSE",
+      "./deno.json",
+      "./engines/*.txt"
+    ],
+    "exclude": [
+      "./**/*.test.ts",
+      "./**/AGENTS.md"
+    ]
+  }
+}

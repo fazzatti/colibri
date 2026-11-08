@@ -178,11 +178,34 @@
 ## @colibri/test-tooling
 
 - [Overview](packages/test-tooling.md)
-- [Start a ledger](packages/test-tooling/quick-start.md)
-- [Networks and services](packages/test-tooling/networks-services.md)
-- [Lifecycle, persistence, and reuse](packages/test-tooling/lifecycle.md)
-- [Docker configuration and errors](packages/test-tooling/configuration.md)
-- [Record test evidence](packages/test-tooling/recorder.md)
+  - [Env](packages/test-tooling/env.md)
+    - [Reuse Colibri clients](packages/test-tooling/env/colibri-clients.md)
+    - [Accounts and signers](packages/test-tooling/env/accounts.md)
+    - [Native and issued assets](packages/test-tooling/env/assets.md)
+    - [Stellar SDK integration](packages/test-tooling/env/sdk-integration.md)
+    - [Direct host execution](packages/test-tooling/env/host-execution.md)
+    - [Snapshots and lifecycle](packages/test-tooling/env/snapshots.md)
+    - [Ledger and budget controls](packages/test-tooling/env/controls.md)
+    - [Authorization and impersonation](packages/test-tooling/env/authorization.md)
+    - [Storage, TTL and restoration](packages/test-tooling/env/storage.md)
+    - [Transactions and fees](packages/test-tooling/env/transactions.md)
+    - [RPC and transport](packages/test-tooling/env/rpc.md)
+    - [Failures and capacity](packages/test-tooling/env/failures.md)
+    - [Execution fidelity](packages/test-tooling/env/fidelity.md)
+    - [Native Core provider](packages/test-tooling/env/native-core.md)
+  - [Quickstart](packages/test-tooling/quick-start.md)
+    - [Networks and services](packages/test-tooling/quickstart/networks-services.md)
+    - [Lifecycle, persistence and reuse](packages/test-tooling/quickstart/lifecycle.md)
+    - [Docker configuration and errors](packages/test-tooling/quickstart/configuration.md)
+  - [Recorder](packages/test-tooling/recorder.md)
+    - [Observe clients and pipelines](packages/test-tooling/recorder/observation.md)
+    - [Run and aggregate](packages/test-tooling/recorder/runners.md)
+    - [Read and render reports](packages/test-tooling/recorder/reports.md)
+    - [Events, resources and fees](packages/test-tooling/recorder/profiling.md)
+
+## @colibri/test-ledger-engines
+
+- [Pinned historical test engines](packages/test-ledger-engines.md)
 
 ## Plugins
 
@@ -282,6 +305,9 @@
   - [plugins/sep29](reference/errors/plugins-sep29.md)
   - [react](reference/errors/react.md)
   - [rpc-streamer](reference/errors/rpc-streamer.md)
+  - [test-tooling/env/core](reference/errors/test-tooling-env-core.md)
+  - [test-tooling/env](reference/errors/test-tooling-env.md)
+  - [test-tooling/env/rpc](reference/errors/test-tooling-env-rpc.md)
   - [test-tooling/quickstart](reference/errors/test-tooling-quickstart.md)
   - [test-tooling/recorder](reference/errors/test-tooling-recorder.md)
   - [webauth](reference/errors/webauth.md)

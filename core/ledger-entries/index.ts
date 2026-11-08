@@ -114,6 +114,11 @@ export class LedgerEntries {
       return;
     }
 
+    if (args.networkConfig.rpcConnection) {
+      this.rpc = args.networkConfig.rpcConnection.server;
+      return;
+    }
+
     if (!args.networkConfig.rpcUrl) {
       throw new ERROR.MISSING_RPC_URL();
     }

@@ -14,10 +14,12 @@ export type {
   HorizonConfig,
   INetworkConfig,
   MainNetConfig,
+  NativeRpcServer,
   NetworkConfig,
   NetworkPassphrase,
   NetworkType,
   ReadFromContractPipeline,
   RPCConfig,
+  RpcConnection,
   TestNetConfig,
 } from "@/types.ts";

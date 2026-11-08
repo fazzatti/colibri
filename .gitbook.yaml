@@ -1,0 +1,12 @@
+root: ./docs/
+
+redirects:
+  packages/test-tooling/configuration: packages/test-tooling/quickstart/configuration.md
+  packages/test-tooling/env-assets: packages/test-tooling/env/assets.md
+  packages/test-tooling/env-core: packages/test-tooling/env/native-core.md
+  packages/test-tooling/env-fidelity: packages/test-tooling/env/fidelity.md
+  packages/test-tooling/env-rpc: packages/test-tooling/env/rpc.md
+  packages/test-tooling/env-storage: packages/test-tooling/env/storage.md
+  packages/test-tooling/env-transactions: packages/test-tooling/env/transactions.md
+  packages/test-tooling/lifecycle: packages/test-tooling/quickstart/lifecycle.md
+  packages/test-tooling/networks-services: packages/test-tooling/quickstart/networks-services.md

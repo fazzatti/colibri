@@ -93,6 +93,7 @@ const createReadFromContractPipeline = ({
       (argName: string) => new ERROR.MISSING_ARG(argName),
     );
 
+    rpc ??= networkConfig.rpcConnection?.server;
     if (!rpc) {
       assert(
         networkConfig && networkConfig.rpcUrl,

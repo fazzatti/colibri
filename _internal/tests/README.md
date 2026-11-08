@@ -164,3 +164,78 @@ compares all artifacts without replacing them.
 The JSON records provenance, Wasm SHA-256, event order and XDR hex. Core tests
 use these independent bytes to verify sparse/dense data, normalized Option
 fields, generated factories and shared-prefix Transfer/MuxedTransfer ambiguity.
+
+## Shared ledger scenario capabilities
+
+The [scenario contract](env-scenarios/types.ts) advertises world snapshot,
+storage and direct asset fixtures independently. An adapter supplies only the
+`controls.world`, `controls.storage` or `controls.assets` groups it implements.
+The [Env adapter](env-scenarios/controls.ts) provides all three. The
+[world isolation assertions](env-scenarios/isolation.ts) require only the world
+group; a world snapshot does not imply archival inspection or direct host calls.
+Absent groups produce explicit unsupported checks. Each world declares
+`snapshotSemantics`: `deterministic-logical` retains exact transaction hash,
+envelope, result, metadata and complete snapshot equality after replay;
+`exact-native-state` requires exact restoration of the saved ledger, transaction
+response, events and contract value, with later transaction history removed.
+Both require simultaneous independent worlds and continued execution after
+restoration. These distinct `snapshot-contract` facts prevent the comparison
+harness from claiming identical replay guarantees across the two modes. Physical
+Core/RPC files alone establish neither contract; actual lifecycle qualification
+remains necessary.
+
+The internal [native world adapter](env-scenarios/native-world.ts) binds a
+`NativeWorldBackend` to a stable Colibri connection through the
+[loopback RPC facade](env-scenarios/quickstart-transport.ts). It serializes
+client requests and lifecycle changes, copies snapshot bytes, prepares a
+replacement before switching an existing connection, and gives each fork an
+independent connection identity. A failed preparation preserves the current
+backend. A cleanup failure after switching is reported explicitly and retained
+for final disposal; it does not pretend the replacement was rolled back.
+
+The backend owns real Core/RPC processes, coherent capture and readiness checks.
+It must verify ledger-entry queries as well as network and ledger hashes before
+returning a restored world. The adapter never advances a ledger to conceal a
+readiness failure. Its
+[lifecycle tests](../../test-tooling/env/consumers/native-world.integration.test.ts)
+use a controlled backend through real loopback HTTP and SDK clients. They verify
+transport and ownership behavior, not Core snapshot fidelity. A qualified native
+backend must pass the exact native restoration/isolation scenario before
+advertising native world controls. Portable replay assertions remain unchanged
+inside the deterministic logical branch.
+
+[`env-scenarios/core-world.ts`](env-scenarios/core-world.ts) supplies
+`CoreFacadeWorldBackend` for the shared `NativeFixtureWorld` lifecycle adapter.
+It requires the declared standalone extension and captures physical Core storage
+together with the provider's bounded metadata history. It does not run
+stellar-rpc, simulate contracts or capture an external event/ingestion index.
+Supported SDK calls flow through `CoreEnv.request`; unsupported methods remain
+errors. The shared world wrapper preserves the SDK connection during restore,
+prepares replacements before switching, and owns independent forks. Do not
+advertise the complete contract scenario matrix merely because its
+account/lifecycle subset passes.
+
+Run `deno task test:env:core:controlled` with the explicitly supplied executable
+and manifest described in the
+[native runtime guide](../../docs/packages/test-tooling/env/native-core.md#opt-into-the-standalone-test-runtime).
+The [shared comparison](../../_tools/env-core/world.test.ts) uses actual Colibri
+ledger-entry clients against both pinned portable profiles and native Core.
+
+The internal [ordinary RPC adapter](env-scenarios/rpc.ts) accepts an explicitly
+owned loopback fixture, exact image identity and the standalone signature
+domain. It validates the advertised protocol, funds synthetic accounts through
+signed Classic transactions, reads their actual balances/sequences, and captures
+the configuration/header before the shared case. It exposes no storage, asset or
+world controls unless the caller supplies independently qualified
+implementations.
+
+The [comparison command](../../_tools/env-core/compare.ts) runs one unchanged
+scenario against that real RPC fixture, then replays its captured configuration,
+clock and account setup in a fresh portable Env. Create a fresh native fixture
+for every case: replaying only account/configuration setup cannot remove old
+contracts from a reused native ledger. Unsupported checks, failures and raw
+observations remain explicit; the report is not a full-network parity claim.
+
+For C06–C11, absent native storage controls remain unsupported; the portable run
+uses the original bounded storage fixture, explicitly recorded in
+`portableSetup`. It is not a canonical native replay or a cross-provider pass.

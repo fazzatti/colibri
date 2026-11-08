@@ -1,0 +1,1687 @@
+[
+  {
+    "name": "0-scalar-min-1",
+    "settingId": 0,
+    "mode": "field",
+    "field": "",
+    "value": "1999",
+    "overrides": {}
+  },
+  {
+    "name": "0-scalar-min+0",
+    "settingId": 0,
+    "mode": "field",
+    "field": "",
+    "value": "2000",
+    "overrides": {}
+  },
+  {
+    "name": "0-scalar-min+1",
+    "settingId": 0,
+    "mode": "field",
+    "field": "",
+    "value": "2001",
+    "overrides": {}
+  },
+  {
+    "name": "8-scalar-min-1",
+    "settingId": 8,
+    "mode": "field",
+    "field": "",
+    "value": "199",
+    "overrides": {}
+  },
+  {
+    "name": "8-scalar-min+0",
+    "settingId": 8,
+    "mode": "field",
+    "field": "",
+    "value": "200",
+    "overrides": {}
+  },
+  {
+    "name": "8-scalar-min+1",
+    "settingId": 8,
+    "mode": "field",
+    "field": "",
+    "value": "201",
+    "overrides": {}
+  },
+  {
+    "name": "9-scalar-min-1",
+    "settingId": 9,
+    "mode": "field",
+    "field": "",
+    "value": "1999",
+    "overrides": {}
+  },
+  {
+    "name": "9-scalar-min+0",
+    "settingId": 9,
+    "mode": "field",
+    "field": "",
+    "value": "2000",
+    "overrides": {}
+  },
+  {
+    "name": "9-scalar-min+1",
+    "settingId": 9,
+    "mode": "field",
+    "field": "",
+    "value": "2001",
+    "overrides": {}
+  },
+  {
+    "name": "1-txMaxInstructions-min-1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "txMaxInstructions",
+    "value": "2499999",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-txMaxInstructions-min+0",
+    "settingId": 1,
+    "mode": "field",
+    "field": "txMaxInstructions",
+    "value": "2500000",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-txMaxInstructions-min+1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "txMaxInstructions",
+    "value": "2500001",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-txMemoryLimit-min-1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "txMemoryLimit",
+    "value": "1999999",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-txMemoryLimit-min+0",
+    "settingId": 1,
+    "mode": "field",
+    "field": "txMemoryLimit",
+    "value": "2000000",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-txMemoryLimit-min+1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "txMemoryLimit",
+    "value": "2000001",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-feeRatePerInstructionsIncrement-min-1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "feeRatePerInstructionsIncrement",
+    "value": "-1",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-feeRatePerInstructionsIncrement-min+0",
+    "settingId": 1,
+    "mode": "field",
+    "field": "feeRatePerInstructionsIncrement",
+    "value": "0",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-feeRatePerInstructionsIncrement-min+1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "feeRatePerInstructionsIncrement",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxInstructions": "9223372036854775807"
+    }
+  },
+  {
+    "name": "1-ledgerMaxInstructions-min-1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "ledgerMaxInstructions",
+    "value": "2499999",
+    "overrides": {
+      "txMaxInstructions": "2500000"
+    }
+  },
+  {
+    "name": "1-ledgerMaxInstructions-min+0",
+    "settingId": 1,
+    "mode": "field",
+    "field": "ledgerMaxInstructions",
+    "value": "2500000",
+    "overrides": {
+      "txMaxInstructions": "2500000"
+    }
+  },
+  {
+    "name": "1-ledgerMaxInstructions-min+1",
+    "settingId": 1,
+    "mode": "field",
+    "field": "ledgerMaxInstructions",
+    "value": "2500001",
+    "overrides": {
+      "txMaxInstructions": "2500000"
+    }
+  },
+  {
+    "name": "5-txMaxSizeBytes-min-1",
+    "settingId": 5,
+    "mode": "field",
+    "field": "txMaxSizeBytes",
+    "value": "9999",
+    "overrides": {
+      "ledgerMaxTxsSizeBytes": "4294967295"
+    }
+  },
+  {
+    "name": "5-txMaxSizeBytes-min+0",
+    "settingId": 5,
+    "mode": "field",
+    "field": "txMaxSizeBytes",
+    "value": "10000",
+    "overrides": {
+      "ledgerMaxTxsSizeBytes": "4294967295"
+    }
+  },
+  {
+    "name": "5-txMaxSizeBytes-min+1",
+    "settingId": 5,
+    "mode": "field",
+    "field": "txMaxSizeBytes",
+    "value": "10001",
+    "overrides": {
+      "ledgerMaxTxsSizeBytes": "4294967295"
+    }
+  },
+  {
+    "name": "5-feeTxSize1KB-min-1",
+    "settingId": 5,
+    "mode": "field",
+    "field": "feeTxSize1Kb",
+    "value": "-1",
+    "overrides": {
+      "ledgerMaxTxsSizeBytes": "4294967295"
+    }
+  },
+  {
+    "name": "5-feeTxSize1KB-min+0",
+    "settingId": 5,
+    "mode": "field",
+    "field": "feeTxSize1Kb",
+    "value": "0",
+    "overrides": {
+      "ledgerMaxTxsSizeBytes": "4294967295"
+    }
+  },
+  {
+    "name": "5-feeTxSize1KB-min+1",
+    "settingId": 5,
+    "mode": "field",
+    "field": "feeTxSize1Kb",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxTxsSizeBytes": "4294967295"
+    }
+  },
+  {
+    "name": "5-ledgerMaxTxsSizeBytes-min-1",
+    "settingId": 5,
+    "mode": "field",
+    "field": "ledgerMaxTxsSizeBytes",
+    "value": "9999",
+    "overrides": {
+      "txMaxSizeBytes": "10000"
+    }
+  },
+  {
+    "name": "5-ledgerMaxTxsSizeBytes-min+0",
+    "settingId": 5,
+    "mode": "field",
+    "field": "ledgerMaxTxsSizeBytes",
+    "value": "10000",
+    "overrides": {
+      "txMaxSizeBytes": "10000"
+    }
+  },
+  {
+    "name": "5-ledgerMaxTxsSizeBytes-min+1",
+    "settingId": 5,
+    "mode": "field",
+    "field": "ledgerMaxTxsSizeBytes",
+    "value": "10001",
+    "overrides": {
+      "txMaxSizeBytes": "10000"
+    }
+  },
+  {
+    "name": "3-feeHistorical1KB-min-1",
+    "settingId": 3,
+    "mode": "field",
+    "field": "feeHistorical1Kb",
+    "value": "-1",
+    "overrides": {}
+  },
+  {
+    "name": "3-feeHistorical1KB-min+0",
+    "settingId": 3,
+    "mode": "field",
+    "field": "feeHistorical1Kb",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "3-feeHistorical1KB-min+1",
+    "settingId": 3,
+    "mode": "field",
+    "field": "feeHistorical1Kb",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "4-txMaxContractEventsSizeBytes-min-1",
+    "settingId": 4,
+    "mode": "field",
+    "field": "txMaxContractEventsSizeBytes",
+    "value": "199",
+    "overrides": {}
+  },
+  {
+    "name": "4-txMaxContractEventsSizeBytes-min+0",
+    "settingId": 4,
+    "mode": "field",
+    "field": "txMaxContractEventsSizeBytes",
+    "value": "200",
+    "overrides": {}
+  },
+  {
+    "name": "4-txMaxContractEventsSizeBytes-min+1",
+    "settingId": 4,
+    "mode": "field",
+    "field": "txMaxContractEventsSizeBytes",
+    "value": "201",
+    "overrides": {}
+  },
+  {
+    "name": "4-feeContractEvents1KB-min-1",
+    "settingId": 4,
+    "mode": "field",
+    "field": "feeContractEvents1Kb",
+    "value": "-1",
+    "overrides": {}
+  },
+  {
+    "name": "4-feeContractEvents1KB-min+0",
+    "settingId": 4,
+    "mode": "field",
+    "field": "feeContractEvents1Kb",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "4-feeContractEvents1KB-min+1",
+    "settingId": 4,
+    "mode": "field",
+    "field": "feeContractEvents1Kb",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "15-txMaxFootprintEntries-min-1",
+    "settingId": 15,
+    "mode": "field",
+    "field": "txMaxFootprintEntries",
+    "value": "2",
+    "overrides": {}
+  },
+  {
+    "name": "15-txMaxFootprintEntries-min+0",
+    "settingId": 15,
+    "mode": "field",
+    "field": "txMaxFootprintEntries",
+    "value": "3",
+    "overrides": {}
+  },
+  {
+    "name": "15-txMaxFootprintEntries-min+1",
+    "settingId": 15,
+    "mode": "field",
+    "field": "txMaxFootprintEntries",
+    "value": "4",
+    "overrides": {}
+  },
+  {
+    "name": "15-feeWrite1KB-min-1",
+    "settingId": 15,
+    "mode": "field",
+    "field": "feeWrite1Kb",
+    "value": "-1",
+    "overrides": {}
+  },
+  {
+    "name": "15-feeWrite1KB-min+0",
+    "settingId": 15,
+    "mode": "field",
+    "field": "feeWrite1Kb",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "15-feeWrite1KB-min+1",
+    "settingId": 15,
+    "mode": "field",
+    "field": "feeWrite1Kb",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "2-txMaxDiskReadEntries-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxDiskReadEntries",
+    "value": "2",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxDiskReadEntries-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxDiskReadEntries",
+    "value": "3",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxDiskReadEntries-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxDiskReadEntries",
+    "value": "4",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-ledgerMaxDiskReadEntries-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxDiskReadEntries",
+    "value": "99999",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxDiskReadEntries": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxDiskReadEntries-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxDiskReadEntries",
+    "value": "100000",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxDiskReadEntries": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxDiskReadEntries-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxDiskReadEntries",
+    "value": "100001",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxDiskReadEntries": "100000"
+    }
+  },
+  {
+    "name": "2-txMaxDiskReadBytes-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxDiskReadBytes",
+    "value": "3199",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxDiskReadBytes-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxDiskReadBytes",
+    "value": "3200",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxDiskReadBytes-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxDiskReadBytes",
+    "value": "3201",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-ledgerMaxDiskReadBytes-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxDiskReadBytes",
+    "value": "99999",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxDiskReadBytes": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxDiskReadBytes-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxDiskReadBytes",
+    "value": "100000",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxDiskReadBytes": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxDiskReadBytes-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxDiskReadBytes",
+    "value": "100001",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxDiskReadBytes": "100000"
+    }
+  },
+  {
+    "name": "2-txMaxWriteLedgerEntries-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxWriteLedgerEntries",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxWriteLedgerEntries-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxWriteLedgerEntries",
+    "value": "2",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxWriteLedgerEntries-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxWriteLedgerEntries",
+    "value": "3",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-ledgerMaxWriteLedgerEntries-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxWriteLedgerEntries",
+    "value": "99999",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxWriteLedgerEntries": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxWriteLedgerEntries-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxWriteLedgerEntries",
+    "value": "100000",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxWriteLedgerEntries": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxWriteLedgerEntries-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxWriteLedgerEntries",
+    "value": "100001",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxWriteLedgerEntries": "100000"
+    }
+  },
+  {
+    "name": "2-txMaxWriteBytes-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxWriteBytes",
+    "value": "3199",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxWriteBytes-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxWriteBytes",
+    "value": "3200",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-txMaxWriteBytes-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "txMaxWriteBytes",
+    "value": "3201",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-ledgerMaxWriteBytes-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxWriteBytes",
+    "value": "99999",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxWriteBytes": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxWriteBytes-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxWriteBytes",
+    "value": "100000",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxWriteBytes": "100000"
+    }
+  },
+  {
+    "name": "2-ledgerMaxWriteBytes-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "ledgerMaxWriteBytes",
+    "value": "100001",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295",
+      "txMaxWriteBytes": "100000"
+    }
+  },
+  {
+    "name": "2-feeDiskReadLedgerEntry-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeDiskReadLedgerEntry",
+    "value": "-1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeDiskReadLedgerEntry-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeDiskReadLedgerEntry",
+    "value": "0",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeDiskReadLedgerEntry-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeDiskReadLedgerEntry",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeWriteLedgerEntry-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeWriteLedgerEntry",
+    "value": "-1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeWriteLedgerEntry-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeWriteLedgerEntry",
+    "value": "0",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeWriteLedgerEntry-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeWriteLedgerEntry",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeDiskRead1KB-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeDiskRead1Kb",
+    "value": "-1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeDiskRead1KB-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeDiskRead1Kb",
+    "value": "0",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-feeDiskRead1KB-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "feeDiskRead1Kb",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-sorobanStateTargetSizeBytes-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "sorobanStateTargetSizeBytes",
+    "value": "0",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-sorobanStateTargetSizeBytes-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "sorobanStateTargetSizeBytes",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-sorobanStateTargetSizeBytes-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "sorobanStateTargetSizeBytes",
+    "value": "2",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-rentFee1KBSorobanStateSizeHigh-min-1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "rentFee1KbSorobanStateSizeHigh",
+    "value": "-1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-rentFee1KBSorobanStateSizeHigh-min+0",
+    "settingId": 2,
+    "mode": "field",
+    "field": "rentFee1KbSorobanStateSizeHigh",
+    "value": "0",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-rentFee1KBSorobanStateSizeHigh-min+1",
+    "settingId": 2,
+    "mode": "field",
+    "field": "rentFee1KbSorobanStateSizeHigh",
+    "value": "1",
+    "overrides": {
+      "ledgerMaxDiskReadEntries": "4294967295",
+      "ledgerMaxDiskReadBytes": "4294967295",
+      "ledgerMaxWriteLedgerEntries": "4294967295",
+      "ledgerMaxWriteBytes": "4294967295"
+    }
+  },
+  {
+    "name": "2-low-rent-negative-native-control",
+    "settingId": 2,
+    "mode": "field",
+    "field": "rentFee1KbSorobanStateSizeLow",
+    "value": "-1",
+    "overrides": {}
+  },
+  {
+    "name": "10-maxEntryTTL-min-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "maxEntryTtl",
+    "value": "1054079",
+    "overrides": {}
+  },
+  {
+    "name": "10-maxEntryTTL-min+0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "maxEntryTtl",
+    "value": "1054080",
+    "overrides": {}
+  },
+  {
+    "name": "10-maxEntryTTL-min+1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "maxEntryTtl",
+    "value": "1054081",
+    "overrides": {}
+  },
+  {
+    "name": "10-minTemporaryTTL-min-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minTemporaryTtl",
+    "value": "15",
+    "overrides": {}
+  },
+  {
+    "name": "10-minTemporaryTTL-min+0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minTemporaryTtl",
+    "value": "16",
+    "overrides": {}
+  },
+  {
+    "name": "10-minTemporaryTTL-min+1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minTemporaryTtl",
+    "value": "17",
+    "overrides": {}
+  },
+  {
+    "name": "10-minPersistentTTL-min-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minPersistentTtl",
+    "value": "9",
+    "overrides": {}
+  },
+  {
+    "name": "10-minPersistentTTL-min+0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minPersistentTtl",
+    "value": "10",
+    "overrides": {}
+  },
+  {
+    "name": "10-minPersistentTTL-min+1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minPersistentTtl",
+    "value": "11",
+    "overrides": {}
+  },
+  {
+    "name": "10-persistentRentRateDenominator-min-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "persistentRentRateDenominator",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "10-persistentRentRateDenominator-min+0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "persistentRentRateDenominator",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "10-persistentRentRateDenominator-min+1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "persistentRentRateDenominator",
+    "value": "2",
+    "overrides": {}
+  },
+  {
+    "name": "10-tempRentRateDenominator-min-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "tempRentRateDenominator",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "10-tempRentRateDenominator-min+0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "tempRentRateDenominator",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "10-tempRentRateDenominator-min+1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "tempRentRateDenominator",
+    "value": "2",
+    "overrides": {}
+  },
+  {
+    "name": "10-liveSorobanStateSizeWindowSampleSize-min-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "liveSorobanStateSizeWindowSampleSize",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "10-liveSorobanStateSizeWindowSampleSize-min+0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "liveSorobanStateSizeWindowSampleSize",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "10-liveSorobanStateSizeWindowSampleSize-min+1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "liveSorobanStateSizeWindowSampleSize",
+    "value": "2",
+    "overrides": {}
+  },
+  {
+    "name": "10-liveSorobanStateSizeWindowSamplePeriod-min-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "liveSorobanStateSizeWindowSamplePeriod",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "10-liveSorobanStateSizeWindowSamplePeriod-min+0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "liveSorobanStateSizeWindowSamplePeriod",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "10-liveSorobanStateSizeWindowSamplePeriod-min+1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "liveSorobanStateSizeWindowSamplePeriod",
+    "value": "2",
+    "overrides": {}
+  },
+  {
+    "name": "10-eviction-level-0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "startingEvictionScanLevel",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "10-eviction-level-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "startingEvictionScanLevel",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "10-eviction-level-10",
+    "settingId": 10,
+    "mode": "field",
+    "field": "startingEvictionScanLevel",
+    "value": "10",
+    "overrides": {}
+  },
+  {
+    "name": "10-eviction-level-11",
+    "settingId": 10,
+    "mode": "field",
+    "field": "startingEvictionScanLevel",
+    "value": "11",
+    "overrides": {}
+  },
+  {
+    "name": "10-eviction-level-4294967295",
+    "settingId": 10,
+    "mode": "field",
+    "field": "startingEvictionScanLevel",
+    "value": "4294967295",
+    "overrides": {}
+  },
+  {
+    "name": "10-minTemporaryTTL-strict-max-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minTemporaryTtl",
+    "value": "1054079",
+    "overrides": {
+      "maxEntryTtl": "1054080"
+    }
+  },
+  {
+    "name": "10-minTemporaryTTL-strict-max0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minTemporaryTtl",
+    "value": "1054080",
+    "overrides": {
+      "maxEntryTtl": "1054080"
+    }
+  },
+  {
+    "name": "10-minTemporaryTTL-strict-max1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minTemporaryTtl",
+    "value": "1054081",
+    "overrides": {
+      "maxEntryTtl": "1054080"
+    }
+  },
+  {
+    "name": "10-minPersistentTTL-strict-max-1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minPersistentTtl",
+    "value": "1054079",
+    "overrides": {
+      "maxEntryTtl": "1054080"
+    }
+  },
+  {
+    "name": "10-minPersistentTTL-strict-max0",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minPersistentTtl",
+    "value": "1054080",
+    "overrides": {
+      "maxEntryTtl": "1054080"
+    }
+  },
+  {
+    "name": "10-minPersistentTTL-strict-max1",
+    "settingId": 10,
+    "mode": "field",
+    "field": "minPersistentTtl",
+    "value": "1054081",
+    "overrides": {
+      "maxEntryTtl": "1054080"
+    }
+  },
+  {
+    "name": "10-maxEntriesToArchive-zero-control",
+    "settingId": 10,
+    "mode": "field",
+    "field": "maxEntriesToArchive",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "10-evictionScanSize-zero-control",
+    "settingId": 10,
+    "mode": "field",
+    "field": "evictionScanSize",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "14-clusters-0",
+    "settingId": 14,
+    "mode": "field",
+    "field": "ledgerMaxDependentTxClusters",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "14-clusters-1",
+    "settingId": 14,
+    "mode": "field",
+    "field": "ledgerMaxDependentTxClusters",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "14-clusters-127",
+    "settingId": 14,
+    "mode": "field",
+    "field": "ledgerMaxDependentTxClusters",
+    "value": "127",
+    "overrides": {}
+  },
+  {
+    "name": "14-clusters-128",
+    "settingId": 14,
+    "mode": "field",
+    "field": "ledgerMaxDependentTxClusters",
+    "value": "128",
+    "overrides": {}
+  },
+  {
+    "name": "14-clusters-4294967295",
+    "settingId": 14,
+    "mode": "field",
+    "field": "ledgerMaxDependentTxClusters",
+    "value": "4294967295",
+    "overrides": {}
+  },
+  {
+    "name": "16-ledgerTargetCloseTimeMilliseconds-3999",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ledgerTargetCloseTimeMilliseconds",
+    "value": "3999",
+    "overrides": {}
+  },
+  {
+    "name": "16-ledgerTargetCloseTimeMilliseconds-4000",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ledgerTargetCloseTimeMilliseconds",
+    "value": "4000",
+    "overrides": {}
+  },
+  {
+    "name": "16-ledgerTargetCloseTimeMilliseconds-5000",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ledgerTargetCloseTimeMilliseconds",
+    "value": "5000",
+    "overrides": {}
+  },
+  {
+    "name": "16-ledgerTargetCloseTimeMilliseconds-5001",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ledgerTargetCloseTimeMilliseconds",
+    "value": "5001",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutInitialMilliseconds-749",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutInitialMilliseconds",
+    "value": "749",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutInitialMilliseconds-750",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutInitialMilliseconds",
+    "value": "750",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutInitialMilliseconds-2500",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutInitialMilliseconds",
+    "value": "2500",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutInitialMilliseconds-2501",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutInitialMilliseconds",
+    "value": "2501",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutIncrementMilliseconds-749",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutIncrementMilliseconds",
+    "value": "749",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutIncrementMilliseconds-750",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutIncrementMilliseconds",
+    "value": "750",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutIncrementMilliseconds-2000",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutIncrementMilliseconds",
+    "value": "2000",
+    "overrides": {}
+  },
+  {
+    "name": "16-nominationTimeoutIncrementMilliseconds-2001",
+    "settingId": 16,
+    "mode": "field",
+    "field": "nominationTimeoutIncrementMilliseconds",
+    "value": "2001",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutInitialMilliseconds-749",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutInitialMilliseconds",
+    "value": "749",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutInitialMilliseconds-750",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutInitialMilliseconds",
+    "value": "750",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutInitialMilliseconds-2500",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutInitialMilliseconds",
+    "value": "2500",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutInitialMilliseconds-2501",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutInitialMilliseconds",
+    "value": "2501",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutIncrementMilliseconds-749",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutIncrementMilliseconds",
+    "value": "749",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutIncrementMilliseconds-750",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutIncrementMilliseconds",
+    "value": "750",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutIncrementMilliseconds-2000",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutIncrementMilliseconds",
+    "value": "2000",
+    "overrides": {}
+  },
+  {
+    "name": "16-ballotTimeoutIncrementMilliseconds-2001",
+    "settingId": 16,
+    "mode": "field",
+    "field": "ballotTimeoutIncrementMilliseconds",
+    "value": "2001",
+    "overrides": {}
+  },
+  {
+    "name": "11-zero-lane-capacity-control",
+    "settingId": 11,
+    "mode": "field",
+    "field": "ledgerMaxTxCount",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "6-cost-length--1",
+    "settingId": 6,
+    "mode": "cost-length",
+    "field": "",
+    "value": "-1",
+    "overrides": {}
+  },
+  {
+    "name": "6-cost-length-0",
+    "settingId": 6,
+    "mode": "cost-length",
+    "field": "",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "6-cost-length-1",
+    "settingId": 6,
+    "mode": "cost-length",
+    "field": "",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "6-first-constTerm--1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "6-first-constTerm-0",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "6-first-constTerm-1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "6-first-linearTerm--1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "6-first-linearTerm-0",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "6-first-linearTerm-1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "6-last-constTerm--1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "6-last-constTerm-0",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "6-last-constTerm-1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "6-last-linearTerm--1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "6-last-linearTerm-0",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "6-last-linearTerm-1",
+    "settingId": 6,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "7-cost-length--1",
+    "settingId": 7,
+    "mode": "cost-length",
+    "field": "",
+    "value": "-1",
+    "overrides": {}
+  },
+  {
+    "name": "7-cost-length-0",
+    "settingId": 7,
+    "mode": "cost-length",
+    "field": "",
+    "value": "0",
+    "overrides": {}
+  },
+  {
+    "name": "7-cost-length-1",
+    "settingId": 7,
+    "mode": "cost-length",
+    "field": "",
+    "value": "1",
+    "overrides": {}
+  },
+  {
+    "name": "7-first-constTerm--1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "7-first-constTerm-0",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "7-first-constTerm-1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "7-first-linearTerm--1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "7-first-linearTerm-0",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "7-first-linearTerm-1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "first"
+  },
+  {
+    "name": "7-last-constTerm--1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "7-last-constTerm-0",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "7-last-constTerm-1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "constTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "7-last-linearTerm--1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "-1",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "7-last-linearTerm-0",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "0",
+    "overrides": {},
+    "index": "last"
+  },
+  {
+    "name": "7-last-linearTerm-1",
+    "settingId": 7,
+    "mode": "cost-coefficient",
+    "field": "linearTerm",
+    "value": "1",
+    "overrides": {},
+    "index": "last"
+  }
+]

@@ -1,5 +1,9 @@
 /** Execute installed artifacts with the selected real Node/TypeScript/browser runtime. */
 import { checkNodeRecorder } from "../recorder/node-consumer.ts";
+import {
+  checkEnvBrowsers,
+  checkInstalledEnvConsumer,
+} from "../env-consumers/compatibility.ts";
 import { consumerFiles, installedFixture } from "./fixtures.ts";
 import { checkGeneratedBindings } from "./generated-bindings.ts";
 import { resolve } from "node:path";
@@ -81,6 +85,7 @@ export async function runArtifacts(
     for (const file of consumerFiles) {
       await command("node", [`out/${file.replace(/\.ts$/, ".js")}`], consumer);
     }
+    await checkInstalledEnvConsumer(consumer);
     if (browsers) {
       await Deno.writeTextFile(
         resolve(consumer, "browser-entry.ts"),
@@ -118,6 +123,7 @@ export async function runArtifacts(
         );
       }
       await command("node", ["browser.mjs"], consumer);
+      await checkEnvBrowsers(consumer);
     }
     if (!browsers) {
       await checkNodeRecorder(consumer);

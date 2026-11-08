@@ -15,7 +15,21 @@ import { parseErrorResult } from "@/common/helpers/xdr/parse-error-result.ts";
 import { parseTransactionFailure } from "@/common/helpers/xdr/transaction-failure.ts";
 
 /** Aggregated XDR helper namespace. */
-export const xdr = {
+export const xdr: {
+  authEntryToParams: typeof authEntryToParams;
+  paramsToAuthEntries: typeof paramsToAuthEntries;
+  paramsToAuthEntry: typeof paramsToAuthEntry;
+  paramsToInvocation: typeof paramsToInvocation;
+  getAddressTypeFromAuthEntry: typeof getAddressTypeFromAuthEntry;
+  getAddressSignerFromAuthEntry: typeof getAddressSignerFromAuthEntry;
+  getAddressCredentialsFromAuthEntry: typeof getAddressCredentialsFromAuthEntry;
+  getAuthEntrySignatures: typeof getAuthEntrySignatures;
+  operationHasDelegatedAuthorization: typeof operationHasDelegatedAuthorization;
+  softTryToXDR: typeof softTryToXDR;
+  parseEvents: typeof parseEvents;
+  parseErrorResult: typeof parseErrorResult;
+  parseTransactionFailure: typeof parseTransactionFailure;
+} = {
   authEntryToParams,
   paramsToAuthEntries,
   paramsToAuthEntry,
@@ -48,3 +62,11 @@ export * from "@/common/helpers/xdr/transaction-failure.ts";
 export * from "@/common/helpers/xdr/scval.ts";
 
 export type * from "@/common/helpers/xdr/types.ts";
+
+// Type-only references keep the helper namespace fully documented without new runtime exports.
+export type {
+  authEntryToParams,
+  paramsToAuthEntries,
+  paramsToAuthEntry,
+  paramsToInvocation,
+} from "@/common/helpers/xdr/auth-entries.ts";
