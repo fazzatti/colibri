@@ -3,6 +3,8 @@ import {
   consumerFiles,
   copyConsumerFixtures,
   installedFixture,
+  ledgerExample,
+  portableLedgerExamples,
 } from "./fixtures.ts";
 import { resolve } from "node:path";
 import { readPackageInventory } from "../package-inventory.ts";
@@ -49,6 +51,19 @@ try {
     compilerOptions: { skipLibCheck: true },
   });
   await copyConsumerFixtures(temporary);
+  // The portable ledger ships as part of Test Tooling. Exercise its actual
+  // registry assets in addition to the declaration and candidate package checks.
+  const ledger = inventory.find((pkg) => pkg.name === "@colibri/test-tooling")!;
+  const examples = Number(ledger.version.split(".")[0]) >= 3
+    ? portableLedgerExamples
+    : [];
+  for (const name of examples) {
+    await Deno.writeTextFile(
+      resolve(temporary, name),
+      await ledgerExample(name),
+    );
+  }
+  const files = [...consumerFiles, ...examples];
   await command(Deno.execPath(), [
     "check",
     "--config",
@@ -58,9 +73,9 @@ try {
         `jsr:${pkg.name}@${pkg.version}${entry === "." ? "" : entry.slice(1)}`
       )
     ),
-    ...consumerFiles,
+    ...files,
   ], temporary);
-  for (const name of consumerFiles) {
+  for (const name of files) {
     await command(
       Deno.execPath(),
       ["run", "-A", "--config", "deno.json", name],
@@ -73,7 +88,9 @@ try {
   const npmName = (name: string): string =>
     `@jsr/${name.slice(1).replace("/", "__")}`;
   const dependencies = Object.fromEntries(
-    inventory.filter((pkg) => !dockerPackages.has(pkg.name)).map((
+    inventory.filter((pkg) =>
+      (pkg === ledger && examples.length > 0) || !dockerPackages.has(pkg.name)
+    ).map((
       pkg,
     ) => [npmName(pkg.name), pkg.version]),
   );
@@ -134,7 +151,7 @@ try {
   const npmAliases = Object.fromEntries(
     inventory.map((pkg) => [pkg.name, npmName(pkg.name)]),
   );
-  for (const name of consumerFiles) {
+  for (const name of files) {
     const source = await Deno.readTextFile(resolve(temporary, name));
     await Deno.writeTextFile(
       resolve(npm, name),
@@ -144,7 +161,7 @@ try {
   await command("npx", [
     "--no-install",
     "tsc",
-    ...consumerFiles,
+    ...files,
     "--outDir",
     "out",
     "--module",
@@ -155,7 +172,7 @@ try {
     "--skipLibCheck",
   ], npm);
   for (
-    const name of consumerFiles.map((name) => name.replace(/\.ts$/, ".js"))
+    const name of files.map((name) => name.replace(/\.ts$/, ".js"))
   ) {
     await command("node", [`out/${name}`], npm);
   }

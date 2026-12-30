@@ -221,7 +221,7 @@ supported wallet/version.
 | Node.js                                                        | Minimum 22.12.0, current patched 22.x, and 24.x LTS                                                |
 | TypeScript in npm consumers                                    | 5.9.3 and 6.0.3                                                                                    |
 | Browsers                                                       | Playwright-pinned Chromium, Firefox, and WebKit; actual engine versions appear in CI logs          |
-| [Stellar Test Ledger](../packages/test-tooling/environment.md) | Embedded Wasm on Deno, Node and bundled browsers. Loopback RPC on Deno and Node.                   |
+| [Stellar Test Ledger](../packages/test-tooling/environment.md) | Standalone Wasm on Deno, Node and bundled browsers. Loopback RPC on Deno and Node.                 |
 | Quickstart and Build Verification                              | Deno and Docker integration                                                                        |
 | Test execution recorder                                        | Deno BDD and Node native test runner; shared capture, aggregation, CLI and offline HTML reports    |
 

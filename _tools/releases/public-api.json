@@ -311383,6 +311383,27 @@
         "kind": "interface"
       }
     ],
+    "LedgerHostOptions": [
+      {
+        "declarationKind": "export",
+        "def": {
+          "properties": [
+            {
+              "name": "wasm",
+              "optional": true,
+              "tsType": {
+                "kind": "typeRef",
+                "repr": "LedgerWasm",
+                "value": {
+                  "typeName": "LedgerWasm"
+                }
+              }
+            }
+          ]
+        },
+        "kind": "interface"
+      }
+    ],
     "LedgerRange": [
       {
         "declarationKind": "export",
@@ -311882,6 +311903,40 @@
           ]
         },
         "kind": "interface"
+      }
+    ],
+    "LedgerWasm": [
+      {
+        "declarationKind": "export",
+        "def": {
+          "tsType": {
+            "kind": "union",
+            "value": [
+              {
+                "kind": "typeRef",
+                "repr": "Uint8Array",
+                "value": {
+                  "typeName": "Uint8Array"
+                }
+              },
+              {
+                "kind": "typeRef",
+                "repr": "ArrayBuffer",
+                "value": {
+                  "typeName": "ArrayBuffer"
+                }
+              },
+              {
+                "kind": "typeRef",
+                "repr": "WebAssembly.Module",
+                "value": {
+                  "typeName": "WebAssembly.Module"
+                }
+              }
+            ]
+          }
+        },
+        "kind": "typeAlias"
       }
     ],
     "LocalNetworkConfig": [
@@ -316552,6 +316607,13 @@
                             }
                           },
                           {
+                            "kind": "typeRef",
+                            "repr": "LedgerHostOptions",
+                            "value": {
+                              "typeName": "LedgerHostOptions"
+                            }
+                          },
+                          {
                             "kind": "typeLiteral",
                             "value": {
                               "properties": [
@@ -316580,24 +316642,39 @@
                       }
                     },
                     {
-                      "kind": "typeLiteral",
+                      "kind": "parenthesized",
                       "value": {
-                        "properties": [
+                        "kind": "intersection",
+                        "value": [
                           {
-                            "name": "snapshot",
-                            "tsType": {
-                              "kind": "keyword",
-                              "repr": "string",
-                              "value": "string"
+                            "kind": "typeRef",
+                            "repr": "LedgerHostOptions",
+                            "value": {
+                              "typeName": "LedgerHostOptions"
                             }
                           },
                           {
-                            "name": "ledger",
-                            "optional": true,
-                            "tsType": {
-                              "kind": "keyword",
-                              "repr": "never",
-                              "value": "never"
+                            "kind": "typeLiteral",
+                            "value": {
+                              "properties": [
+                                {
+                                  "name": "snapshot",
+                                  "tsType": {
+                                    "kind": "keyword",
+                                    "repr": "string",
+                                    "value": "string"
+                                  }
+                                },
+                                {
+                                  "name": "ledger",
+                                  "optional": true,
+                                  "tsType": {
+                                    "kind": "keyword",
+                                    "repr": "never",
+                                    "value": "never"
+                                  }
+                                }
+                              ]
                             }
                           }
                         ]
@@ -316619,6 +316696,15 @@
                           },
                           {
                             "name": "snapshot",
+                            "optional": true,
+                            "tsType": {
+                              "kind": "keyword",
+                              "repr": "never",
+                              "value": "never"
+                            }
+                          },
+                          {
+                            "name": "wasm",
                             "optional": true,
                             "tsType": {
                               "kind": "keyword",
@@ -317024,23 +317110,35 @@
                     "kind": "assign",
                     "left": {
                       "kind": "identifier",
-                      "name": "config",
+                      "name": "options",
                       "optional": false,
                       "tsType": {
-                        "kind": "typeRef",
-                        "repr": "Partial",
-                        "value": {
-                          "typeName": "Partial",
-                          "typeParams": [
-                            {
-                              "kind": "typeRef",
-                              "repr": "EnvConfig",
-                              "value": {
-                                "typeName": "EnvConfig"
-                              }
+                        "kind": "intersection",
+                        "value": [
+                          {
+                            "kind": "typeRef",
+                            "repr": "Partial",
+                            "value": {
+                              "typeName": "Partial",
+                              "typeParams": [
+                                {
+                                  "kind": "typeRef",
+                                  "repr": "EnvConfig",
+                                  "value": {
+                                    "typeName": "EnvConfig"
+                                  }
+                                }
+                              ]
                             }
-                          ]
-                        }
+                          },
+                          {
+                            "kind": "typeRef",
+                            "repr": "LedgerHostOptions",
+                            "value": {
+                              "typeName": "LedgerHostOptions"
+                            }
+                          }
+                        ]
                       }
                     },
                     "right": "[UNSUPPORTED]"
@@ -317081,6 +317179,22 @@
                       "repr": "string",
                       "value": "string"
                     }
+                  },
+                  {
+                    "kind": "assign",
+                    "left": {
+                      "kind": "identifier",
+                      "name": "options",
+                      "optional": false,
+                      "tsType": {
+                        "kind": "typeRef",
+                        "repr": "LedgerHostOptions",
+                        "value": {
+                          "typeName": "LedgerHostOptions"
+                        }
+                      }
+                    },
+                    "right": "[UNSUPPORTED]"
                   }
                 ],
                 "returnType": {
@@ -323952,6 +324066,27 @@
         "kind": "interface"
       }
     ],
+    "LedgerHostOptions": [
+      {
+        "declarationKind": "export",
+        "def": {
+          "properties": [
+            {
+              "name": "wasm",
+              "optional": true,
+              "tsType": {
+                "kind": "typeRef",
+                "repr": "LedgerWasm",
+                "value": {
+                  "typeName": "LedgerWasm"
+                }
+              }
+            }
+          ]
+        },
+        "kind": "interface"
+      }
+    ],
     "LedgerRange": [
       {
         "declarationKind": "export",
@@ -324453,6 +324588,40 @@
         "kind": "interface"
       }
     ],
+    "LedgerWasm": [
+      {
+        "declarationKind": "export",
+        "def": {
+          "tsType": {
+            "kind": "union",
+            "value": [
+              {
+                "kind": "typeRef",
+                "repr": "Uint8Array",
+                "value": {
+                  "typeName": "Uint8Array"
+                }
+              },
+              {
+                "kind": "typeRef",
+                "repr": "ArrayBuffer",
+                "value": {
+                  "typeName": "ArrayBuffer"
+                }
+              },
+              {
+                "kind": "typeRef",
+                "repr": "WebAssembly.Module",
+                "value": {
+                  "typeName": "WebAssembly.Module"
+                }
+              }
+            ]
+          }
+        },
+        "kind": "typeAlias"
+      }
+    ],
     "Receipt": [
       {
         "declarationKind": "export",
@@ -324949,23 +325118,35 @@
                     "kind": "assign",
                     "left": {
                       "kind": "identifier",
-                      "name": "config",
+                      "name": "options",
                       "optional": false,
                       "tsType": {
-                        "kind": "typeRef",
-                        "repr": "Partial",
-                        "value": {
-                          "typeName": "Partial",
-                          "typeParams": [
-                            {
-                              "kind": "typeRef",
-                              "repr": "EnvConfig",
-                              "value": {
-                                "typeName": "EnvConfig"
-                              }
+                        "kind": "intersection",
+                        "value": [
+                          {
+                            "kind": "typeRef",
+                            "repr": "Partial",
+                            "value": {
+                              "typeName": "Partial",
+                              "typeParams": [
+                                {
+                                  "kind": "typeRef",
+                                  "repr": "EnvConfig",
+                                  "value": {
+                                    "typeName": "EnvConfig"
+                                  }
+                                }
+                              ]
                             }
-                          ]
-                        }
+                          },
+                          {
+                            "kind": "typeRef",
+                            "repr": "LedgerHostOptions",
+                            "value": {
+                              "typeName": "LedgerHostOptions"
+                            }
+                          }
+                        ]
                       }
                     },
                     "right": "[UNSUPPORTED]"
@@ -325006,6 +325187,22 @@
                       "repr": "string",
                       "value": "string"
                     }
+                  },
+                  {
+                    "kind": "assign",
+                    "left": {
+                      "kind": "identifier",
+                      "name": "options",
+                      "optional": false,
+                      "tsType": {
+                        "kind": "typeRef",
+                        "repr": "LedgerHostOptions",
+                        "value": {
+                          "typeName": "LedgerHostOptions"
+                        }
+                      }
+                    },
+                    "right": "[UNSUPPORTED]"
                   }
                 ],
                 "returnType": {
@@ -327249,6 +327446,27 @@
         "kind": "interface"
       }
     ],
+    "LedgerHostOptions": [
+      {
+        "declarationKind": "export",
+        "def": {
+          "properties": [
+            {
+              "name": "wasm",
+              "optional": true,
+              "tsType": {
+                "kind": "typeRef",
+                "repr": "LedgerWasm",
+                "value": {
+                  "typeName": "LedgerWasm"
+                }
+              }
+            }
+          ]
+        },
+        "kind": "interface"
+      }
+    ],
     "LedgerRange": [
       {
         "declarationKind": "export",
@@ -327748,6 +327966,40 @@
           ]
         },
         "kind": "interface"
+      }
+    ],
+    "LedgerWasm": [
+      {
+        "declarationKind": "export",
+        "def": {
+          "tsType": {
+            "kind": "union",
+            "value": [
+              {
+                "kind": "typeRef",
+                "repr": "Uint8Array",
+                "value": {
+                  "typeName": "Uint8Array"
+                }
+              },
+              {
+                "kind": "typeRef",
+                "repr": "ArrayBuffer",
+                "value": {
+                  "typeName": "ArrayBuffer"
+                }
+              },
+              {
+                "kind": "typeRef",
+                "repr": "WebAssembly.Module",
+                "value": {
+                  "typeName": "WebAssembly.Module"
+                }
+              }
+            ]
+          }
+        },
+        "kind": "typeAlias"
       }
     ],
     "LocalNetworkConfig": [
@@ -329571,6 +329823,13 @@
                             }
                           },
                           {
+                            "kind": "typeRef",
+                            "repr": "LedgerHostOptions",
+                            "value": {
+                              "typeName": "LedgerHostOptions"
+                            }
+                          },
+                          {
                             "kind": "typeLiteral",
                             "value": {
                               "properties": [
@@ -329599,24 +329858,39 @@
                       }
                     },
                     {
-                      "kind": "typeLiteral",
+                      "kind": "parenthesized",
                       "value": {
-                        "properties": [
+                        "kind": "intersection",
+                        "value": [
                           {
-                            "name": "snapshot",
-                            "tsType": {
-                              "kind": "keyword",
-                              "repr": "string",
-                              "value": "string"
+                            "kind": "typeRef",
+                            "repr": "LedgerHostOptions",
+                            "value": {
+                              "typeName": "LedgerHostOptions"
                             }
                           },
                           {
-                            "name": "ledger",
-                            "optional": true,
-                            "tsType": {
-                              "kind": "keyword",
-                              "repr": "never",
-                              "value": "never"
+                            "kind": "typeLiteral",
+                            "value": {
+                              "properties": [
+                                {
+                                  "name": "snapshot",
+                                  "tsType": {
+                                    "kind": "keyword",
+                                    "repr": "string",
+                                    "value": "string"
+                                  }
+                                },
+                                {
+                                  "name": "ledger",
+                                  "optional": true,
+                                  "tsType": {
+                                    "kind": "keyword",
+                                    "repr": "never",
+                                    "value": "never"
+                                  }
+                                }
+                              ]
                             }
                           }
                         ]
@@ -329638,6 +329912,15 @@
                           },
                           {
                             "name": "snapshot",
+                            "optional": true,
+                            "tsType": {
+                              "kind": "keyword",
+                              "repr": "never",
+                              "value": "never"
+                            }
+                          },
+                          {
+                            "name": "wasm",
                             "optional": true,
                             "tsType": {
                               "kind": "keyword",
@@ -330043,23 +330326,35 @@
                     "kind": "assign",
                     "left": {
                       "kind": "identifier",
-                      "name": "config",
+                      "name": "options",
                       "optional": false,
                       "tsType": {
-                        "kind": "typeRef",
-                        "repr": "Partial",
-                        "value": {
-                          "typeName": "Partial",
-                          "typeParams": [
-                            {
-                              "kind": "typeRef",
-                              "repr": "EnvConfig",
-                              "value": {
-                                "typeName": "EnvConfig"
-                              }
+                        "kind": "intersection",
+                        "value": [
+                          {
+                            "kind": "typeRef",
+                            "repr": "Partial",
+                            "value": {
+                              "typeName": "Partial",
+                              "typeParams": [
+                                {
+                                  "kind": "typeRef",
+                                  "repr": "EnvConfig",
+                                  "value": {
+                                    "typeName": "EnvConfig"
+                                  }
+                                }
+                              ]
                             }
-                          ]
-                        }
+                          },
+                          {
+                            "kind": "typeRef",
+                            "repr": "LedgerHostOptions",
+                            "value": {
+                              "typeName": "LedgerHostOptions"
+                            }
+                          }
+                        ]
                       }
                     },
                     "right": "[UNSUPPORTED]"
@@ -330100,6 +330395,22 @@
                       "repr": "string",
                       "value": "string"
                     }
+                  },
+                  {
+                    "kind": "assign",
+                    "left": {
+                      "kind": "identifier",
+                      "name": "options",
+                      "optional": false,
+                      "tsType": {
+                        "kind": "typeRef",
+                        "repr": "LedgerHostOptions",
+                        "value": {
+                          "typeName": "LedgerHostOptions"
+                        }
+                      }
+                    },
+                    "right": "[UNSUPPORTED]"
                   }
                 ],
                 "returnType": {

@@ -20,12 +20,17 @@ for Docker,
 | [`@colibri/test-tooling/env/server`](https://jsr.io/@colibri/test-tooling/doc/env/server) | Node or Deno clients expecting a local [network configuration](../../core/network.md#custom-configuration). |
 | [`@colibri/test-tooling`](https://jsr.io/@colibri/test-tooling/doc)                       | Both ledger APIs plus the [Docker harness](quick-start.md) in a server-side test.                           |
 
-The Wasm comes from the published
+The SDK ships
+[stellar-test-ledger.wasm](https://github.com/fazzatti/colibri/blob/main/test-tooling/env/generated/stellar-test-ledger.wasm),
+generated from
+[Colibri Rust](https://github.com/fazzatti/colibri-rust/tree/v1.1.0/stellar-colibri-testkit)
+using the published
 [stellar-colibri-testkit 1.1.0](https://crates.io/crates/stellar-colibri-testkit/1.1.0)
-with its optional `env` feature. The first call to `create` or `restore` loads
-the embedded bytes and compiles them asynchronously. Subsequent ledgers reuse
-the compiled module. You need no local Rust toolchain, separate Wasm download or
-runtime-specific file loader.
+with its `env` feature. The first `create` or `restore` loads the file
+asynchronously. Subsequent ledgers share the compiled module and keep
+independent state. No local Rust toolchain is needed. See
+[how the runtime locates the file](ledger-wasm.md#locate-and-verify-the-packaged-file)
+when bundling a browser test.
 
 **Use disposable keys only.** The optional Wasm contains a dependency affected
 by [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html).
@@ -35,6 +40,8 @@ Keep production secrets and sensitive data out of test fixtures and snapshots.
 
 - [Submit a transaction directly](ledger-standalone.md) to build and sign a
   classic payment without a listener.
+- [Build and load a custom ledger Wasm](ledger-wasm.md) to select a compatible
+  engine for a test.
 - [Test RPC and pagination](ledger-rpc.md) to follow a cursor and test a lost
   response.
 - [Advance virtual time](ledger-time.md) to move the clock or close a fixed
@@ -240,6 +247,9 @@ By default, accepted envelopes trigger a close and idle ledgers stay still. In
 manual mode, start the client operation before closing the ledger. Awaiting
 finality before the close can leave the client waiting.
 
+Pass [`wasm`](ledger-wasm.md#reuse-a-module-with-snapshots-and-rpc) to create or
+restore with a custom build. A caller-owned ledger already has its engine.
+
 With [an existing ledger or fork](ledger-forks.md), pass `{ ledger }`. `close()`
 stops the timer and listener and leaves the supplied ledger usable. The caller
 must eventually free it. The server owns any ledger it creates or
@@ -300,7 +310,10 @@ lifetime of a caller-owned handle.
 To serve the saved state over RPC, pass `{ snapshot: json }` to
 [`startStellarTestLedger`](#server-options). Choose a new port and timer if
 needed. The snapshot contains all ledger settings, so supply overrides after
-restoration. The format is shared with Rust Testkit.
+restoration. The format is shared with Rust Testkit. A snapshot contains no
+executable code. To restore with a particular build, pass
+`StellarTestLedger.restore(json, { wasm })` or
+`startStellarTestLedger({ snapshot: json, wasm })`.
 
 ## Troubleshooting
 

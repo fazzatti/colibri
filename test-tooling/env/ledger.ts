@@ -5,6 +5,7 @@ import type {
   Admission,
   EnvConfig,
   FeeSchedule,
+  LedgerHostOptions,
   LedgerRpcResponses,
   Receipt,
   Simulation,
@@ -46,7 +47,10 @@ function parameters(options: object): string {
 }
 
 /**
- * An isolated Stellar ledger backed by the embedded Rust Testkit Wasm.
+ * An isolated Stellar ledger backed by a standalone Wasm file built from
+ * [Colibri Rust](https://github.com/fazzatti/colibri-rust/tree/v1.1.0/stellar-colibri-testkit)
+ * using [stellar-colibri-testkit 1.1.0](https://crates.io/crates/stellar-colibri-testkit/1.1.0)
+ * with the `env` feature. Supply `wasm` to run a compatible custom build.
  * Create a fresh ledger with `create`, replay a checkpoint with `restore` or
  * branch the current state with `fork`. Each handle must be released separately.
  * @example
@@ -73,25 +77,34 @@ export class StellarTestLedger implements Disposable {
     return this.#handle;
   }
 
-  /** Start a fresh ledger, using Quickstart parameters by default. */
+  /** Start a fresh ledger, using Quickstart parameters and the bundled Wasm by default.
+   * @param options - Network settings and an optional trusted WebEnv build.
+   */
   static async create(
-    config: Partial<EnvConfig> = {},
+    options: Partial<EnvConfig> & LedgerHostOptions = {},
   ): Promise<StellarTestLedger> {
+    const { wasm, ...config } = options;
     const input = parameters({
       preset: "quickstart",
       timestamp: Math.floor(Date.now() / 1000),
       ...config,
     });
-    const host = await TestkitHost.create();
+    const host = await TestkitHost.create(wasm);
     return new StellarTestLedger(
       host,
       host.value(host.api.webenv_new(...host.write(input))),
     );
   }
 
-  /** Create a new ledger from a versioned Rust or TypeScript snapshot string. */
-  static async restore(snapshot: string): Promise<StellarTestLedger> {
-    const host = await TestkitHost.create();
+  /** Create a new ledger from a versioned Rust or TypeScript snapshot.
+   * @param snapshot - Serialized ledger state without executable code.
+   * @param options - Optional trusted WebEnv build compatible with this state.
+   */
+  static async restore(
+    snapshot: string,
+    options: LedgerHostOptions = {},
+  ): Promise<StellarTestLedger> {
+    const host = await TestkitHost.create(options.wasm);
     return new StellarTestLedger(
       host,
       host.value(host.api.webenv_restore(...host.write(snapshot))),

@@ -1,3 +1,4 @@
+import { Buffer } from "node:buffer";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { artifact, build, download, type Release, unpack } from "./release.ts";
@@ -14,17 +15,24 @@ export function trusted(value: Release): Release {
 export async function emit(
   dir: string,
   out: string,
-  files: Record<string, string>,
+  files: Record<string, string | Uint8Array>,
   check: boolean,
 ): Promise<void> {
   const names = Object.keys(files).sort();
-  if (names.join(",") !== "LICENSE,THIRD_PARTY.txt,abi.ts,bytes.ts") {
+  if (
+    names.join(",") !==
+      "LICENSE,README.md,THIRD_PARTY.txt,abi.ts,stellar-test-ledger.wasm"
+  ) {
     throw new Error("Unexpected generated artifact set");
   }
   const stage = join(dir, "generated");
   await Deno.mkdir(stage);
   for (const name of names) {
-    await Deno.writeTextFile(join(stage, name), files[name], {
+    const file = files[name];
+    const bytes = typeof file === "string"
+      ? new TextEncoder().encode(file)
+      : file;
+    await Deno.writeFile(join(stage, name), bytes, {
       createNew: true,
     });
   }
@@ -33,7 +41,7 @@ export async function emit(
       "fmt",
       "--no-config",
       join(stage, "abi.ts"),
-      join(stage, "bytes.ts"),
+      join(stage, "README.md"),
     ],
     stderr: "inherit",
   }).output();
@@ -42,14 +50,14 @@ export async function emit(
   }
   if (!check) await Deno.mkdir(out, { recursive: true });
   for (const name of names) {
-    const expected = await Deno.readTextFile(join(stage, name));
+    const expected = await Deno.readFile(join(stage, name));
     const dest = join(out, name);
     if (check) {
-      if ((await Deno.readTextFile(dest)) !== expected) {
+      if (!Buffer.from(expected).equals(await Deno.readFile(dest))) {
         throw new Error("Regenerate Testkit asset " + name);
       }
     } else {
-      await Deno.writeTextFile(dest, expected);
+      await Deno.writeFile(dest, expected);
     }
   }
   const actual = [];

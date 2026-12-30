@@ -12,7 +12,7 @@ import {
 import type { AddressInfo } from "node:net";
 import { NetworkConfig } from "@colibri/core/network";
 import { StellarTestLedger } from "@/env/ledger.ts";
-import type { EnvConfig } from "@/env/types.ts";
+import type { EnvConfig, LedgerHostOptions } from "@/env/types.ts";
 import * as ERROR from "@/env/error.ts";
 
 export type * from "@/env/types.ts";
@@ -44,16 +44,20 @@ export type ServerOptions =
     ledgerIntervalMs?: number;
   }
   & (
-    | (Partial<EnvConfig> & { snapshot?: never; ledger?: never })
-    | {
+    | (Partial<EnvConfig> & LedgerHostOptions & {
+      snapshot?: never;
+      ledger?: never;
+    })
+    | (LedgerHostOptions & {
       /** Restore a private copy. Closing the listener also disposes this copy. */
       snapshot: string;
       ledger?: never;
-    }
+    })
     | {
       /** Serve this exact ledger or fork. The caller retains ownership after close. */
       ledger: StellarTestLedger;
       snapshot?: never;
+      wasm?: never;
     }
   );
 
@@ -156,7 +160,8 @@ function validateListener(
 export async function startStellarTestLedger(
   options: ServerOptions = {},
 ): Promise<RunningStellarTestLedger> {
-  const { port = 0, ledgerIntervalMs, snapshot, ledger, ...config } = options;
+  const { port = 0, ledgerIntervalMs, snapshot, ledger, wasm, ...config } =
+    options;
   validateListener(port, ledgerIntervalMs);
   if (snapshot !== undefined && Object.keys(config).length) {
     throw new ERROR.INVALID_CONFIGURATION(
@@ -165,16 +170,16 @@ export async function startStellarTestLedger(
   }
   if (
     ledger !== undefined &&
-    (snapshot !== undefined || Object.keys(config).length)
+    (snapshot !== undefined || wasm !== undefined || Object.keys(config).length)
   ) {
     throw new ERROR.INVALID_CONFIGURATION(
-      "A supplied ledger cannot be combined with a snapshot or new ledger settings.",
+      "A supplied ledger cannot be combined with a snapshot, Wasm or new ledger settings.",
     );
   }
   const env = ledger ??
     (snapshot === undefined
-      ? await StellarTestLedger.create(config)
-      : await StellarTestLedger.restore(snapshot));
+      ? await StellarTestLedger.create({ ...config, wasm })
+      : await StellarTestLedger.restore(snapshot, { wasm }));
   const networkPassphrase = env.config.passphrase;
   let base: string;
   const server = createServer((req, res) => {

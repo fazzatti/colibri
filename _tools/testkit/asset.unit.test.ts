@@ -1,13 +1,21 @@
 import { assert, assertEquals } from "@std/assert";
 import { describe, it } from "@std/testing/bdd";
 import { Buffer } from "node:buffer";
-import { gunzipSync } from "node:zlib";
-import { wasmGzip } from "../../test-tooling/env/generated/bytes.ts";
+import { wasmSha256 } from "../../test-tooling/env/generated/abi.ts";
 import release from "./testkit-release.json" with { type: "json" };
 
 describe("published Testkit bindings", () => {
   it("ships the pinned Wasm and maps each ledger export into the TypeScript implementation", async () => {
-    const bytes = new Uint8Array(gunzipSync(Buffer.from(wasmGzip, "base64")));
+    const dir = new URL("../../test-tooling/env/generated/", import.meta.url);
+    const bytes = await Deno.readFile(new URL("stellar-test-ledger.wasm", dir));
+    const provenance = await Deno.readTextFile(new URL("README.md", dir));
+    assert(
+      provenance.includes(
+        "https://crates.io/crates/stellar-colibri-testkit/1.1.0",
+      ),
+    );
+    for (const pin of Object.values(release)) assert(provenance.includes(pin));
+    assertEquals(wasmSha256, release.wasm);
     const checksum = await crypto.subtle.digest("SHA-256", bytes);
     assertEquals(Buffer.from(checksum).toString("hex"), release.wasm);
     const module = await WebAssembly.compile(bytes);

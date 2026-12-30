@@ -12,6 +12,7 @@ const version = "1.1.0";
 const stem = crate + "-" + version;
 const toolchain = "1.96.0";
 const target = "wasm32-unknown-unknown";
+const bindgenVersion = "0.2.131";
 
 async function run(
   cwd: string,
@@ -98,9 +99,11 @@ export async function build(
   }
   if (
     (await run(source, "wasm-bindgen", ["--version"])) !==
-      "wasm-bindgen 0.2.131"
+      "wasm-bindgen " + bindgenVersion
   ) {
-    throw new Error("Install wasm-bindgen-cli 0.2.131 with --locked");
+    throw new Error(
+      "Install wasm-bindgen-cli " + bindgenVersion + " with --locked",
+    );
   }
   const root = Deno.env.get("HOME")!;
   const cargoHome = Deno.env.get("CARGO_HOME") ?? join(root, ".cargo");
@@ -151,14 +154,37 @@ export async function artifact(
   tmp: string,
   source: string,
   pin: Release,
-): Promise<Record<string, string>> {
+): Promise<Record<string, string | Uint8Array>> {
   const files = await packaged(tmp);
-  const wasm = await Deno.readFile(join(tmp, "stellar_colibri_env_bg.wasm"));
-  if (await digest(wasm) !== pin.wasm) {
+  if (await digest(files["stellar-test-ledger.wasm"]) !== pin.wasm) {
     throw new Error("Wasm differs from the pinned release build");
   }
   return {
     ...files,
+    "README.md": [
+      "# Stellar Test Ledger Wasm",
+      "",
+      "Colibri generates [stellar-test-ledger.wasm](stellar-test-ledger.wasm) from",
+      "[Colibri Rust](https://github.com/fazzatti/colibri-rust/tree/v" +
+      version + "/" + crate + "),",
+      "using [" + crate + " " + version + "](https://crates.io/crates/" +
+      crate + "/" + version + ")",
+      "with the `env` feature. The [TypeScript bindings](abi.ts) describe the interface.",
+      "",
+      "Run `deno task build:env --check` from the TypeScript repository to verify the",
+      "[build](https://github.com/fazzatti/colibri/tree/main/_tools/testkit#verify-the-wasm).",
+      "Use [a custom build](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-wasm)",
+      "through the `wasm` option. Keep the bundled file and its pins unchanged.",
+      "",
+      "- Rust " + toolchain + " for `" + target + "` and wasm-bindgen " +
+      bindgenVersion,
+      "- Rust revision (SHA-256) `" + pin.commit + "`",
+      "- Crate SHA-256 `" + pin.checksum + "`",
+      "- Wasm SHA-256 `" + pin.wasm + "`",
+      "",
+      "See the [license](LICENSE) and [third-party notices](THIRD_PARTY.txt).",
+      "",
+    ].join("\n"),
     "LICENSE": await Deno.readTextFile(join(source, "LICENSE")),
     "THIRD_PARTY.txt": await Deno.readTextFile(
       join(source, "src/env/soroban/invoke/THIRD_PARTY.txt"),

@@ -13,6 +13,7 @@ export const portableLedgerExamples = [
 ] as const;
 export const ledgerExamples = [
   ...portableLedgerExamples,
+  "custom.ts",
   "payment.ts",
   "snapshot.ts",
   "fork.ts",

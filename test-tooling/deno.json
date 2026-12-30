@@ -1,6 +1,6 @@
 {
   "name": "@colibri/test-tooling",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "license": "MIT",
   "imports": {
     "@/": "./",
@@ -28,6 +28,9 @@
   "publish": {
     "include": [
       "./**/*.ts",
+      "./env/deno-wasm.js",
+      "./env/generated/stellar-test-ledger.wasm",
+      "./env/generated/README.md",
       "./env/generated/LICENSE",
       "./env/generated/THIRD_PARTY.txt",
       "./README.md",

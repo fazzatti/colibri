@@ -25,6 +25,12 @@ Browser engines are pinned through Playwright 1.61.0 and their actual versions
 are logged. Minimum runtime lanes are compatibility fixtures, not recommended
 security patch levels for applications.
 
+The installed ledger examples cover both the default Rust Wasm and a
+[caller-provided build](../testkit/examples/custom.ts). The browser fixture
+serves the binary from the installed package with `application/wasm` and checks
+the default URL and a separate streaming compile. Published consumers also run
+the portable ledger examples against JSR and its npm distribution.
+
 Browser consumers require the fixture's explicit completion signal. Page errors
 fail immediately with the original error instead of waiting for that signal's
 30-second timeout; navigation failures and missing signals still fail. Pages,

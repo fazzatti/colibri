@@ -1,16 +1,7 @@
 import type { InitOutput } from "@/env/generated/abi.ts";
 import * as ERROR from "@/env/error.ts";
-
-let compiled: Promise<WebAssembly.Module> | undefined;
-
-async function compile(): Promise<WebAssembly.Module> {
-  const { wasmGzip } = await import("@/env/generated/bytes.ts");
-  const zipped = Uint8Array.from(atob(wasmGzip), (c) => c.charCodeAt(0));
-  const stream = new Response(zipped).body!.pipeThrough(
-    new DecompressionStream("gzip"),
-  );
-  return WebAssembly.compile(await new Response(stream).arrayBuffer());
-}
+import { bindings, ledgerModule } from "@/env/wasm.ts";
+import type { LedgerWasm } from "@/env/types.ts";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
@@ -29,14 +20,24 @@ export class TestkitHost {
 
   // Instance memory belongs to one environment and its forks. Use async
   // instantiation even for cached modules to support browser main threads.
-  static async create(): Promise<TestkitHost> {
-    compiled ??= compile();
+  static async create(wasm?: LedgerWasm): Promise<TestkitHost> {
+    const module = await ledgerModule(wasm);
     const host = new TestkitHost();
-    const instance = await WebAssembly.instantiate(
-      await compiled,
-      host.imports(),
-    );
-    host.#exports = instance.exports as unknown as InitOutput;
+    const imports = host.imports();
+    for (
+      const { module: source, name, kind } of WebAssembly.Module.imports(module)
+    ) {
+      if (
+        kind !== "function" || !Object.hasOwn(imports, source) ||
+        !Object.hasOwn(imports[source], name)
+      ) {
+        throw new ERROR.INVALID_CONFIGURATION(
+          "Unsupported Stellar Test Ledger Wasm import " + source + "." + name,
+        );
+      }
+    }
+    const instance = await WebAssembly.instantiate(module, imports);
+    host.#exports = bindings(instance.exports);
     host.api.__wbindgen_start();
     return host;
   }

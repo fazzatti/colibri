@@ -1,82 +1,11 @@
 {
   "schema": 1,
-  "base": "1fdee8e1fa97210fdc0d58f2f4669af36ba02748",
+  "base": "3839b466a455a6d1f558a3c57f62e77273607604",
   "packages": {
-    "@colibri/build-verification": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking build-verification with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      },
-      "apiReview": "The exported package version constant on the root and core entrypoints changes from 0.6.1 to 0.6.2 to match the manifest."
-    },
-    "@colibri/contract-bindings": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking contract-bindings with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
-    "@colibri/core": {
-      "bump": "patch",
-      "reason": "Handle the deprecated event success flag omitted by Protocol 30 RPC and the corresponding optional field in Stellar SDK 17.5.0. Preserve explicit flags and the existing boolean API."
-    },
-    "@colibri/identicon": {
-      "bump": "patch",
-      "reason": "Keep the preserved Core extension consumer type-safe with SDK 17.5.0. Its Core 3.0.0 event interface lacks the optional flag fix.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
-    "@colibri/plugin-channel-accounts": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking plugin-channel-accounts with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
-    "@colibri/plugin-fee-bump": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking plugin-fee-bump with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
-    "@colibri/plugin-sep29": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking plugin-sep29 with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
-    "@colibri/react": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking react with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
-    "@colibri/rpc-streamer": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking rpc-streamer with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
     "@colibri/test-tooling": {
-      "bump": "major",
-      "reason": "Rename the Docker harness to Quickstart and give StellarTestLedger to the in-memory ledger powered by the published Rust Testkit 1.1.0. Require the Core 3.0.2 event handling fix for SDK 17.5.0 clients.",
-      "apiReview": "Migrate new StellarTestLedger(options) to new Quickstart(options). Rename TestLedgerOptions to QuickstartOptions, IStellarTestLedger to IQuickstart and prefix the associated Docker type aliases with Quickstart. The new StellarTestLedger uses asynchronous create and restore factories. The server exposes a local Colibri network configuration. The portable env entry point has no runtime dependency on Core, Docker or Node. Recorder imports are unchanged.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
-    },
-    "@colibri/webauth": {
-      "bump": "patch",
-      "reason": "Require the Core 3.0.2 patch for SDK 17.5.0. Checking webauth with Core 3.0.0 fails because the SDK makes the event success field optional.",
-      "dependencies": {
-        "@colibri/core": "^3.0.2"
-      }
+      "bump": "minor",
+      "reason": "Ship the Stellar Test Ledger as a standalone Wasm file built from Colibri Rust and allow a compatible caller-provided build per ledger.",
+      "apiReview": "Existing ledger calls keep their defaults. The optional wasm setting selects bytes or a compiled module when creating or restoring a ledger and when starting a local server. An existing ledger already owns its host."
     }
   }
 }

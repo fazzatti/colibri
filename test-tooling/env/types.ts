@@ -8,6 +8,22 @@ export interface SurgeLimits {
   sorobanTransactions?: number;
 }
 
+/**
+ * A trusted wasm-bindgen WebEnv build, supplied as binary data or a compiled module.
+ * Node Buffers are Uint8Arrays. Compile once and reuse the module across isolated ledgers.
+ */
+export type LedgerWasm = Uint8Array | ArrayBuffer | WebAssembly.Module;
+
+/** Select the executable independently from serializable network settings. */
+export interface LedgerHostOptions {
+  /**
+   * Override the bundled [Colibri Rust Testkit](https://crates.io/crates/stellar-colibri-testkit/1.1.0)
+   * for this ledger and its forks. Custom code must implement the same WebEnv bindings.
+   * Snapshots contain state only. Pass the build again when restoring.
+   */
+  wasm?: LedgerWasm;
+}
+
 /** Initial parameters of a fresh, empty Stellar ledger. */
 export interface EnvConfig {
   /** Copy protocol settings without changing the standalone signing domain. */

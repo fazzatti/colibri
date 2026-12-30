@@ -16,8 +16,8 @@ account. The first [local server](environment.md#server-options) deploys the
 native asset contract using the Stellar SDK. A read-only simulation identifies
 the contract data key. The second server starts with the same signing domain. It
 receives the contract instance with a deliberately short lifetime so the test
-only needs three [ledger closes](ledger-time.md). No external Wasm file or
-public account is needed.
+only needs three [ledger closes](ledger-time.md). The example needs no separate
+contract Wasm or public account.
 
 <!-- deno-check -->
 

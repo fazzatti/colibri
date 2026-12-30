@@ -14,11 +14,12 @@ listener. Only the file example needs write access. Use the same Deno version as
 the workspace and install dependencies before an offline run.
 
 ```sh
-deno run _tools/testkit/examples/time.ts
-deno run _tools/testkit/examples/settings.ts
-deno run _tools/testkit/examples/rpc.ts
+deno run --allow-read=test-tooling/env/generated/stellar-test-ledger.wasm _tools/testkit/examples/time.ts
+deno run --allow-read=test-tooling/env/generated/stellar-test-ledger.wasm _tools/testkit/examples/settings.ts
+deno run --allow-read=test-tooling/env/generated/stellar-test-ledger.wasm _tools/testkit/examples/rpc.ts
 deno run --allow-env --allow-read _tools/testkit/examples/standalone.ts
 deno run --allow-env --allow-read --allow-write _tools/testkit/examples/snapshot.ts
+deno run --allow-net=127.0.0.1 --allow-read --allow-env --allow-sys _tools/testkit/examples/custom.ts
 deno run --allow-net=127.0.0.1 --allow-read --allow-env --allow-sys _tools/testkit/examples/payment.ts
 deno run --allow-net=127.0.0.1 --allow-read --allow-env --allow-sys _tools/testkit/examples/fork.ts
 deno run --allow-net=127.0.0.1 --allow-read --allow-env --allow-sys _tools/testkit/examples/archive.ts
@@ -30,6 +31,10 @@ deno run --allow-net=127.0.0.1 --allow-read --allow-env --allow-sys _tools/testk
 - [Direct transaction](examples/standalone.ts) signs and queues a payment.
 - [Snapshot](examples/snapshot.ts) writes and removes a temporary file and
   compares surge pricing on a fork.
+- [Custom Wasm](examples/custom.ts) accepts a wasm-bindgen output path after the
+  script name. Without an argument it uses the packaged file as input. Compare a
+  direct ledger with a restored copy served over RPC. See the
+  [Rust build instructions](../../docs/packages/test-tooling/ledger-wasm.md).
 - [Payment](examples/payment.ts) uses Colibri and checks the receipt and
   balance.
 - [Fork](examples/fork.ts) exposes a caller-owned branch to the SDK over RPC.
@@ -151,11 +156,17 @@ deno task build:env --check
 ```
 
 Use the reference macOS arm64 toolchain for byte-for-byte reproduction. The
-build fetches the published `stellar-colibri-testkit` 1.1.0 crate, checks its
-registry checksum and source revision against [the pins](testkit-release.json),
-then builds the `env` feature with the packaged Cargo lockfile. It checks the
-Wasm, generated ABI and glue before comparing the embedded asset and notices.
-The temporary build directory is removed on completion.
+build fetches the published
+[stellar-colibri-testkit 1.1.0 crate](https://crates.io/crates/stellar-colibri-testkit/1.1.0)
+from
+[Colibri Rust](https://github.com/fazzatti/colibri-rust/tree/v1.1.0/stellar-colibri-testkit),
+checks its registry checksum and source revision against
+[the pins](testkit-release.json), then builds the `env` feature with the
+packaged Cargo lockfile. It checks the Wasm, generated ABI and glue before
+comparing
+[stellar-test-ledger.wasm](../../test-tooling/env/generated/stellar-test-ledger.wasm),
+its [source record](../../test-tooling/env/generated/README.md) and notices. The
+temporary build directory is removed on completion.
 
 To update the runtime, review the published release and its dependency
 advisories. Update the version and digests, inspect the interface and run
