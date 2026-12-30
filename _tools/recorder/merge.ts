@@ -5,6 +5,12 @@ import {
   summarize,
 } from "@colibri/test-tooling/recorder/report";
 
+// Filesystems can enumerate the same shards and run directories in different orders.
+async function sortedEntries(directory: string): Promise<Deno.DirEntry[]> {
+  const entries = await Array.fromAsync(Deno.readDir(directory));
+  return entries.sort((a, b) => a.name.localeCompare(b.name, "en"));
+}
+
 /** Combine completed shard reports, retaining missing/failed shard evidence. */
 export async function mergeReports(
   source: string,
@@ -23,7 +29,7 @@ export async function mergeReports(
   const runs = new Set<string>();
   const sources: { shard: string; runId: string; exitCode?: number }[] = [];
   async function read(directory: string, shard: string): Promise<void> {
-    for await (const entry of Deno.readDir(directory)) {
+    for (const entry of await sortedEntries(directory)) {
       const path = join(directory, entry.name);
       if (entry.isDirectory) await read(path, shard);
       if (!entry.isFile || entry.name !== "report.json") continue;
@@ -60,7 +66,7 @@ export async function mergeReports(
     }
   }
   await Deno.mkdir(source, { recursive: true });
-  for await (const entry of Deno.readDir(source)) {
+  for (const entry of await sortedEntries(source)) {
     if (entry.isDirectory) {
       await read(
         join(source, entry.name),
