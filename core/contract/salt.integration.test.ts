@@ -1,3 +1,4 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { loadWasmFile } from "colibri-internal/util/load-wasm-file.ts";
 import {
@@ -9,7 +10,6 @@ import {
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { Buffer } from "node:buffer";
 import { Contract } from "@/contract/index.ts";
-import { NetworkConfig } from "@/network/index.ts";
 import { NativeAccount } from "@/account/native/index.ts";
 import { LocalSigner } from "@/signer/local/index.ts";
 import { initializeWithFriendbot } from "@/tools/friendbot/initialize-with-friendbot.ts";
@@ -36,7 +36,7 @@ const SALT_C = Buffer.from(
 );
 
 describe("[Testnet] Contract Salt Deployment", disableSanitizeConfig, () => {
-  const networkConfig = NetworkConfig.TestNet();
+  const networkConfig = clientTestnet;
 
   const admin = NativeAccount.fromMasterSigner(LocalSigner.generateRandom());
 

@@ -2989,46 +2989,46 @@
       "npm:yaml@2.8.2"
     ],
     "links": {
-      "jsr:@colibri/build-verification@0.6.1": {
+      "jsr:@colibri/build-verification@0.6.2": {
         "dependencies": [
-          "jsr:@colibri/core@3",
+          "jsr:@colibri/core@^3.0.2",
           "npm:dockerode@3.3.3"
         ]
       },
-      "jsr:@colibri/contract-bindings@0.5.0": {
+      "jsr:@colibri/contract-bindings@0.5.1": {
         "dependencies": [
           "jsr:@cliffy/prompt@1.0.0-rc.8",
-          "jsr:@colibri/core@3",
+          "jsr:@colibri/core@^3.0.2",
           "npm:@stellar/stellar-sdk@^17.2.1"
         ]
       },
-      "jsr:@colibri/core@3.0.1": {},
-      "jsr:@colibri/identicon@3.0.0": {
+      "jsr:@colibri/core@3.0.2": {},
+      "jsr:@colibri/identicon@3.0.1": {
         "dependencies": [
-          "jsr:@colibri/core@3",
+          "jsr:@colibri/core@^3.0.2",
           "jsr:@std/encoding@^1.0.10",
           "npm:@stellar/stellar-sdk@^17.2.1",
           "npm:fast-png@8.0.0"
         ]
       },
-      "jsr:@colibri/plugin-channel-accounts@3.1.0": {
+      "jsr:@colibri/plugin-channel-accounts@3.1.1": {
         "dependencies": [
-          "jsr:@colibri/core@3"
+          "jsr:@colibri/core@^3.0.2"
         ]
       },
-      "jsr:@colibri/plugin-fee-bump@3.0.1": {
+      "jsr:@colibri/plugin-fee-bump@3.0.2": {
         "dependencies": [
-          "jsr:@colibri/core@3"
+          "jsr:@colibri/core@^3.0.2"
         ]
       },
-      "jsr:@colibri/plugin-sep29@3.0.1": {
+      "jsr:@colibri/plugin-sep29@3.0.2": {
         "dependencies": [
-          "jsr:@colibri/core@3"
+          "jsr:@colibri/core@^3.0.2"
         ]
       },
-      "jsr:@colibri/react@0.6.0": {
+      "jsr:@colibri/react@0.6.1": {
         "dependencies": [
-          "jsr:@colibri/core@3",
+          "jsr:@colibri/core@^3.0.2",
           "jsr:@colibri/identicon@3",
           "jsr:@colibri/rpc-streamer@3",
           "jsr:@colibri/webauth@3",
@@ -3040,20 +3040,21 @@
           "npm:react@^19.1.1"
         ]
       },
-      "jsr:@colibri/rpc-streamer@3.0.0": {
+      "jsr:@colibri/rpc-streamer@3.0.1": {
         "dependencies": [
-          "jsr:@colibri/core@3"
+          "jsr:@colibri/core@^3.0.2"
         ]
       },
-      "jsr:@colibri/test-tooling@2.0.1": {
+      "jsr:@colibri/test-tooling@3.0.0": {
         "dependencies": [
+          "jsr:@colibri/core@^3.0.2",
           "jsr:@std/testing@1",
           "npm:dockerode@3.3.3"
         ]
       },
-      "jsr:@colibri/webauth@3.0.0": {
+      "jsr:@colibri/webauth@3.0.1": {
         "dependencies": [
-          "jsr:@colibri/core@3"
+          "jsr:@colibri/core@^3.0.2"
         ]
       }
     }

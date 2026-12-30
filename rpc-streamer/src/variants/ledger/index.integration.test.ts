@@ -2,7 +2,7 @@ import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-c
 import {
   mainnetArchiveTestConfig,
   mainnetArchiveTestRpc,
-} from "colibri-internal/tests/mainnet-archive-config.ts";
+} from "colibri-internal/tests/testkit/mainnet.ts";
 import {
   getLedgerFixture,
   loadMultiVersionFixtures,
@@ -80,6 +80,7 @@ describe(
       it("creates ledger streamer with RPCStreamer.ledger()", () => {
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
         });
 
         assertExists(streamer);
@@ -89,6 +90,7 @@ describe(
       it("creates ledger streamer with archive RPC", () => {
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpcUrl: networkConfig.archiveRpcUrl,
         });
 
@@ -98,9 +100,13 @@ describe(
       it("allows setting archive RPC after construction", () => {
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
         });
 
-        streamer.setArchiveRpc(networkConfig.archiveRpcUrl!);
+        streamer.setArchiveRpc(
+          networkConfig.archiveRpcUrl!,
+          networkConfig.allowHttp,
+        );
 
         assertEquals(streamer.archiveRpc !== undefined, true);
       });
@@ -116,6 +122,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           options: { skipLedgerWaitIfBehind: true },
         });
 
@@ -138,6 +145,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           options: { skipLedgerWaitIfBehind: true },
         });
 
@@ -160,6 +168,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           options: { skipLedgerWaitIfBehind: true },
         });
 
@@ -187,6 +196,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -208,6 +218,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -228,6 +239,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -254,6 +266,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -280,6 +293,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -306,6 +320,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -334,6 +349,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -368,6 +384,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -390,6 +407,7 @@ describe(
 
           streamer = RPCStreamer.ledger({
             rpcUrl: networkConfig.rpcUrl,
+            allowHttp: networkConfig.allowHttp,
             archiveRpc: mainnetArchiveTestRpc,
             options: {
               skipLedgerWaitIfBehind: true,
@@ -426,6 +444,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           options: { skipLedgerWaitIfBehind: true },
         });
 
@@ -447,6 +466,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -478,6 +498,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -514,6 +535,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -539,6 +561,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           options: { skipLedgerWaitIfBehind: true },
         });
 
@@ -566,6 +589,7 @@ describe(
 
         streamer = RPCStreamer.ledger({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,

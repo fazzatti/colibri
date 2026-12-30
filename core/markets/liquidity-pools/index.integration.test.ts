@@ -1,7 +1,7 @@
 import { assert, assertEquals, assertRejects } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { Asset, Operation } from "stellar-sdk";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { NativeLiquidityPool } from "@/markets/liquidity-pools/index.ts";
 import {
@@ -24,7 +24,7 @@ describe(
   "NativeLiquidityPool confirmed ledger workflows",
   disableSanitizeConfig,
   () => {
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: `colibri-native-pool-${crypto.randomUUID()}`,
       containerImageVersion: "testing",
       logLevel: "silent",

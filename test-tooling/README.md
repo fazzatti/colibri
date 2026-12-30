@@ -1,19 +1,18 @@
 # @colibri/test-tooling
 
-This release requires Stellar SDK `>=17.2.1 <18`. See the
-[Core 3 and SDK migration guide](https://fifo-docs.gitbook.io/colibri/getting-started/compatibility#core-30-and-sdk-1721-migration)
-for affected package versions, corrected codecs and preserved cursor behavior.
+Test a Stellar client with the
+[in-memory ledger](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/environment),
+run
+[Stellar Quickstart in Docker](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/quick-start)
+or
+[record test evidence](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/recorder).
 
-Version 1.x follows Colibri's
-[compatibility and independent release policy](https://fifo-docs.gitbook.io/colibri/getting-started/compatibility).
-The Quickstart harness runs on Deno with Docker. The independent execution
-recorder supports Deno and Node/npm through dedicated runner adapters.
-
-Test infrastructure helpers for Colibri packages.
-
-The main public API is `StellarTestLedger`, a Docker-backed harness that starts,
-reuses, inspects, stops, and destroys a Stellar Quickstart instance for
-integration tests.
+**Upgrading from 2.x** — Change `new StellarTestLedger(options)` to
+`new Quickstart(options)` for Docker. The
+[3.0 migration](https://fifo-docs.gitbook.io/colibri/getting-started/compatibility#test-tooling-30-migration)
+lists the renamed types. Existing Docker options and lifecycle methods are
+unchanged. The new `StellarTestLedger` has asynchronous factories and uses the
+packaged Rust Testkit Wasm.
 
 <a href="https://jsr.io/@colibri/test-tooling">
   <img src="https://jsr.io/badges/@colibri/test-tooling" alt="JSR @colibri/test-tooling" />
@@ -24,22 +23,105 @@ integration tests.
 
 ## Installation
 
-```bash
+```sh
+# Deno
 deno add jsr:@colibri/test-tooling
+
+# npm project
+npx jsr add --dev @colibri/test-tooling
 ```
 
-## Requirements
+Use Stellar JavaScript SDK `>=17.2.1 <18` for SDK operations. Use 17.5.0 when
+decoding Protocol 30 Core ledger headers with millisecond close times. The
+[compatibility guide](https://fifo-docs.gitbook.io/colibri/getting-started/compatibility)
+covers the supported runtimes and dependency versions.
+
+## Use a ledger directly
+
+The [portable entry point](https://jsr.io/@colibri/test-tooling/doc/env) works
+in Deno, Node and browser bundles. The Wasm loads on first use. No Rust
+installation, Docker daemon, local file path or separate Wasm download is
+needed. Use disposable keys only. The optional Wasm includes a dependency
+affected by
+[RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html). Keep
+production secrets and sensitive test data out of the ledger.
+
+```ts
+import { StellarTestLedger } from "@colibri/test-tooling/env";
+
+using ledger = await StellarTestLedger.create({
+  sequence: 40,
+  timestamp: 1_700_000_000,
+});
+using later = ledger.fork();
+later.advanceTime(3600n);
+later.closeLedger();
+console.log(ledger.rpc("getLatestLedger").sequence); // 40
+console.log(later.rpc("getLatestLedger").sequence); // 41
+```
+
+Use `free()` in a `finally` block when the runtime or bundler lacks `using`.
+[Sign a payment directly](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-standalone),
+[advance time](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-time),
+[change network settings and fees](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-settings)
+or
+[restore an archived contract instance](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-storage).
+The `testnet` and `mainnet` presets copy settings onto an empty local ledger.
+They use the standalone signing domain by default.
+
+## Test a client in memory
+
+Use the [loopback server](https://jsr.io/@colibri/test-tooling/doc/env/server)
+in Node or Deno. Install `@colibri/core` for the client APIs in this example.
+The returned configuration works with a normal Colibri pipeline. The
+[complete payment example](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/environment#pay-an-account-through-rpc)
+also checks the transaction receipt and destination balance.
+
+```ts
+import { initializeWithFriendbot, LocalSigner } from "@colibri/core";
+import { startStellarTestLedger } from "@colibri/test-tooling/env/server";
+
+const local = await startStellarTestLedger({ preset: "testnet" });
+try {
+  const { ledger, networkConfig } = local;
+  const account = LocalSigner.generateRandom().publicKey();
+  await initializeWithFriendbot(
+    networkConfig.friendbotUrl,
+    account,
+    networkConfig,
+  );
+  console.log(networkConfig.rpcUrl, ledger.balance(account));
+} finally {
+  await local.close();
+}
+```
+
+A free port on `127.0.0.1` is selected automatically. Grant loopback network
+access in Deno. Both
+[RPC and Friendbot](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-rpc)
+share `local.ledger`. Horizon is unavailable. Pass `{ ledger: branch }` to
+[serve a fork](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-forks)
+that stays usable after the listener closes. Pass `{ snapshot: json }` to start
+a private copy of a
+[saved queue](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/environment#save-a-queue-and-compare-clearing-prices).
+
+The [package root](https://jsr.io/@colibri/test-tooling/doc) also exports
+`StellarTestLedger`, `startStellarTestLedger` and
+[`Quickstart`](https://jsr.io/@colibri/test-tooling/doc/quickstart). Use the
+portable subpath for browser bundles.
+
+## Quickstart requirements
 
 - A reachable Docker daemon such as Docker Desktop or OrbStack
 - Permission to pull the `stellar/quickstart` image
 - An environment where local Docker-backed integration tests are allowed to run
 
-## Quick Start
+## Start Docker Quickstart
 
 ```ts
-import { StellarTestLedger } from "jsr:@colibri/test-tooling";
+import { Quickstart } from "jsr:@colibri/test-tooling";
 
-const ledger = new StellarTestLedger();
+const ledger = new Quickstart();
 
 try {
   await ledger.start();
@@ -52,8 +134,7 @@ try {
 }
 ```
 
-By default, `StellarTestLedger` starts a local standalone Quickstart container
-with:
+By default, `Quickstart` starts a local standalone Quickstart container with:
 
 - `containerImageVersion: "latest"`
 - `network: NetworkEnv.LOCAL`
@@ -72,12 +153,9 @@ Use `containerImageVersion` for any Quickstart tag string.
 For the common moving tags, use `QuickstartImageTags`:
 
 ```ts
-import {
-  QuickstartImageTags,
-  StellarTestLedger,
-} from "jsr:@colibri/test-tooling";
+import { Quickstart, QuickstartImageTags } from "jsr:@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   containerImageVersion: QuickstartImageTags.TESTING,
 });
 ```
@@ -85,7 +163,7 @@ const ledger = new StellarTestLedger({
 For pinned builds or older tag shapes, pass the tag directly:
 
 ```ts
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   containerImageVersion: "v632-b942.1-testing",
 });
 ```
@@ -101,11 +179,11 @@ Quickstart network mode is selected with `network`:
 ```ts
 import {
   NetworkEnv,
+  Quickstart,
   QuickstartServices,
-  StellarTestLedger,
 } from "jsr:@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   network: NetworkEnv.TESTNET,
   enabledServices: [
     QuickstartServices.HORIZON,
@@ -130,12 +208,9 @@ Supported network modes:
 Use `enabledServices` to control the Quickstart `--enable` set:
 
 ```ts
-import {
-  QuickstartServices,
-  StellarTestLedger,
-} from "jsr:@colibri/test-tooling";
+import { Quickstart, QuickstartServices } from "jsr:@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   enabledServices: [
     QuickstartServices.RPC,
     QuickstartServices.GALEXIE,
@@ -194,12 +269,9 @@ Use `storage` to switch from the default ephemeral container to a mounted
 persistent volume:
 
 ```ts
-import {
-  QuickstartStorageModes,
-  StellarTestLedger,
-} from "jsr:@colibri/test-tooling";
+import { Quickstart, QuickstartStorageModes } from "jsr:@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   storage: {
     mode: QuickstartStorageModes.PERSISTENT,
     hostPath: "/absolute/path/to/stellar-data",
@@ -222,9 +294,9 @@ If you already have a matching quickstart container running, you can attach to
 it by name instead of starting a new one:
 
 ```ts
-import { StellarTestLedger } from "jsr:@colibri/test-tooling";
+import { Quickstart } from "jsr:@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   containerName: "colibri-stellar-test-ledger",
   useRunningLedger: true,
 });
@@ -243,7 +315,7 @@ When `useRunningLedger` is enabled:
 
 ## Docker Configuration
 
-`StellarTestLedger` resolves Docker in this order:
+`Quickstart` resolves Docker in this order:
 
 1. Explicit `dockerOptions`
 2. Explicit `dockerSocketPath`
@@ -253,7 +325,7 @@ When `useRunningLedger` is enabled:
 Example with an explicit socket:
 
 ```ts
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   dockerSocketPath: "/var/run/docker.sock",
 });
 ```
@@ -261,14 +333,14 @@ const ledger = new StellarTestLedger({
 You can also provide explicit Dockerode connection options:
 
 ```ts
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   dockerOptions: {
     socketPath: "/var/run/docker.sock",
   },
 });
 ```
 
-## Options
+## Quickstart options
 
 - `containerName` controls the Docker container name used for create/reuse
 - `containerImageName` and `containerImageVersion` select the Quickstart image
@@ -286,9 +358,9 @@ const ledger = new StellarTestLedger({
 - `logLevel` configures the built-in fallback logger and is ignored when
   `logger` is provided
 
-## API Summary
+## Quickstart API summary
 
-- `new StellarTestLedger(options)` creates a quickstart ledger manager
+- `new Quickstart(options)` creates a quickstart ledger manager
 - `ledger.start(omitPull?)` starts or reuses the Docker container and waits
   until the requested services are ready
 - `ledger.getNetworkDetails()` returns the plain service payload for the running
@@ -314,7 +386,7 @@ const logger = {
   error: (...msg: unknown[]) => console.error("[ledger:error]", ...msg),
 };
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   logger,
   emitContainerLogs: true,
 });
@@ -418,16 +490,6 @@ workflow. This adapter targets `node:test`; Jest and Vitest have different
 lifecycle APIs. See the
 [Node walkthrough](../docs/packages/test-tooling/recorder.md#node-and-npm) for a
 complete file layout.
-
-### Colibri repository suite
-
-From a Colibri checkout, normal `test`, `test:unit`, `test:integration`, and
-`test:file` tasks do not record evidence. Use
-`deno task test:record <test-paths>` to collect evidence and automatically
-generate JSON/HTML. Recording must happen during execution; aggregation only
-rebuilds previously captured evidence. The shared configuration and CI artifact
-workflow are described in
-[`_internal/tests/README.md`](../_internal/tests/README.md).
 
 Recorder artifact validation reports malformed manifest JSON as `TTO_REC_002`.
 Captured callbacks and factories await native promises and custom thenables;

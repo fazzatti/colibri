@@ -1,4 +1,6 @@
-import { assert, assertEquals } from "@std/assert";
+import { withFixtureOperation } from "colibri-internal/tests/helpers/soroban-envelope.ts";
+import { FAILED_TO_BUILD_TRANSACTION_ERROR } from "@/processes/assemble-transaction/error.ts";
+import { assert, assertEquals, assertRejects } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import {
   Account,
@@ -10,6 +12,7 @@ import {
   Networks,
   Operation,
   SorobanDataBuilder,
+  type Transaction,
   TransactionBuilder,
   xdr,
 } from "stellar-sdk";
@@ -47,36 +50,67 @@ describe("native transaction preservation matrix", () => {
         Memo.hash(new Uint8Array(32).fill(2)),
       ]
     ) {
-      // Memo/bounds here exercise a pure transformation, not submit validity.
-      // Current Stellar Core restricts non-empty Soroban memos.
+      // Exercise previously serialized Soroban memos without asking the
+      // installed builder to accept them as valid for submission.
       const sourceId = source.publicKey();
-      const before = new TransactionBuilder(
-        new Account(sourceId, "9007199254740993"),
-        {
-          fee: "203",
-          networkPassphrase: Networks.TESTNET,
-          memo,
-          timebounds: { minTime: 1, maxTime: 123456 },
-          ledgerbounds: { minLedger: 7, maxLedger: 1000 },
-          minAccountSequence: "9007199254740900",
-          minAccountSequenceAge: 5n,
-          minAccountSequenceLedgerGap: 2,
-          extraSigners: [source.publicKey()],
-        },
-      ).addOperation(
-        Operation.invokeContractFunction({
-          contract: contract.toString(),
-          function: "transfer",
-          args: [],
-          source: operationSource,
-        }),
-      ).build();
-      const original = before.toXDR();
-      const after = await assembleTransaction({
-        transaction: before,
-        authEntries: [auth],
-        sorobanData: new SorobanDataBuilder().setResourceFee(997),
+      const build = (operation: xdr.Operation) =>
+        new TransactionBuilder(
+          new Account(sourceId, "9007199254740993"),
+          {
+            fee: "203",
+            networkPassphrase: Networks.TESTNET,
+            memo,
+            timebounds: { minTime: 1, maxTime: 123456 },
+            ledgerbounds: { minLedger: 7, maxLedger: 1000 },
+            minAccountSequence: "9007199254740900",
+            minAccountSequenceAge: 5n,
+            minAccountSequenceLedgerGap: 2,
+            extraSigners: [source.publicKey()],
+          },
+        ).addOperation(operation).build();
+      const operation = Operation.invokeContractFunction({
+        contract: contract.toString(),
+        function: "transfer",
+        args: [],
+        source: operationSource,
       });
+      const before = withFixtureOperation(
+        build(Operation.setOptions({})),
+        operation,
+      );
+      const original = before.toXDR();
+      assertEquals(
+        before.memo.toXdrObject().toXdr(),
+        memo.toXdrObject().toXdr(),
+      );
+      assertEquals(
+        setTransactionFee(setTransactionFee(before, 1300n), 203n).toXDR(),
+        original,
+      );
+      const assemble = () =>
+        assembleTransaction({
+          transaction: before,
+          authEntries: [auth],
+          sorobanData: new SorobanDataBuilder().setResourceFee(997),
+        });
+      let built: Transaction;
+      try {
+        built = build(operation);
+      } catch (cause) {
+        assert(memo.toXdrObject().type !== "memoNone");
+        assert(cause instanceof Error);
+        assertEquals(cause.message, "Soroban transactions cannot have a memo");
+        const error = await assertRejects(
+          assemble,
+          FAILED_TO_BUILD_TRANSACTION_ERROR,
+        );
+        assert(error.meta.cause instanceof Error);
+        assertEquals(error.meta.cause.message, cause.message);
+        assertEquals(before.toXDR(), original);
+        continue;
+      }
+      assertEquals(built.toXDR(), original);
+      const after = await assemble();
       assertEquals(before.toXDR(), original);
       const initial = before.tx;
       const result = after.tx;

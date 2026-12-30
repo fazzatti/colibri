@@ -1,8 +1,8 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { assertEquals, assertExists, assertInstanceOf } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { Asset, nativeToScVal, Operation, xdr } from "stellar-sdk";
-import { NetworkConfig } from "@/network/index.ts";
 import { createReadFromContractPipeline } from "@/pipelines/read-from-contract/index.ts";
 
 const { describe, it, observer: suiteObserver } = recordColibriTests(
@@ -10,7 +10,7 @@ const { describe, it, observer: suiteObserver } = recordColibriTests(
 );
 
 describe("[Testnet] ReadFromContract Pipeline", disableSanitizeConfig, () => {
-  const networkConfig = NetworkConfig.TestNet();
+  const networkConfig = clientTestnet;
   const xlmContractId = Asset.native().contractId(
     networkConfig.networkPassphrase,
   );

@@ -30,7 +30,7 @@ export const QuickstartImageTags = {
 } as const;
 
 /**
- * Quickstart image tags accepted by `StellarTestLedger`.
+ * Quickstart image tags accepted by `Quickstart`.
  *
  * Use `QuickstartImageTags` for the common moving tags, or pass any other
  * Docker tag string such as an immutable Quickstart build tag.
@@ -70,7 +70,7 @@ export type QuickstartService =
   (typeof QuickstartServices)[keyof typeof QuickstartServices];
 
 /**
- * Default services enabled by `StellarTestLedger`.
+ * Default services enabled by `Quickstart`.
  *
  * The defaults match the common local development surface: Horizon and RPC,
  * plus the Core dependency they require.
@@ -82,7 +82,7 @@ export const DEFAULT_ENABLED_SERVICES = [
 ] as const;
 
 /**
- * Default service tuple enabled by `StellarTestLedger`.
+ * Default service tuple enabled by `Quickstart`.
  */
 export type DefaultEnabledServices = typeof DEFAULT_ENABLED_SERVICES;
 
@@ -127,7 +127,7 @@ export type PersistentStorage = {
 };
 
 /**
- * Storage configuration accepted by `StellarTestLedger`.
+ * Storage configuration accepted by `Quickstart`.
  */
 export type QuickstartStorage = EphemeralStorage | PersistentStorage;
 
@@ -245,7 +245,7 @@ export type NetworkDetails<
 /**
  * Common interface exposed by quickstart-backed ledgers.
  */
-export interface IStellarTestLedger<
+export interface IQuickstart<
   Network extends NetworkEnv = NetworkEnv.LOCAL,
   Services extends readonly QuickstartService[] = DefaultEnabledServices,
 > {
@@ -277,9 +277,9 @@ export interface IStellarTestLedger<
 }
 
 /**
- * Configuration for `StellarTestLedger`.
+ * Configuration for `Quickstart`.
  */
-export interface TestLedgerOptions<
+export interface QuickstartOptions<
   Network extends NetworkEnv = NetworkEnv.LOCAL,
   Services extends readonly QuickstartService[] = DefaultEnabledServices,
 > {

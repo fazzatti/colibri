@@ -1,20 +1,43 @@
 # Test Tooling
 
-`@colibri/test-tooling` provides `StellarTestLedger`, a Docker-backed Stellar
-Quickstart harness. It [starts](test-tooling/quick-start.md),
-[reuses and stops](test-tooling/lifecycle.md) ledger containers for local
-integration workflows.
+Use [`StellarTestLedger`](test-tooling/environment.md) to test an application in
+memory with the embedded Rust Testkit. For a client that expects
+[RPC](test-tooling/ledger-rpc.md), call
+[`startStellarTestLedger()`](test-tooling/environment.md#server-options) and
+pass its [network configuration](../core/network.md#custom-configuration) to the
+client. The listener runs on Node or Deno. The
+[direct ledger](test-tooling/ledger-standalone.md) also runs in browsers.
+
+Use [`Quickstart`](test-tooling/quick-start.md) to start Stellar Core and its
+services in Docker. See the
+[version 3 migration](../getting-started/compatibility.md#test-tooling-30-migration)
+for the Docker class and type renames.
 
 ```sh
 deno add jsr:@colibri/test-tooling
 ```
 
-You need a reachable Docker daemon and permission to pull the configured
-Quickstart image. This is host-side tooling, not a browser library.
+## Stellar Test Ledger
 
-## Guides
+- [Test a Stellar client in memory](test-tooling/environment.md) to run a
+  payment through a Colibri pipeline and save a transaction queue to disk.
+- [Submit a transaction directly](test-tooling/ledger-standalone.md) to build
+  and sign a classic payment without a listener.
+- [Test RPC and pagination](test-tooling/ledger-rpc.md) to follow a cursor and
+  test a lost response.
+- [Advance virtual time](test-tooling/ledger-time.md) to move the clock or close
+  a fixed number of ledgers.
+- [Fork a ledger](test-tooling/ledger-forks.md) to give a branch its own RPC
+  endpoint.
+- [Set fees and limits](test-tooling/ledger-settings.md) to load network cost
+  settings and exercise surge pricing.
+- [Archive and restore state](test-tooling/ledger-storage.md) to restore a
+  contract instance with a signed transaction.
 
-- [Start a local ledger](test-tooling/quick-start.md)
+## Docker Quickstart
+
+- [Start a local container](test-tooling/quick-start.md) and connect a client to
+  its RPC.
 - [Images, networks, and services](test-tooling/networks-services.md)
 - [Persistence and container reuse](test-tooling/lifecycle.md)
 - [Docker configuration and logging](test-tooling/configuration.md)

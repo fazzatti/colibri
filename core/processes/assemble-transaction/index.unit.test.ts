@@ -1,4 +1,10 @@
-import { assertEquals, assertInstanceOf, assertRejects } from "@std/assert";
+import { withFixtureOperation } from "colibri-internal/tests/helpers/soroban-envelope.ts";
+import {
+  assert,
+  assertEquals,
+  assertInstanceOf,
+  assertRejects,
+} from "@std/assert";
 
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import {
@@ -11,6 +17,7 @@ import {
   SorobanDataBuilder,
   Transaction,
   TransactionBuilder,
+  type xdr,
 } from "stellar-sdk";
 import { assembleTransaction } from "@/processes/assemble-transaction/index.ts";
 import { NetworkConfig } from "@/network/index.ts";
@@ -65,24 +72,61 @@ describe("AssembleTransaction", () => {
           : operationSourceKind === "M"
           ? new MuxedAccount(operationAccount, "987").accountId()
           : operationAccount.accountId();
-        const transaction = new TransactionBuilder(
-          source,
-          {
-            fee: "100",
-            networkPassphrase: NetworkConfig.TestNet().networkPassphrase,
-          },
-        ).addOperation(Operation.invokeContractFunction({
+        const timebounds = {
+          minTime: 0,
+          maxTime: Math.floor(Date.now() / 1000) + 60,
+        };
+        const build = (operation: xdr.Operation) =>
+          new TransactionBuilder(
+            new Account(source.accountId(), source.sequenceNumber()),
+            {
+              fee: "100",
+              networkPassphrase: NetworkConfig.TestNet().networkPassphrase,
+              timebounds,
+            },
+          ).addOperation(operation).build();
+        const invocation = Operation.invokeContractFunction({
           contract: "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
           function: "transfer",
           args: [],
           source: operationSource,
-        })).setTimeout(60).build();
-        const original = transaction.toXdr();
-        const assembled = await assembleTransaction({
-          transaction,
-          sorobanData: new SorobanDataBuilder().setResourceFee(200),
-          authEntries: [],
         });
+        const transaction = withFixtureOperation(
+          build(Operation.setOptions({})),
+          invocation,
+        );
+        const original = transaction.toXdr();
+        const assemble = () =>
+          assembleTransaction({
+            transaction,
+            sorobanData: new SorobanDataBuilder().setResourceFee(200),
+            authEntries: [],
+          });
+        assertEquals(transaction.operations[0].source, operationSource);
+        // Probe the SDK independently so a Colibri assembly failure cannot
+        // masquerade as the native muxed-source restriction.
+        let built: Transaction;
+        try {
+          built = build(invocation);
+        } catch (cause) {
+          assertEquals(operationSourceKind, "M");
+          assert(cause instanceof Error);
+          assert(
+            cause.message.startsWith(
+              "Soroban operations cannot use a muxed source account",
+            ),
+          );
+          const error = await assertRejects(
+            assemble,
+            ERROR.FAILED_TO_BUILD_TRANSACTION_ERROR,
+          );
+          assert(error.meta.cause instanceof Error);
+          assertEquals(error.meta.cause.message, cause.message);
+          assertEquals(transaction.toXdr(), original);
+          return;
+        }
+        assertEquals(built.toXdr(), original);
+        const assembled = await assemble();
         assertEquals(assembled.source, transaction.source);
         assertEquals(assembled.sequence, transaction.sequence);
         assertEquals(assembled.operations[0].source, operationSource);

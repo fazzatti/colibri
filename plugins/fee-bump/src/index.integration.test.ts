@@ -1,3 +1,4 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { assertEquals, assertExists, assertInstanceOf } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
@@ -18,7 +19,6 @@ import { createFeeBumpPlugin, FEE_BUMP_PLUGIN_ID } from "@/index.ts";
 import {
   createInvokeContractPipeline,
   INVOKE_CONTRACT_PIPELINE_ID,
-  NetworkConfig,
   steps,
   type TransactionConfig,
 } from "@colibri/core";
@@ -30,7 +30,7 @@ describe(
   "[Testnet] FeeBump Plugin",
   disableSanitizeConfig,
   () => {
-    const networkConfig = NetworkConfig.TestNet();
+    const networkConfig = clientTestnet;
 
     const xlmContractId = Asset.native().contractId(
       networkConfig.networkPassphrase,

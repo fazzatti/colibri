@@ -8,12 +8,9 @@ Use `storage` to switch from the default ephemeral container to a mounted
 persistent volume:
 
 ```typescript
-import {
-  QuickstartStorageModes,
-  StellarTestLedger,
-} from "@colibri/test-tooling";
+import { Quickstart, QuickstartStorageModes } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   storage: {
     mode: QuickstartStorageModes.PERSISTENT,
     hostPath: "/absolute/path/to/stellar-data",
@@ -37,9 +34,9 @@ If you already have a matching quickstart container running, you can attach to
 it by name instead of starting a new one:
 
 ```typescript
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { Quickstart } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   containerName: "colibri-stellar-test-ledger",
   useRunningLedger: true,
 });
@@ -58,7 +55,7 @@ When `useRunningLedger` is enabled:
 
 ## API Summary
 
-- `new StellarTestLedger(options)` creates a quickstart ledger manager
+- `new Quickstart(options)` creates a quickstart ledger manager
 - `ledger.start(omitPull?)` starts or reuses the Docker container and waits
   until the requested services are ready
 - [`ledger.getNetworkDetails()`](networks-services.md) returns the plain service

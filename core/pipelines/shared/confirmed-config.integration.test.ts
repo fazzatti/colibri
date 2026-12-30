@@ -21,10 +21,11 @@ import {
   parseEventsFromLedgerCloseMeta,
 } from "@/mod.ts";
 import { sendTransaction } from "@/processes/send-transaction/index.ts";
+import { COULD_NOT_BUILD_TRANSACTION_ERROR } from "@/processes/build-transaction/error.ts";
 import { ERROR_STATUS } from "@/processes/send-transaction/error.ts";
 import { wrapFeeBump } from "@/processes/wrap-fee-bump/index.ts";
 import { getTransactionResourceFee } from "@/common/helpers/transaction-fee.ts";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { loadWasmFile } from "colibri-internal/util/load-wasm-file.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 
@@ -35,7 +36,7 @@ describe(
   "[Quickstart] confirmed transaction configuration",
   disableSanitizeConfig,
   () => {
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: "colibri-confirmed-config-regressions",
       containerImageVersion: "testing",
       logLevel: "silent",
@@ -117,18 +118,51 @@ describe(
         new Account(operationSigner.publicKey(), "0"),
         "456",
       ).accountId();
-      const error = await assertRejects(() =>
+      const upload = Operation.uploadContractWasm({
+        wasm,
+        source: operationSource,
+      });
+      const send = () =>
         execute({
-          operations: [
-            Operation.uploadContractWasm({ wasm, source: operationSource }),
-          ],
+          operations: [upload],
           config: {
             source: sourceSigner.publicKey(),
             fee: "100000000",
             timeout: 60,
             signers: [sourceSigner, operationSigner],
           },
-        }), ERROR_STATUS);
+        });
+
+      // Detect validation by the native builder independently of the pipeline.
+      // When the SDK accepts this operation the node must still reject it.
+      try {
+        const original = new TransactionBuilder(
+          new Account(sourceSigner.publicKey(), "0"),
+          {
+            fee: "100000000",
+            networkPassphrase: networkConfig.networkPassphrase,
+          },
+        ).addOperation(upload).setTimeout(60).build();
+        assertEquals(original.operations[0].source, operationSource);
+      } catch (reason) {
+        assert(reason instanceof Error);
+        assert(
+          reason.message.startsWith(
+            "Soroban operations cannot use a muxed source account",
+          ),
+        );
+        const rejected = await assertRejects(
+          send,
+          COULD_NOT_BUILD_TRANSACTION_ERROR,
+        );
+        assertEquals(rejected.meta.cause?.message, reason.message);
+        assertEquals(
+          rejected.meta.data.input.operations[0].toXDR("base64"),
+          upload.toXDR("base64"),
+        );
+        return;
+      }
+      const error = await assertRejects(send, ERROR_STATUS);
       assertEquals(error.meta.data.errorResult, ["txSorobanInvalid"]);
       assertEquals(
         error.meta.data.input.transaction.operations[0].source,

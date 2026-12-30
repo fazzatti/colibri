@@ -10,7 +10,7 @@ import {
   type NetworkConfig as NetworkConfigType,
   type TransactionConfig,
 } from "@colibri/core";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import {
   FeeBumpTransaction,
   Operation,
@@ -56,7 +56,7 @@ describe(
   "ClassicTransaction channel accounts integration",
   disableSanitizeConfig,
   () => {
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName:
         `colibri-plugin-channel-accounts-classic-${crypto.randomUUID()}`,
       containerImageVersion: "latest",

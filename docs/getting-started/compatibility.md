@@ -53,16 +53,72 @@ requires an interoperability review; its version number alone does not determine
 Colibri's bump. Colibri does not hide an incompatible SDK change behind a new
 wrapper solely to avoid a major release.
 
+## Test Tooling 3.0 migration
+
+[`@colibri/test-tooling`](../packages/test-tooling.md) 3.0 renames the Docker
+harness to [`Quickstart`](../packages/test-tooling/quick-start.md).
+[`StellarTestLedger`](../packages/test-tooling/environment.md) now runs the
+embedded Rust Testkit in memory. Change the constructor and type imports in
+existing Docker suites before upgrading. Existing options, image tags, service
+selection, ports, storage and lifecycle methods still work. The default Docker
+container name remains `colibri-stellar-test-ledger` so that
+[container reuse](../packages/test-tooling/lifecycle.md) keeps working.
+
+| Docker API in 2.x                       | Docker API in 3.x                |
+| --------------------------------------- | -------------------------------- |
+| `new StellarTestLedger(options)`        | `new Quickstart(options)`        |
+| `IStellarTestLedger`                    | `IQuickstart`                    |
+| `TestLedgerOptions`                     | `QuickstartOptions`              |
+| `StellarTestLedgerDockerClient`         | `QuickstartDockerClient`         |
+| `StellarTestLedgerContainerInspectInfo` | `QuickstartContainerInspectInfo` |
+
+Import the [Docker harness](../packages/test-tooling/quick-start.md) from the
+package root or `/quickstart`. The
+[recorder](../packages/test-tooling/recorder.md) entry points are unchanged. To
+switch a client suite to the new ledger, replace the Docker startup sequence
+with
+[`await startStellarTestLedger()`](../packages/test-tooling/environment.md#server-options)
+and use `local.networkConfig`. Replace container teardown with
+`await local.close()`. For tests that skip HTTP, use
+[`await StellarTestLedger.create()`](../packages/test-tooling/ledger-standalone.md).
+
+### Protocol 30 ledger headers
+
+Stellar JavaScript SDK 17.2.1 can run the embedded ledger cases. Its XDR decoder
+does not recognize the millisecond close-time variants in some Protocol 30 Core
+headers. Use a compatible 17.x SDK such as 17.5.0 to read those
+[Quickstart](../packages/test-tooling/quick-start.md) ledgers and
+[RPC streams](../packages/rpc-streamer.md). If the decoder reports
+`LedgerHeader.scpValue.ext.v: unknown enum value 3`, check the actual SDK
+version in your lockfile. Keep SDK objects on a single resolved version.
+
 ## Core 3.0 and SDK 17.2.1 migration
 
-This release requires Stellar JavaScript SDK **17.2.1 or later within 17.x**.
-Use one compatible resolved SDK throughout the application. Core, WebAuth, RPC
-Streamer, Identicon and the three plugins move to **3.0.0** because their native
-SDK or Core interoperability boundary changes. Test Tooling moves from 1.1.0 to
+Core 3 requires Stellar JavaScript SDK **17.2.1 or later within 17.x**. Use one
+compatible resolved SDK throughout the application. Core, WebAuth, RPC Streamer,
+Identicon and the three plugins move to **3.0.0** because their native SDK or
+Core interoperability boundary changes. Test Tooling moves from 1.1.0 to
 **2.0.0** because its recorder directly decodes SDK transactions, events and
-ledger changes; Quickstart still has no Core dependency. Preview packages move
-to Build Verification **0.6.0**, Contract Bindings **0.5.0** and React
-**0.6.0**. Each dependency floor is recorded in the package manifest.
+ledger changes. The Docker harness still has no Core dependency. Preview
+packages move to Build Verification **0.6.0**, Contract Bindings **0.5.0** and
+React **0.6.0**. Each dependency floor is recorded in the package manifest.
+
+When installing the current packages, use Core **3.0.2 or later in 3.x**. Older
+3.0.x releases expect a required event flag. A fresh installation with Stellar
+SDK 17.5.0 can fail type checking in an older Core even when the application
+only imports a dependent package. Update the resolved version of Core in the
+application lockfile. The SDK minimum remains 17.2.1.
+
+Core 3.0.2 accepts the optional event flag introduced by SDK 17.5.0. Protocol 30
+RPC omits `inSuccessfulContractCall` in `getEvents`. Colibri returns `true` when
+absent and preserves any explicit `false`. SDK 17.5.0 also rejects muxed Soroban
+operation sources and nonempty Soroban memos during construction. An older
+builder can serialize those inputs. When reassembling a historical envelope with
+the newer SDK, [transaction assembly](../core/processes/assemble-transaction.md)
+preserves the builder's rejection as the cause of
+[`ASM_005`](../reference/errors/core-processes-assemble-transaction.md). Use the
+base account as the operation source and leave the memo empty for a new Soroban
+transaction.
 
 Review these observable corrections when upgrading:
 
@@ -157,16 +213,17 @@ supported wallet/version.
 
 ## Supported and tested integrations
 
-| Surface                           | Compatibility boundary and CI checks                                                               |
-| --------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Stellar JavaScript SDK            | `>=17.2.1 <18`; exact 17.2.1 and freshly resolved compatible 17.x                                  |
-| Convee                            | Exact [2.4.1](https://jsr.io/@fifo/convee/2.4.1); public composition and plugin lifecycle fixtures |
-| Deno                              | Minimum 2.7.11 and 2.9.6; each runtime's bundled TypeScript compiler                               |
-| Node.js                           | Minimum 22.12.0, current patched 22.x, and 24.x LTS                                                |
-| TypeScript in npm consumers       | 5.9.3 and 6.0.3                                                                                    |
-| Browsers                          | Playwright-pinned Chromium, Firefox, and WebKit; actual engine versions appear in CI logs          |
-| Quickstart and Build Verification | Deno and Docker integration                                                                        |
-| Test execution recorder           | Deno BDD and Node native test runner; shared capture, aggregation, CLI and offline HTML reports    |
+| Surface                                                        | Compatibility boundary and CI checks                                                               |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Stellar JavaScript SDK                                         | `>=17.2.1 <18`; exact 17.2.1 and freshly resolved compatible 17.x                                  |
+| Convee                                                         | Exact [2.4.1](https://jsr.io/@fifo/convee/2.4.1); public composition and plugin lifecycle fixtures |
+| Deno                                                           | Minimum 2.7.11 and 2.9.6; each runtime's bundled TypeScript compiler                               |
+| Node.js                                                        | Minimum 22.12.0, current patched 22.x, and 24.x LTS                                                |
+| TypeScript in npm consumers                                    | 5.9.3 and 6.0.3                                                                                    |
+| Browsers                                                       | Playwright-pinned Chromium, Firefox, and WebKit; actual engine versions appear in CI logs          |
+| [Stellar Test Ledger](../packages/test-tooling/environment.md) | Embedded Wasm on Deno, Node and bundled browsers. Loopback RPC on Deno and Node.                   |
+| Quickstart and Build Verification                              | Deno and Docker integration                                                                        |
+| Test execution recorder                                        | Deno BDD and Node native test runner; shared capture, aggregation, CLI and offline HTML reports    |
 
 Use current patched supported runtimes in applications. The oldest runtime in
 the matrix is a compatibility fixture, not a security recommendation. Browser

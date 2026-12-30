@@ -178,7 +178,14 @@
 ## @colibri/test-tooling
 
 - [Overview](packages/test-tooling.md)
-- [Start a ledger](packages/test-tooling/quick-start.md)
+- [Test a Stellar client in memory](packages/test-tooling/environment.md)
+- [Submit a transaction directly](packages/test-tooling/ledger-standalone.md)
+- [Test RPC and pagination](packages/test-tooling/ledger-rpc.md)
+- [Advance virtual time](packages/test-tooling/ledger-time.md)
+- [Fork a ledger](packages/test-tooling/ledger-forks.md)
+- [Set fees and limits](packages/test-tooling/ledger-settings.md)
+- [Archive and restore state](packages/test-tooling/ledger-storage.md)
+- [Start Docker Quickstart](packages/test-tooling/quick-start.md)
 - [Networks and services](packages/test-tooling/networks-services.md)
 - [Lifecycle, persistence, and reuse](packages/test-tooling/lifecycle.md)
 - [Docker configuration and errors](packages/test-tooling/configuration.md)
@@ -282,6 +289,7 @@
   - [plugins/sep29](reference/errors/plugins-sep29.md)
   - [react](reference/errors/react.md)
   - [rpc-streamer](reference/errors/rpc-streamer.md)
+  - [test-tooling/env](reference/errors/test-tooling-env.md)
   - [test-tooling/quickstart](reference/errors/test-tooling-quickstart.md)
   - [test-tooling/recorder](reference/errors/test-tooling-recorder.md)
   - [webauth](reference/errors/webauth.md)

@@ -70,6 +70,28 @@ describe("Event", () => {
       assertEquals(event.inSuccessfulContractCall, true);
     });
 
+    it("reads Protocol 30 events without losing explicit failure flags", () => {
+      const input = {
+        id: "0000000000000000000-0000000000",
+        type: EventType.Contract,
+        ledger: 12345,
+        ledgerClosedAt: "2024-01-01T00:00:00Z",
+        transactionIndex: 0,
+        operationIndex: 0,
+        inSuccessfulContractCall: false,
+        txHash: "abc123",
+        topic: [xdr.ScVal.scvSymbol("test")],
+        value: xdr.ScVal.scvU32(100),
+      };
+      assertEquals(new Event(input).inSuccessfulContractCall, false);
+      // Simulate a current wire response even when using the older SDK types.
+      assertEquals(
+        Reflect.deleteProperty(input, "inSuccessfulContractCall"),
+        true,
+      );
+      assertEquals(new Event(input).inSuccessfulContractCall, true);
+    });
+
     it("should create an Event without contractId", () => {
       const event = new Event({
         id: "0000000000000000000-0000000000",

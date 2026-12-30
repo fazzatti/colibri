@@ -49,17 +49,17 @@ transaction plugins, and address identicons.
 
 ## Packages
 
-| Package                                                                    | Primary responsibility                                                   | Main surfaces                                                                                                                                 |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`@colibri/core`](./core/README.md)                                        | Stellar and Soroban application primitives and transaction orchestration | Network configuration, accounts, signers, classic and Soroban pipelines, contracts, assets, ledger entries, events, typed errors              |
-| [`@colibri/test-tooling`](./test-tooling/README.md)                        | Integration testing against a real local Stellar network                 | [`StellarTestLedger`](docs/packages/test-tooling.md), named Quickstart containers, service configuration, readiness, logs, reuse, and cleanup |
-| [`@colibri/webauth`](./webauth/README.md)                                  | SEP-10 and SEP-45 Web Authentication                                     | `stellar.toml` discovery, explicit or account-based protocol routing, challenge validation, signing, and JWT retrieval                        |
-| [`@colibri/rpc-streamer`](./rpc-streamer/README.md)                        | Checkpointed event, ledger, transaction, and operation ingestion         | Live RPC polling, archive RPC backfill, native operation records, recovery, checkpoints, and custom ingestors                                 |
-| [`@colibri/build-verification`](./build-verification/README.md)            | Reproducible Stellar contract build verification                         | SEP-58 and out-of-band targets, source and image resolution, bounded Docker builds, Wasm comparison, evidence, and CLI output                 |
-| [`@colibri/plugin-fee-bump`](./plugins/fee-bump/README.md)                 | Fee sponsorship for transaction pipelines                                | Fee-bump envelope construction and fee-source authorization at the `send-transaction` step                                                    |
-| [`@colibri/plugin-channel-accounts`](./plugins/channel-accounts/README.md) | Reusable transaction source accounts for concurrent workloads            | Sponsored channel-account lifecycle, allocation, signer injection, and release around supported pipelines                                     |
-| [`@colibri/plugin-sep29`](./plugins/sep29/README.md)                       | Opt-in recipient memo requirements                                       | Standalone RPC checks and a non-mutating submission guard for native and fee-bump transactions                                                |
-| [`@colibri/identicon`](./identicon/README.md)                              | SEP-33 account visuals with a same-algorithm C-address extension         | Local pattern generation and SVG, PNG, or data-URL rendering                                                                                  |
+| Package                                                                    | Primary responsibility                                                   | Main surfaces                                                                                                                    |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| [`@colibri/core`](./core/README.md)                                        | Stellar and Soroban application primitives and transaction orchestration | Network configuration, accounts, signers, classic and Soroban pipelines, contracts, assets, ledger entries, events, typed errors |
+| [`@colibri/test-tooling`](./test-tooling/README.md)                        | Local Stellar tests and execution recording                              | [In-memory ledger](docs/packages/test-tooling/environment.md), Quickstart, and test recorder                                     |
+| [`@colibri/webauth`](./webauth/README.md)                                  | SEP-10 and SEP-45 Web Authentication                                     | `stellar.toml` discovery, explicit or account-based protocol routing, challenge validation, signing, and JWT retrieval           |
+| [`@colibri/rpc-streamer`](./rpc-streamer/README.md)                        | Checkpointed event, ledger, transaction, and operation ingestion         | Live RPC polling, archive RPC backfill, native operation records, recovery, checkpoints, and custom ingestors                    |
+| [`@colibri/build-verification`](./build-verification/README.md)            | Reproducible Stellar contract build verification                         | SEP-58 and out-of-band targets, source and image resolution, bounded Docker builds, Wasm comparison, evidence, and CLI output    |
+| [`@colibri/plugin-fee-bump`](./plugins/fee-bump/README.md)                 | Fee sponsorship for transaction pipelines                                | Fee-bump envelope construction and fee-source authorization at the `send-transaction` step                                       |
+| [`@colibri/plugin-channel-accounts`](./plugins/channel-accounts/README.md) | Reusable transaction source accounts for concurrent workloads            | Sponsored channel-account lifecycle, allocation, signer injection, and release around supported pipelines                        |
+| [`@colibri/plugin-sep29`](./plugins/sep29/README.md)                       | Opt-in recipient memo requirements                                       | Standalone RPC checks and a non-mutating submission guard for native and fee-bump transactions                                   |
+| [`@colibri/identicon`](./identicon/README.md)                              | SEP-33 account visuals with a same-algorithm C-address extension         | Local pattern generation and SVG, PNG, or data-URL rendering                                                                     |
 
 Packages are versioned and published separately. Applications only need to
 install the packages used by their runtime or development workflow.
@@ -268,13 +268,43 @@ asset-level balance and authorization queries, explicit `mint`/`burn` payments,
 issuer authorization control, and creation of claimable balances with native
 claimants.
 
+## Testing a client in memory
+
+[`startStellarTestLedger`](docs/packages/test-tooling/environment.md) runs a
+fresh Stellar ledger in the test process. Pass `local.networkConfig` to the same
+Colibri pipeline you use with Quickstart. You can also advance time, fork a
+ledger or restore a snapshot through `local.ledger`. Use disposable keys only.
+
+```ts
+import { startStellarTestLedger } from "@colibri/test-tooling/env/server";
+
+const local = await startStellarTestLedger({ preset: "testnet" });
+try {
+  const { ledger, networkConfig } = local;
+  console.log(networkConfig.rpcUrl, ledger.rpc("getLatestLedger"));
+} finally {
+  await local.close();
+}
+```
+
+Try [a direct transaction](./_tools/testkit/examples/standalone.ts),
+[a Colibri payment](./_tools/testkit/examples/payment.ts),
+[time control](./_tools/testkit/examples/time.ts),
+[a fork](./_tools/testkit/examples/fork.ts),
+[fee settings](./_tools/testkit/examples/settings.ts),
+[a file snapshot](./_tools/testkit/examples/snapshot.ts),
+[paginated RPC](./_tools/testkit/examples/rpc.ts) or
+[archival and restoration](./_tools/testkit/examples/archive.ts). The
+[test guide](./_tools/testkit/README.md) covers replaying the client suites and
+verifying the embedded Wasm.
+
 ## Testing with Quickstart
 
 [`@colibri/test-tooling`](docs/packages/test-tooling.md) manages Docker-backed
 Stellar Quickstart instances for tests that require ledger behavior.
-[`StellarTestLedger`](docs/packages/test-tooling.md) controls the container
-name, image, network, enabled services, ports, readiness, logs, reuse policy,
-and cleanup, then exposes network values that can be used by Core.
+[`Quickstart`](docs/packages/test-tooling.md) controls the container name,
+image, network, enabled services, ports, readiness, logs, reuse policy, and
+cleanup, then exposes network values that can be used by Core.
 
 Use a local ledger for behavior that a mock cannot establish, including:
 
@@ -404,7 +434,7 @@ rpc-streamer/                 Checkpointed ledger and event ingestion
 identicon/                    SEP-33-compatible identicon generation
 plugins/fee-bump/             Fee-bump pipeline plugin
 plugins/channel-accounts/     Channel-account tools and pipeline plugin
-test-tooling/                 Docker-backed Quickstart test infrastructure
+test-tooling/                 In-memory Stellar, Quickstart and test recording
 docs/                         GitBook guides and generated error reference
 _internal/                    Repository-only test fixtures and contracts
 _tools/                       Documentation, lint, coverage, and build tooling
@@ -428,10 +458,20 @@ deno task test:unit
 
 # Integration tests only
 deno task test:integration
+
+# Client tests on the in-memory ledger
+deno task test:env
+
+# Also rebuild contracts in Docker
+deno task test:env:builds
 ```
 
-Integration tests require the external services used by the selected package;
-Quickstart-backed tests also require Docker.
+The workspace test and integration tasks run each applicable Quickstart, Testnet
+and Mainnet client or RPC scenario on the original network and again on the
+embedded ledger. Follow the
+[test inventory guide](./_tools/testkit/README.md#add-a-client-test) when adding
+a suite. The original integrations still require their external services. Docker
+is required for Quickstart and contract rebuilds.
 
 ### Package checks
 

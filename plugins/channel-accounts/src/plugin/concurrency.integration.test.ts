@@ -1,3 +1,4 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { assertEquals } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import {
@@ -5,7 +6,6 @@ import {
   type ClassicTransactionInput,
   LocalSigner,
   NativeAccount,
-  NetworkConfig,
   steps,
 } from "@colibri/core";
 import { pipe, step } from "convee";
@@ -26,7 +26,7 @@ describe("Local channel pipeline execution", () => {
         source: input.config.source,
         sequence: "100",
         baseFee: "100" as const,
-        networkPassphrase: NetworkConfig.TestNet().networkPassphrase,
+        networkPassphrase: clientTestnet.networkPassphrase,
         operations: input.operations,
       })),
       steps.createBuildTransactionStep(),

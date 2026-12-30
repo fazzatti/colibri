@@ -9,7 +9,7 @@ import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { stub } from "@std/testing/mock";
 import { EventEmitter } from "node:events";
 import type { Container, ContainerInfo } from "dockerode";
-import { StellarTestLedger } from "@/quickstart/index.ts";
+import { Quickstart } from "@/quickstart/index.ts";
 import {
   Code,
   CONTAINER_ERROR,
@@ -21,11 +21,11 @@ import {
   DEFAULT_ENABLED_SERVICES,
   NetworkEnv,
   QuickstartImageTags,
+  type QuickstartOptions,
   type QuickstartService,
   QuickstartServices,
   QuickstartStorageModes,
   ResourceLimits,
-  type TestLedgerOptions,
 } from "@/quickstart/types.ts";
 import type {
   ContainerInspectInfo,
@@ -179,9 +179,9 @@ class TestLedger<
   const Network extends NetworkEnv = NetworkEnv.LOCAL,
   const Services extends readonly QuickstartService[] =
     typeof DEFAULT_ENABLED_SERVICES,
-> extends StellarTestLedger<Network, Services> {
+> extends Quickstart<Network, Services> {
   constructor(
-    options: TestLedgerOptions<Network, Services> | undefined,
+    options: QuickstartOptions<Network, Services> | undefined,
     private readonly dockerClient: DockerClientLike & {
       createContainer: (options: Record<string, unknown>) => Promise<Container>;
     },
@@ -216,17 +216,17 @@ const withHealthyFetch = async (fn: () => Promise<void>) => {
   }
 };
 
-describe("StellarTestLedger unit", () => {
+describe("Quickstart unit", () => {
   it("constructor validates supported options", () => {
     const networkError = assertThrows(
-      () => new StellarTestLedger({ network: "pubnet" as never }),
+      () => new Quickstart({ network: "pubnet" as never }),
       INVALID_CONFIGURATION,
     );
     assertStrictEquals(networkError.code, Code.INVALID_CONFIGURATION);
 
     const limitsError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           network: NetworkEnv.TESTNET,
           limits: ResourceLimits.DEFAULT,
         }),
@@ -236,7 +236,7 @@ describe("StellarTestLedger unit", () => {
 
     const emptyImageError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           containerImageVersion: "",
         }),
       INVALID_CONFIGURATION,
@@ -245,7 +245,7 @@ describe("StellarTestLedger unit", () => {
 
     const legacyImageError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           ...({
             customContainerImageVersion: "legacy-tag",
           } as Record<string, unknown>),
@@ -254,7 +254,7 @@ describe("StellarTestLedger unit", () => {
     );
     assertStrictEquals(legacyImageError.code, Code.INVALID_CONFIGURATION);
 
-    const legacyUndefinedImageLedger = new StellarTestLedger({
+    const legacyUndefinedImageLedger = new Quickstart({
       ...({
         customContainerImageVersion: undefined,
       } as Record<string, unknown>),
@@ -266,7 +266,7 @@ describe("StellarTestLedger unit", () => {
 
     const nonStringImageError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           containerImageVersion: 42 as unknown as string,
         }),
       INVALID_CONFIGURATION,
@@ -275,7 +275,7 @@ describe("StellarTestLedger unit", () => {
 
     const emptyServicesError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           enabledServices: [],
         }),
       INVALID_CONFIGURATION,
@@ -284,7 +284,7 @@ describe("StellarTestLedger unit", () => {
 
     const coreOnlyServicesError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           enabledServices: [QuickstartServices.CORE] as const,
         }),
       INVALID_CONFIGURATION,
@@ -296,7 +296,7 @@ describe("StellarTestLedger unit", () => {
 
     const nonLocalGalexieError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           network: NetworkEnv.TESTNET,
           enabledServices: [
             QuickstartServices.RPC,
@@ -309,7 +309,7 @@ describe("StellarTestLedger unit", () => {
 
     const galexieWithoutRpcError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           enabledServices: [
             QuickstartServices.CORE,
             QuickstartServices.GALEXIE,
@@ -321,7 +321,7 @@ describe("StellarTestLedger unit", () => {
 
     const storagePathError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           storage: {
             mode: QuickstartStorageModes.PERSISTENT,
             hostPath: "relative/path",
@@ -334,20 +334,20 @@ describe("StellarTestLedger unit", () => {
 
   it("constructor validates remaining service and storage edge cases", () => {
     const arrayOptionsError = assertThrows(
-      () => new StellarTestLedger([] as unknown as TestLedgerOptions),
+      () => new Quickstart([] as unknown as QuickstartOptions),
       INVALID_CONFIGURATION,
     );
     assertStrictEquals(arrayOptionsError.code, Code.INVALID_CONFIGURATION);
 
     const nullOptionsError = assertThrows(
-      () => new StellarTestLedger(null as unknown as TestLedgerOptions),
+      () => new Quickstart(null as unknown as QuickstartOptions),
       INVALID_CONFIGURATION,
     );
     assertStrictEquals(nullOptionsError.code, Code.INVALID_CONFIGURATION);
 
     const invalidLocalLimitsError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           limits: "impossible" as ResourceLimits,
         }),
       INVALID_CONFIGURATION,
@@ -359,7 +359,7 @@ describe("StellarTestLedger unit", () => {
 
     const nonArrayServicesError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           enabledServices: "rpc" as unknown as readonly QuickstartService[],
         }),
       INVALID_CONFIGURATION,
@@ -371,7 +371,7 @@ describe("StellarTestLedger unit", () => {
 
     const nonStringServiceError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           enabledServices: [42 as unknown as QuickstartService],
         }),
       INVALID_CONFIGURATION,
@@ -380,7 +380,7 @@ describe("StellarTestLedger unit", () => {
 
     const unsupportedServiceError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           enabledServices: ["hubble" as QuickstartService],
         }),
       INVALID_CONFIGURATION,
@@ -392,8 +392,8 @@ describe("StellarTestLedger unit", () => {
 
     const nonObjectStorageError = assertThrows(
       () =>
-        new StellarTestLedger({
-          storage: "persistent" as unknown as TestLedgerOptions["storage"],
+        new Quickstart({
+          storage: "persistent" as unknown as QuickstartOptions["storage"],
         }),
       INVALID_CONFIGURATION,
     );
@@ -401,10 +401,10 @@ describe("StellarTestLedger unit", () => {
 
     const unsupportedStorageModeError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           storage: {
             mode: "sidecar",
-          } as unknown as TestLedgerOptions["storage"],
+          } as unknown as QuickstartOptions["storage"],
         }),
       INVALID_CONFIGURATION,
     );
@@ -415,11 +415,11 @@ describe("StellarTestLedger unit", () => {
 
     const ephemeralHostPathError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           storage: {
             mode: QuickstartStorageModes.EPHEMERAL,
             hostPath: "/tmp/should-not-exist",
-          } as unknown as TestLedgerOptions["storage"],
+          } as unknown as QuickstartOptions["storage"],
         }),
       INVALID_CONFIGURATION,
     );
@@ -427,11 +427,11 @@ describe("StellarTestLedger unit", () => {
 
     const nonStringPersistentHostPathError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           storage: {
             mode: QuickstartStorageModes.PERSISTENT,
             hostPath: 42,
-          } as unknown as TestLedgerOptions["storage"],
+          } as unknown as QuickstartOptions["storage"],
         }),
       INVALID_CONFIGURATION,
     );
@@ -442,7 +442,7 @@ describe("StellarTestLedger unit", () => {
 
     const emptyPersistentHostPathError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           storage: {
             mode: QuickstartStorageModes.PERSISTENT,
             hostPath: "   ",
@@ -455,15 +455,15 @@ describe("StellarTestLedger unit", () => {
       Code.INVALID_CONFIGURATION,
     );
 
-    const ephemeralLedger = new StellarTestLedger({
+    const ephemeralLedger = new Quickstart({
       storage: { mode: QuickstartStorageModes.EPHEMERAL },
     });
     assertEquals(ephemeralLedger.storage, {
       mode: QuickstartStorageModes.EPHEMERAL,
     });
 
-    const implicitEphemeralLedger = new StellarTestLedger({
-      storage: {} as TestLedgerOptions["storage"],
+    const implicitEphemeralLedger = new Quickstart({
+      storage: {} as QuickstartOptions["storage"],
     });
     assertEquals(implicitEphemeralLedger.storage, {
       mode: QuickstartStorageModes.EPHEMERAL,
@@ -471,15 +471,15 @@ describe("StellarTestLedger unit", () => {
   });
 
   it("constructor normalizes empty container identifiers and returns fresh storage defaults", () => {
-    const ledger = new StellarTestLedger({
+    const ledger = new Quickstart({
       containerName: "   ",
       containerImageName: "",
     });
     assertEquals(ledger.containerName, "colibri-stellar-test-ledger");
     assertEquals(ledger.containerImageName, "stellar/quickstart");
 
-    const first = new StellarTestLedger();
-    const second = new StellarTestLedger();
+    const first = new Quickstart();
+    const second = new Quickstart();
 
     assertNotStrictEquals(first.storage, second.storage);
     assertEquals(first.storage, { mode: QuickstartStorageModes.EPHEMERAL });
@@ -489,7 +489,7 @@ describe("StellarTestLedger unit", () => {
   it("constructor rejects non-string container identifiers", () => {
     const nameError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           containerName: 42 as unknown as string,
         }),
       INVALID_CONFIGURATION,
@@ -498,7 +498,7 @@ describe("StellarTestLedger unit", () => {
 
     const imageNameError = assertThrows(
       () =>
-        new StellarTestLedger({
+        new Quickstart({
           containerImageName: 42 as unknown as string,
         }),
       INVALID_CONFIGURATION,
@@ -510,7 +510,7 @@ describe("StellarTestLedger unit", () => {
     const debugStub = stub(console, "debug", () => undefined);
 
     try {
-      new StellarTestLedger({ logLevel: LogLevel.TRACE });
+      new Quickstart({ logLevel: LogLevel.TRACE });
 
       assertEquals(debugStub.calls.length, 1);
       assertEquals(debugStub.calls[0].args[1], "Initialized");
@@ -520,7 +520,7 @@ describe("StellarTestLedger unit", () => {
   });
 
   it("constructor reuses the same Docker client instance", () => {
-    class ExposedLedger extends StellarTestLedger {
+    class ExposedLedger extends Quickstart {
       public exposeDockerClient() {
         return this.getDockerClient();
       }
@@ -537,7 +537,7 @@ describe("StellarTestLedger unit", () => {
   });
 
   it("constructor accepts arbitrary image tags through containerImageVersion", () => {
-    const ledger = new StellarTestLedger({
+    const ledger = new Quickstart({
       containerImageName: "stellar/quickstart",
       containerImageVersion: "v999-custom",
     });
@@ -550,14 +550,14 @@ describe("StellarTestLedger unit", () => {
   });
 
   it("constructor accepts non-local networks and persistent storage", () => {
-    const futureLedger = new StellarTestLedger({
+    const futureLedger = new Quickstart({
       network: NetworkEnv.FUTURENET,
       enabledServices: [QuickstartServices.LAB] as const,
     });
     assertEquals(futureLedger.network, NetworkEnv.FUTURENET);
     assertEquals(futureLedger.limits, undefined);
 
-    const persistentLedger = new StellarTestLedger({
+    const persistentLedger = new Quickstart({
       storage: {
         mode: QuickstartStorageModes.PERSISTENT,
         hostPath: "/tmp/colibri-quickstart-persistent",

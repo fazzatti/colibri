@@ -1,3 +1,4 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { assert, assertEquals, assertRejects } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
@@ -9,7 +10,6 @@ import {
 } from "colibri-internal/tests/specs/errors-contract.ts";
 import { NativeAccount } from "@/account/native/index.ts";
 import { Contract } from "@/contract/index.ts";
-import { NetworkConfig } from "@/network/index.ts";
 import { LocalSigner } from "@/signer/local/index.ts";
 import { initializeWithFriendbot } from "@/tools/friendbot/initialize-with-friendbot.ts";
 import type { TransactionConfig } from "@/common/types/transaction-config/types.ts";
@@ -27,7 +27,7 @@ describe(
   "[Testnet] ContractErrorMatcherPlugin",
   disableSanitizeConfig,
   () => {
-    const networkConfig = NetworkConfig.TestNet();
+    const networkConfig = clientTestnet;
     const admin = NativeAccount.fromMasterSigner(LocalSigner.generateRandom());
 
     const config: TransactionConfig = {

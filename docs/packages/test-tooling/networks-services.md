@@ -9,9 +9,9 @@ Use `containerImageVersion` for any Quickstart tag string.
 For the common moving tags, use `QuickstartImageTags`:
 
 ```typescript
-import { QuickstartImageTags, StellarTestLedger } from "@colibri/test-tooling";
+import { Quickstart, QuickstartImageTags } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   containerImageVersion: QuickstartImageTags.TESTING,
 });
 ```
@@ -19,7 +19,7 @@ const ledger = new StellarTestLedger({
 For pinned builds or older tag shapes, pass the tag directly:
 
 ```typescript
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   containerImageVersion: "v632-b942.1-testing",
 });
 ```
@@ -35,11 +35,11 @@ Quickstart network mode is selected with `network`:
 ```typescript
 import {
   NetworkEnv,
+  Quickstart,
   QuickstartServices,
-  StellarTestLedger,
 } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   network: NetworkEnv.TESTNET,
   enabledServices: [
     QuickstartServices.HORIZON,
@@ -65,9 +65,9 @@ Supported network modes:
 Use `enabledServices` to control the Quickstart `--enable` set:
 
 ```typescript
-import { QuickstartServices, StellarTestLedger } from "@colibri/test-tooling";
+import { Quickstart, QuickstartServices } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   enabledServices: [
     QuickstartServices.RPC,
     QuickstartServices.GALEXIE,

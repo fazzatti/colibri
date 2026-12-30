@@ -1,7 +1,8 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { assert, assertEquals, assertExists } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
-import { NetworkConfig } from "@/network/index.ts";
+import type { NetworkConfig } from "@/network/index.ts";
 import { LocalSigner } from "@/signer/local/index.ts";
 import type { TransactionConfig } from "@/common/types/transaction-config/types.ts";
 import { NativeAccount } from "@/account/native/index.ts";
@@ -27,7 +28,7 @@ const { beforeAll, describe, it, observer: suiteObserver } = recordColibriTests(
 );
 
 describe("[Testnet] Stellar Asset Contract", disableSanitizeConfig, () => {
-  const networkConfig = NetworkConfig.TestNet();
+  const networkConfig = clientTestnet;
 
   // The RPC may sometimes take a while to reflect changes, so we use a longer timeout for the integration tests
   // This seems to be specific to testnet, when using SDF's RPC and also near testnet upgrades.

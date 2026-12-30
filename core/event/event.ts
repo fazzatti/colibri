@@ -75,7 +75,9 @@ export class Event implements IEvent {
     this.ledgerClosedAt = args.ledgerClosedAt;
     this.transactionIndex = args.transactionIndex;
     this.operationIndex = args.operationIndex;
-    this.inSuccessfulContractCall = args.inSuccessfulContractCall;
+    // Protocol 30 getEvents omits the deprecated success flag. Older RPC
+    // responses and ledger metadata may still supply an explicit false.
+    this.inSuccessfulContractCall = args.inSuccessfulContractCall ?? true;
     this.txHash = args.txHash;
     this._xdrTopics = args.topic.map(toXdrScVal);
     this._xdrValue = toXdrScVal(args.value);

@@ -14,7 +14,12 @@ export const LogLevel = {
  * Lowercase log level names accepted by quickstart logging helpers.
  */
 export type LogLevelName =
-  "trace" | "debug" | "info" | "warn" | "error" | "silent";
+  | "trace"
+  | "debug"
+  | "info"
+  | "warn"
+  | "error"
+  | "silent";
 
 /**
  * Numeric log level values used by quickstart logging helpers.
@@ -30,7 +35,7 @@ export type LogLevelDesc =
   | keyof typeof LogLevel;
 
 /**
- * Minimal logger contract accepted by `StellarTestLedger`.
+ * Minimal logger contract accepted by `Quickstart`.
  */
 export type LoggerLike = {
   /** Logs an error-level message. */
@@ -154,7 +159,7 @@ class ConsoleLogger implements LoggerLike {
  * @example
  * ```ts
  * const logger = createLogger({
- *   label: "StellarTestLedger",
+ *   label: "Quickstart",
  *   level: "debug",
  * });
  *

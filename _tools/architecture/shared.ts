@@ -92,7 +92,7 @@ export const PACKAGE_ARCHITECTURES: readonly PackageArchitecture[] = [
     root: "test-tooling",
     config: `${CONFIG_DIRECTORY}/test-tooling.json`,
     source: "../../../test-tooling/**/*.ts",
-    allowedColibriDependencies: [],
+    allowedColibriDependencies: ["@colibri/core"],
   },
   {
     name: "@colibri/contract-bindings",

@@ -27,6 +27,18 @@ deno task check:coverage
 deno task check:crap
 ```
 
+## Test on both the original network and the local ledger
+
+Every applicable Quickstart, Testnet or Mainnet test runs again on the
+[embedded Stellar Test Ledger](../../docs/packages/test-tooling/environment.md).
+This includes RPC calls and stream consumers. Use the
+[shared fixtures and inventory](../../_tools/testkit/README.md#add-a-client-test)
+to change only the backend. Run `deno task test:env` for loopback-only clients
+and `deno task test:env:builds` for the Docker-backed build verifier.
+`deno task test:architecture` checks the inventory for missing assignments. The
+[RPC suite](../../test-tooling/quickstart/rpc.integration.test.ts) shows the
+same assertions running against Docker Quickstart and Wasm.
+
 ## Quickstart diagnostics
 
 Run the WebAuth lifecycle or Core SDEX suite with

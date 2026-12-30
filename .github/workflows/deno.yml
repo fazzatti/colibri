@@ -191,6 +191,18 @@ jobs:
             --coverage=coverage/${{ matrix.package }} --coverage-raw-data-only \
             ${{ matrix.path }} 2>&1 | tee "${{ runner.temp }}/package-tests.log"
 
+      - name: Verify local and public network selection
+        if: ${{ !cancelled() && matrix.package == 'test-tooling' }}
+        run: >-
+          deno task test:env:tooling
+          --coverage=coverage/test-tooling --coverage-raw-data-only
+
+      - name: Exercise client suites against the in-memory Stellar RPC
+        if: ${{ !cancelled() && matrix.package == 'test-tooling' }}
+        run: >-
+          deno task test:env
+          --coverage=coverage/test-tooling --coverage-raw-data-only
+
       - name: Upload ${{ matrix.package }} Quickstart diagnostics
         if: always() && (matrix.package == 'webauth' || matrix.package == 'core' || matrix.package == 'react')
         uses: actions/upload-artifact@v4
@@ -271,6 +283,12 @@ jobs:
           "${runner[@]}" --clean ${{ matrix.test_flags }} \
             --coverage=coverage/build-verification-${{ matrix.shard }} \
             --coverage-raw-data-only ${{ matrix.test_paths }}
+
+      - name: Run the contract rebuild tests against in-memory RPC
+        if: ${{ !cancelled() && matrix.shard == 'quickstart' }}
+        run: >-
+          deno task test:env:builds
+          --coverage=coverage/build-verification-quickstart --coverage-raw-data-only
 
       - name: Upload build-verification ${{ matrix.shard }} test evidence
         if: always() && inputs.record_evidence

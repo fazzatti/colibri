@@ -1,5 +1,5 @@
 /** Run the preserved consumers on Deno without workspace package substitution. */
-import { consumerFiles } from "./fixtures.ts";
+import { consumerFiles, ledgerExample, ledgerExamples } from "./fixtures.ts";
 import { checkResolvedSdk, command, prepareSource } from "./environment.ts";
 
 export async function checkDenoConsumer(sdk: string): Promise<void> {
@@ -8,6 +8,13 @@ export async function checkDenoConsumer(sdk: string): Promise<void> {
   );
   try {
     const inventory = await prepareSource(temporary, sdk);
+    const files = [...consumerFiles, ...ledgerExamples];
+    for (const name of ledgerExamples) {
+      await Deno.writeTextFile(
+        temporary + "/fixtures/" + name,
+        await ledgerExample(name),
+      );
+    }
     await command(Deno.execPath(), [
       "check",
       "--config",
@@ -15,10 +22,10 @@ export async function checkDenoConsumer(sdk: string): Promise<void> {
       ...inventory.flatMap((pkg) =>
         Object.values(pkg.exports).map((entry) => `${pkg.root}/${entry}`)
       ),
-      ...consumerFiles.map((name) => `fixtures/${name}`),
+      ...files.map((name) => `fixtures/${name}`),
     ], temporary);
     await checkResolvedSdk(temporary, sdk);
-    for (const fixture of consumerFiles) {
+    for (const fixture of files) {
       await command(Deno.execPath(), [
         "run",
         "-A",

@@ -1,3 +1,4 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { assertEquals, assertExists, assertRejects } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
@@ -5,7 +6,6 @@ import {
   initializeWithFriendbot,
   LocalSigner,
   NativeAccount,
-  NetworkConfig,
   StrKey,
   type TransactionConfig,
 } from "@colibri/core";
@@ -16,7 +16,7 @@ const { beforeAll, describe, it } = recordColibriTests(import.meta.url);
 
 describe("[Testnet] ChannelAccounts integration", disableSanitizeConfig, () => {
   const sponsor = NativeAccount.fromMasterSigner(LocalSigner.generateRandom());
-  const networkConfig = NetworkConfig.TestNet();
+  const networkConfig = clientTestnet;
 
   let sponsorConfig: TransactionConfig;
   let rpc: Server;

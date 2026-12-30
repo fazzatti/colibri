@@ -134,6 +134,25 @@ describe("dependency direction", () => {
     }
   });
 
+  it("limits Test Tooling to the public Core network configuration in its server", async () => {
+    await assertRule(
+      projectFiles(`${CONFIG_DIRECTORY}/test-tooling.json`)
+        .inPath("../../../test-tooling/**/*.ts")
+        .should().adhereTo(
+          (file) =>
+            colibriImports(sourceWithoutComments(architectureFileContent(file)))
+              .every(
+                ({ packageName, subpath }) =>
+                  packageName === "@colibri/core" &&
+                  subpath === "/network" &&
+                  file.directory.endsWith("/test-tooling/env/server"),
+              ),
+          "Only the environment server constructs a Core NetworkConfig",
+        ),
+      "The portable ledger, recorder and Quickstart stay independent of Core",
+    );
+  });
+
   it("allows workspace packages to depend only on Core", async () => {
     for (const architecture of PACKAGE_ARCHITECTURES) {
       await assertRule(

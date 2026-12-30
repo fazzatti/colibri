@@ -19,7 +19,7 @@ exact current signatures.
 | [`@colibri/plugin-fee-bump`](../packages/plugins/fee-bump.md)                 | [Fee sponsorship](../packages/plugins/fee-bump.md)     | [Symbols](https://jsr.io/@colibri/plugin-fee-bump/doc)         |
 | [`@colibri/plugin-sep29`](../packages/plugins/sep29.md)                       | [Memo requirements](../packages/plugins/sep29.md)      | [Symbols](https://jsr.io/@colibri/plugin-sep29/doc)            |
 | [`@colibri/plugin-channel-accounts`](../packages/plugins/channel-accounts.md) | [Channels](../packages/plugins/channel-accounts.md)    | [Symbols](https://jsr.io/@colibri/plugin-channel-accounts/doc) |
-| [`@colibri/test-tooling`](../packages/test-tooling.md)                        | [Quickstart](../packages/test-tooling.md)              | [Symbols](https://jsr.io/@colibri/test-tooling/doc)            |
+| [`@colibri/test-tooling`](../packages/test-tooling.md)                        | [Test Tooling](../packages/test-tooling.md)            | [Symbols](https://jsr.io/@colibri/test-tooling/doc)            |
 
 Use the package API links above for exact supported subpaths. Build Verification
 separates its
@@ -31,6 +31,15 @@ Core and Identicon offer
 [feature subpaths](../packages/react.md#feature-imports). Internal file paths,
 `@/`, `colibri-internal/`, and `_tools/` are repository conventions, not public
 consumer imports.
+
+### Test Tooling entry points
+
+| Guide                                                                                | JSR API                                                              |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| [Direct Stellar Test Ledger](../packages/test-tooling/ledger-standalone.md)          | [`/env`](https://jsr.io/@colibri/test-tooling/doc/env)               |
+| [Loopback RPC and Friendbot](../packages/test-tooling/environment.md#server-options) | [`/env/server`](https://jsr.io/@colibri/test-tooling/doc/env/server) |
+| [Docker Quickstart](../packages/test-tooling/quick-start.md)                         | [`/quickstart`](https://jsr.io/@colibri/test-tooling/doc/quickstart) |
+| [Test recorder](../packages/test-tooling/recorder.md)                                | [`/recorder`](https://jsr.io/@colibri/test-tooling/doc/recorder)     |
 
 ## Core module map
 
