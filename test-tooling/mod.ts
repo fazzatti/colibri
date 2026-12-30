@@ -3,19 +3,31 @@
  *
  * Test infrastructure helpers for Colibri packages.
  *
- * The current public API focuses on `StellarTestLedger`, a small harness that
+ * For a portable in-memory ledger, import `StellarTestLedger` from
+ * `@colibri/test-tooling/env`. For a local Colibri network configuration,
+ * import `startStellarTestLedger` from `@colibri/test-tooling/env/server`.
+ * The Wasm is compiled on first use. Use disposable test keys.
+ *
+ * Use `Quickstart` to control Docker. The harness
  * starts, reuses, and destroys a Stellar Quickstart container for integration
  * tests across local, testnet, and futurenet variants.
  *
- * @example
+ * @example Check the health of an isolated loopback ledger
+ * ```ts
+ * import { startStellarTestLedger } from "jsr:@colibri/test-tooling";
+ * await using test = await startStellarTestLedger({ preset: "testnet" });
+ * console.log(test.networkConfig.rpcUrl, test.ledger.rpc("getHealth"));
+ * ```
+ *
+ * @example Start Stellar Quickstart in Docker
  * ```ts
  * import {
  *   QuickstartImageTags,
  *   QuickstartServices,
- *   StellarTestLedger,
+ *   Quickstart,
  * } from "jsr:@colibri/test-tooling";
  *
- * const ledger = new StellarTestLedger({
+ * const ledger = new Quickstart({
  *   containerImageVersion: QuickstartImageTags.TESTING,
  *   enabledServices: [
  *     QuickstartServices.CORE,
@@ -35,9 +47,7 @@
  * ```
  */
 
-export * from "@/quickstart/index.ts";
-export * from "@/quickstart/types.ts";
-export * from "@/quickstart/error.ts";
-export type { DockerClient } from "@/quickstart/docker.ts";
-export type { LogLevelName, LogLevelNumber } from "@/quickstart/logging.ts";
-export type { ContainerInspectInfo } from "@/quickstart/runtime.ts";
+export * from "@/quickstart/exports.ts";
+export * from "@/env/index.ts";
+export { startStellarTestLedger } from "@/env/server/index.ts";
+export type * from "@/env/server/index.ts";

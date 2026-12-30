@@ -6,17 +6,30 @@ These instructions apply when editing `test-tooling/`.
 
 `test-tooling/` is intentionally different from the rest of the workspace:
 
-- its Quickstart harness is Docker-backed; the recorder is independent of Docker
+- only the Quickstart harness requires Docker
 - it models runtime infrastructure rather than transaction orchestration
-- it exposes a typed Quickstart harness and observational test execution
-  recording
+- it exposes the portable Stellar Test Ledger, local RPC, typed Docker
+  Quickstart and test recording
 
 Follow the local patterns here instead of forcing this package to look exactly
 like `core/`.
 
 ## Purpose
 
-The main public API is `StellarTestLedger`, a Quickstart harness that:
+Use `StellarTestLedger` for the portable, embedded Rust Testkit. Keep the direct
+ledger free of Node, Deno, Docker and Core runtime imports. The optional server
+binds only to loopback and shares the exact ledger with Colibri. Keep the host
+release pinned to the published crate and verify its packaged bytes.
+
+Keep the
+[dual-backend directive](../AGENTS.md#test-every-stellar-client-against-both-backends)
+for all applicable Quickstart, Testnet, Mainnet and RPC tests. Run the same
+assertions against the original network and the in-memory ledger. Extend the
+[shared RPC suite](quickstart/rpc.integration.test.ts) when adding methods. Add
+direct binding, lifecycle, error and portable consumer tests for new public
+controls. Keep Horizon and Docker-specific tests separate.
+
+`Quickstart` is the Docker harness. It:
 
 - discovers or accepts Docker connection settings
 - starts, reuses, inspects, stops, and destroys Quickstart containers
@@ -51,13 +64,15 @@ deno task test:integration
 deno task test:file test-tooling/quickstart/index.unit.test.ts
 ```
 
-Run integration tests only when Docker is available.
+Run `deno task test:env` for the paired loopback clients and
+`deno test -A test-tooling/env` for direct ledger checks. Docker is required for
+the original Quickstart suites and `deno task test:env:builds`.
 
 ## Core Invariants
 
 Preserve these package-specific rules:
 
-- `StellarTestLedger` accepts arbitrary Quickstart image tags through
+- `Quickstart` accepts arbitrary Quickstart image tags through
   `containerImageVersion`. Do not replace that with a narrow allow-list.
 - Docker endpoint discovery order matters. Respect the existing precedence of
   explicit options over environment-driven or auto-detected values.
@@ -70,8 +85,8 @@ Preserve these package-specific rules:
 
 ## Error Model
 
-Unlike most of the rest of the repo, this package uses `QuickstartError` instead
-of `ColibriError`.
+Use `QuickstartError` for the Docker harness. Keep the in-memory ledger's errors
+in [env/error.ts](env/error.ts) and preserve numeric RPC codes.
 
 Preserve the local error pattern:
 
@@ -99,8 +114,9 @@ Follow local style:
 When adding tests:
 
 - prefer isolated unit coverage for parsing, normalization, and cleanup logic
-- add integration coverage only for behavior that truly needs a real Docker
-  daemon or running Quickstart container
+- exercise ledger and RPC behavior against the embedded host and repeat
+  applicable Quickstart and public network client cases with it
+- reserve container-specific assertions for real Docker runs
 - always clean up containers in integration tests
 
 ## Implementation Notes

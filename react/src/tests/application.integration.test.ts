@@ -23,7 +23,7 @@ import {
   type UseMutationResult,
   type UseQueryResult,
 } from "@tanstack/react-query";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import {
   Contract,
   EventFilter,
@@ -58,7 +58,7 @@ describe(
   disableSanitizeConfig,
   () => {
     it("connects, reads, simulates, invokes both pipeline flavors, observes events and disconnects", async () => {
-      const ledger = new StellarTestLedger({
+      const ledger = clientLedger({
         containerName: `colibri-react-${crypto.randomUUID()}`,
         containerImageVersion: "testing",
         logLevel: "silent",

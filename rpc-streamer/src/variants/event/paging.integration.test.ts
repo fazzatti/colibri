@@ -12,7 +12,7 @@ import {
   NetworkConfig,
   SACEvents,
 } from "@colibri/core";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { createEventStreamer } from "@/variants/event/index.ts";
 import { createLedgerStreamer } from "@/variants/ledger/index.ts";
 import { RPCStreamerError, RPCStreamerErrorCode } from "@/errors.ts";
@@ -25,11 +25,11 @@ describe(
   "[Quickstart] live event paging regressions",
   disableSanitizeConfig,
   () => {
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: "colibri-event-paging-regressions",
       containerImageVersion: "testing",
       logLevel: "silent",
-    });
+    }, 500);
     const sender = LocalSigner.generateRandom();
     const recipient = LocalSigner.generateRandom();
     let network: ReturnType<typeof NetworkConfig.CustomNet>;

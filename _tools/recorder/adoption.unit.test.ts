@@ -3,6 +3,7 @@ import { describe, it } from "@std/testing/bdd";
 import { parse } from "yaml";
 import { readPackageInventory } from "../package-inventory.ts";
 import { root } from "../consumers/environment.ts";
+import { workspacePlan } from "../testkit/commands.ts";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -36,8 +37,30 @@ describe("whole-suite recorder adoption", () => {
   });
   it("keeps normal commands unrecorded and the inactive adapter free of artifacts", async () => {
     const config = JSON.parse(await Deno.readTextFile(join(root, "deno.json")));
-    for (const task of ["test", "test:unit", "test:integration", "test:file"]) {
+    for (const task of ["test:unit", "test:file"]) {
       assert(config.tasks[task].startsWith("deno test -A"));
+      assert(!config.tasks[task].includes("test:record"));
+    }
+    for (
+      const [task, suite] of [["test", "all"], [
+        "test:integration",
+        "integration",
+      ]]
+    ) {
+      assertEquals(
+        config.tasks[task],
+        `deno run --allow-read --allow-env --allow-run _tools/testkit/workspace.ts ${suite}`,
+      );
+      const commands = workspacePlan(suite, []);
+      assertEquals(commands[0].slice(0, 2), ["test", "-A"]);
+      assertEquals(commands[1].slice(0, 3), [
+        "task",
+        "test:env",
+        "--with-builds",
+      ]);
+      assert(!commands.flat().some((option) => option.includes("test:record")));
+    }
+    for (const task of ["test:env", "test:env:builds", "test:env:tooling"]) {
       assert(!config.tasks[task].includes("test:record"));
     }
     const directory = await Deno.makeTempDir();

@@ -134,6 +134,11 @@ export async function prepareArtifacts(
         shims: {},
         test: false,
         scriptModule: false,
+        // All candidates are ESM. A CLI-only import.meta shim would inject
+        // node:module into every portable Test Tooling entry point.
+        ...(pkg.name === "@colibri/test-tooling"
+          ? { polyfills: { importMeta: false } }
+          : {}),
         compilerOptions: {
           target: "ES2023",
           ...(pkg.name === "@colibri/test-tooling" ? { types: ["node"] } : {}),
@@ -144,7 +149,12 @@ export async function prepareArtifacts(
           version: pkg.version,
           private: true,
           ...(pkg.name === "@colibri/test-tooling"
-            ? { devDependencies: { "@types/node": "^22.12.0" } }
+            ? {
+              devDependencies: {
+                "@types/node": "^22.12.0",
+                "@types/dockerode": "3.3.47",
+              },
+            }
             : {}),
           // dnt can infer a caret range from native types behind mapped packages.
           // Every direct SDK consumer in this compatibility lane must use one selection.
@@ -160,6 +170,14 @@ export async function prepareArtifacts(
           resolve(source, pkg.root, "src"),
           resolve(outDir, "esm", "src"),
         );
+      }
+      if (pkg.name === "@colibri/test-tooling") {
+        for (const name of ["LICENSE", "THIRD_PARTY.txt"]) {
+          await Deno.copyFile(
+            resolve(root, pkg.root, "env/generated", name),
+            resolve(outDir, "esm/env", name),
+          );
+        }
       }
       // dnt uses local dependency tarballs to build declarations. Portable artifacts
       // retain the advertised range and are installed together by the consumer.
@@ -189,12 +207,8 @@ export async function prepareArtifacts(
       const target = resolve(destination, filename);
       await Deno.copyFile(resolve(outDir, filename), target);
       artifacts.set(pkg.name, target);
-      // dnt roots the recorder-only artifact at recorder/, since the Docker
-      // entrypoint is deliberately excluded from this portable package build.
-      const declarationRoot = pkg.name === "@colibri/test-tooling"
-        ? `${pkg.root}/recorder`
-        : pkg.root;
-      await replaceDeclarations(outDir, declarationRoot, declarations);
+      // Recorder and environment entry points share the package root.
+      await replaceDeclarations(outDir, pkg.root, declarations);
       await command("npm", ["pack", "--ignore-scripts", "--quiet"], outDir);
       const declarationTarget = resolve(
         destination,

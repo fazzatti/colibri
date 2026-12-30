@@ -4,11 +4,29 @@ import {
   consumerFiles,
   copyConsumerFixtures,
   installedFixture,
+  ledgerExample,
+  ledgerExamples,
 } from "colibri-tools/consumers/fixtures.ts";
 
 const packages = { "@colibri/core": "@jsr/colibri__core" };
 
 describe("installed consumer fixtures", () => {
+  it("checks every standalone and Colibri ledger example as an installed consumer", async () => {
+    const examples: string[] = [];
+    for await (
+      const entry of Deno.readDir(
+        new URL("../testkit/examples/", import.meta.url),
+      )
+    ) {
+      if (entry.isFile && entry.name.endsWith(".ts")) examples.push(entry.name);
+    }
+    assertEquals(examples.sort(), [...ledgerExamples].sort());
+    for (const name of ledgerExamples) {
+      const source = installedFixture(await ledgerExample(name));
+      assertStringIncludes(source, '"@colibri/test-tooling');
+      assertEquals(source.includes('from "stellar-sdk"'), false);
+    }
+  });
   it("rewrites imports, exports, import types and dynamic imports at package boundaries", () => {
     const source = [
       'import { Contract } from "@colibri/core";',

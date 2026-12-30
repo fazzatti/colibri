@@ -1,10 +1,10 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { assertEquals, assertExists } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { Account, Operation, TransactionBuilder, type xdr } from "stellar-sdk";
 import { Server } from "stellar-sdk/rpc";
 import type { TransactionConfig } from "@/common/types/transaction-config/types.ts";
-import { NetworkConfig } from "@/network/index.ts";
 import { createClassicTransactionPipeline } from "@/pipelines/classic-transaction/index.ts";
 import { sendTransaction } from "@/processes/send-transaction/index.ts";
 import { signEnvelope } from "@/processes/sign-envelope/index.ts";
@@ -25,7 +25,7 @@ describe(
   "[Testnet] Classic transaction signer mechanisms",
   disableSanitizeConfig,
   () => {
-    const networkConfig = NetworkConfig.TestNet();
+    const networkConfig = clientTestnet;
     const rpc = new Server(networkConfig.rpcUrl, {
       allowHttp: networkConfig.allowHttp,
     });

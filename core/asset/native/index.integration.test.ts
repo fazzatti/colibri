@@ -14,7 +14,7 @@ import {
   Transaction,
   TransactionBuilder,
 } from "stellar-sdk";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { createFeeBumpPlugin } from "@colibri/plugin-fee-bump";
 import { createChannelAccountsPlugin } from "@colibri/plugin-channel-accounts";
 import {
@@ -57,7 +57,7 @@ describe(
   "StellarAsset and native claim predicates on Quickstart",
   disableSanitizeConfig,
   () => {
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: `colibri-stellar-asset-${crypto.randomUUID()}`,
       containerImageVersion: "testing",
       logLevel: "silent",

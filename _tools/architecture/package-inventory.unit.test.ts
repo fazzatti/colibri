@@ -6,7 +6,14 @@ import {
 } from "colibri-tools/package-inventory.ts";
 import { PACKAGE_ARCHITECTURES } from "colibri-tools/architecture/shared.ts";
 
+import { checkClientSuites } from "colibri-tools/testkit/inventory.ts";
+
 describe("published package inventory", () => {
+  it(
+    "pairs every applicable integration suite with StellarTestLedger",
+    checkClientSuites,
+  );
+
   it("covers the workspace and every declared subpath, including RPC Streamer", async () => {
     const packages = await readPackageInventory(Deno.cwd());
     assertEquals(

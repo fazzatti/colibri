@@ -1,6 +1,6 @@
 {
   "name": "@colibri/webauth",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "exports": {
     ".": "./mod.ts",
     "./sep10": "./src/sep10/index.ts",
@@ -20,6 +20,6 @@
   },
   "imports": {
     "@/": "./src/",
-    "@colibri/core": "jsr:@colibri/core@^3.0.0"
+    "@colibri/core": "jsr:@colibri/core@^3.0.2"
   }
 }

@@ -1,3 +1,4 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import {
   assert,
   assertEquals,
@@ -8,7 +9,6 @@ import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { Asset, nativeToScVal, Operation, xdr } from "stellar-sdk";
 import { Api, Server } from "stellar-sdk/rpc";
-import { NetworkConfig } from "@/network/index.ts";
 import { createInvokeContractPipeline } from "@/pipelines/invoke-contract/index.ts";
 import { initializeWithFriendbot } from "@/tools/friendbot/initialize-with-friendbot.ts";
 import type { TransactionConfig } from "@/common/types/transaction-config/types.ts";
@@ -54,7 +54,7 @@ describe(
   "[Testnet] InvokeContract Pipeline",
   disableSanitizeConfig,
   () => {
-    const networkConfig = NetworkConfig.TestNet();
+    const networkConfig = clientTestnet;
     const xlmContractId = Asset.native().contractId(
       networkConfig.networkPassphrase,
     );
@@ -154,7 +154,9 @@ describe(
       });
 
       it("confirms resource padding in the submitted native envelope", async () => {
-        const rpc = new Server(networkConfig.rpcUrl!);
+        const rpc = new Server(networkConfig.rpcUrl!, {
+          allowHttp: networkConfig.allowHttp,
+        });
         const simulate = rpc.simulateTransaction.bind(rpc);
         let simulatedData: xdr.SorobanTransactionData | undefined;
         rpc.simulateTransaction = async (...args) => {

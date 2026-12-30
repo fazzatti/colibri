@@ -191,6 +191,18 @@ jobs:
             --coverage=coverage/${{ matrix.package }} --coverage-raw-data-only \
             ${{ matrix.path }} 2>&1 | tee "${{ runner.temp }}/package-tests.log"
 
+      - name: Verify local and public network selection
+        if: ${{ !cancelled() && matrix.package == 'test-tooling' }}
+        run: >-
+          deno task test:env:tooling
+          --coverage=coverage/test-tooling --coverage-raw-data-only
+
+      - name: Exercise client suites against the in-memory Stellar RPC
+        if: ${{ !cancelled() && matrix.package == 'test-tooling' }}
+        run: >-
+          deno task test:env
+          --coverage=coverage/test-tooling --coverage-raw-data-only
+
       - name: Upload ${{ matrix.package }} Quickstart diagnostics
         if: always() && (matrix.package == 'webauth' || matrix.package == 'core' || matrix.package == 'react')
         uses: actions/upload-artifact@v4
@@ -272,6 +284,12 @@ jobs:
             --coverage=coverage/build-verification-${{ matrix.shard }} \
             --coverage-raw-data-only ${{ matrix.test_paths }}
 
+      - name: Run the contract rebuild tests against in-memory RPC
+        if: ${{ !cancelled() && matrix.shard == 'quickstart' }}
+        run: >-
+          deno task test:env:builds
+          --coverage=coverage/build-verification-quickstart --coverage-raw-data-only
+
       - name: Upload build-verification ${{ matrix.shard }} test evidence
         if: always() && inputs.record_evidence
         uses: actions/upload-artifact@v4
@@ -348,6 +366,8 @@ jobs:
             test -n "$(find "$profile_dir" -maxdepth 1 -type f -name '*.json' -print -quit)"
           done
 
+      # Testkit tests import the archive fixtures and bundled Wasm. React loads
+      # Core assets dynamically, so a filtered test run needs that entrypoint too.
       - name: Prime instrumented source cache
         run: >-
           deno test -A
@@ -355,9 +375,17 @@ jobs:
           --coverage=coverage-prime --coverage-raw-data-only
           core build-verification contract-bindings identicon webauth rpc-streamer react
           plugins/fee-bump plugins/channel-accounts plugins/sep29 test-tooling
+          _tools/testkit core/assets.ts
 
       - name: Generate aggregate coverage report
-        run: deno coverage --lcov --output=coverage.lcov coverage/coverage-*
+        run: |
+          set -o pipefail
+          deno coverage --lcov --output=coverage.lcov coverage/coverage-* 2>&1 | tee "$RUNNER_TEMP/coverage.log"
+          # Deno can exit successfully after dropping a source from LCOV.
+          if grep -F "$GITHUB_WORKSPACE/" "$RUNNER_TEMP/coverage.log" | grep -F 'Skipping.'; then
+            echo "::error::Deno skipped workspace sources. Check the instrumented source cache."
+            exit 1
+          fi
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3

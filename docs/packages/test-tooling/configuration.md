@@ -18,7 +18,7 @@ URL after startup, and stops and removes its container in `finally`.
 
 ## Docker Configuration
 
-[`StellarTestLedger`](../test-tooling.md) resolves Docker in this order:
+[`Quickstart`](../test-tooling.md) resolves Docker in this order:
 
 1. Explicit `dockerOptions`
 2. Explicit `dockerSocketPath`
@@ -32,9 +32,9 @@ socket is elsewhere; the path must point to a running Docker daemon.
 <!-- deno-check -->
 
 ```typescript
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { Quickstart } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   dockerSocketPath: "/var/run/docker.sock",
 });
 
@@ -55,9 +55,9 @@ Save this script as `ledger-docker-options.ts` and run
 <!-- deno-check -->
 
 ```typescript
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { Quickstart } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   dockerOptions: {
     socketPath: "/var/run/docker.sock",
   },
@@ -101,7 +101,7 @@ lifecycle messages and forwarded container output as well as the ready RPC URL.
 <!-- deno-check -->
 
 ```typescript
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { Quickstart } from "@colibri/test-tooling";
 
 const logger = {
   trace: (...msg: unknown[]) => console.debug("[ledger:trace]", ...msg),
@@ -111,7 +111,7 @@ const logger = {
   error: (...msg: unknown[]) => console.error("[ledger:error]", ...msg),
 };
 
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   logger,
   emitContainerLogs: true,
 });

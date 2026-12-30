@@ -1,6 +1,6 @@
 import { assert, assertEquals, assertExists } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { SEP41TokenContract } from "@/asset/sep41-token/index.ts";
 import type { TransactionConfig } from "@/common/types/transaction-config/types.ts";
 import { Contract } from "@/contract/index.ts";
@@ -28,7 +28,7 @@ const { afterAll, beforeAll, describe, it, observer: suiteObserver } =
   recordColibriTests(import.meta.url);
 
 describe("SEP41TokenContract integration", disableSanitizeConfig, () => {
-  const ledger = new StellarTestLedger({
+  const ledger = clientLedger({
     containerName: `colibri-sep41-token-${crypto.randomUUID()}`,
     containerImageVersion: "testing",
     logLevel: "silent",

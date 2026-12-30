@@ -27,6 +27,28 @@ deno task check:coverage
 deno task check:crap
 ```
 
+When [CI](../../.github/workflows/deno.yml) combines profiles from different
+runners, Deno needs the compiled source for every measured file. The coverage
+job loads the package tests, the [ledger tests](../../_tools/testkit/) and
+[Core assets](../../core/assets.ts) with a filter that runs no test cases. Only
+profiles from the real test runs contribute to the report.
+
+If Deno skips a workspace file, CI stops before uploading the report. Check the
+path in the log. If the file loads through a dynamic import, include its
+entrypoint or a test that imports it directly in the cache step.
+
+## Test on both the original network and the local ledger
+
+Every applicable Quickstart, Testnet or Mainnet test runs again on the
+[embedded Stellar Test Ledger](../../docs/packages/test-tooling/environment.md).
+This includes RPC calls and stream consumers. Use the
+[shared fixtures and inventory](../../_tools/testkit/README.md#add-a-client-test)
+to change only the backend. Run `deno task test:env` for loopback-only clients
+and `deno task test:env:builds` for the Docker-backed build verifier.
+`deno task test:architecture` checks the inventory for missing assignments. The
+[RPC suite](../../test-tooling/quickstart/rpc.integration.test.ts) shows the
+same assertions running against Docker Quickstart and Wasm.
+
 ## Quickstart diagnostics
 
 Run the WebAuth lifecycle or Core SDEX suite with

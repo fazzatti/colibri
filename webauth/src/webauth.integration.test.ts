@@ -9,7 +9,7 @@ import {
   NetworkConfig,
   type TransactionConfig,
 } from "@colibri/core";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { Keypair, rpc, type xdr } from "stellar-sdk";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { loadWasmFile } from "colibri-internal/util/load-wasm-file.ts";
@@ -103,12 +103,12 @@ describe(
   () => {
     const diagnostics =
       Deno.env.get("COLIBRI_TEST_QUICKSTART_DIAGNOSTICS") === "1";
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: "colibri-webauth-integration",
       containerImageVersion: "nightly-next",
       logLevel: diagnostics ? "debug" : "silent",
       emitContainerLogs: diagnostics,
-    });
+    }, 500);
     const admin = NativeAccount.fromMasterSigner(
       LocalSigner.generateRandom(),
     );
@@ -126,7 +126,7 @@ describe(
 
     beforeAll(async () => {
       const container = await ledger.start();
-      if (diagnostics) {
+      if (diagnostics && container) {
         const info = await container.inspect();
         // The nightly tag is mutable; record the image actually used by this run.
         console.info("WebAuth Quickstart image", {

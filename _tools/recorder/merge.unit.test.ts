@@ -1,5 +1,6 @@
 import { assert, assertEquals, assertStringIncludes } from "@std/assert";
 import { describe, it } from "@std/testing/bdd";
+import { stub } from "@std/testing/mock";
 import { join } from "node:path";
 import { mergeReports } from "./merge.ts";
 import type { RecorderReport } from "@colibri/test-tooling/recorder/report";
@@ -9,7 +10,7 @@ describe("repository test evidence aggregation", () => {
     const root = await Deno.makeTempDir();
     try {
       const input = join(root, "shards");
-      async function shard(name: string, runId: string, exitCode = 0) {
+      const shard = async (name: string, runId: string, exitCode = 0) => {
         const path = join(input, `test-evidence-${name}`, runId);
         await Deno.mkdir(path, { recursive: true });
         const report: RecorderReport = {
@@ -42,7 +43,7 @@ describe("repository test evidence aggregation", () => {
           join(path, "report.json"),
           JSON.stringify(report),
         );
-      }
+      };
       const empty = await mergeReports(
         join(root, "empty"),
         join(root, "missing"),
@@ -52,6 +53,12 @@ describe("repository test evidence aggregation", () => {
       assert(empty.diagnostics.includes("Missing test shard: core"));
       await shard("core", "one");
       await shard("react", "two", 1);
+      // Reproduce a filesystem that enumerates React before Core.
+      const readDir = Deno.readDir;
+      using _reverse = stub(Deno, "readDir", async function* (directory) {
+        const entries = await Array.fromAsync(readDir(directory));
+        yield* entries.toSorted((a, b) => b.name.localeCompare(a.name));
+      });
       const output = join(root, "combined");
       const report = await mergeReports(input, output, ["core", "react"]);
       assertEquals(report.records.length, 4);
@@ -62,6 +69,24 @@ describe("repository test evidence aggregation", () => {
       assertStringIncludes(
         await Deno.readTextFile(join(output, "report.html")),
         "Colibri test evidence",
+      );
+      await shard("core", "zero");
+      const nested = await mergeReports(input, output, ["core", "react"]);
+      assertEquals(nested.records.map((record) => record.id), [
+        "one:test",
+        "one:call",
+        "zero:test",
+        "zero:call",
+        "two:test",
+        "two:call",
+      ]);
+      assertEquals(
+        JSON.parse(await Deno.readTextFile(join(output, "sources.json"))),
+        [
+          { shard: "core", runId: "one", exitCode: 0 },
+          { shard: "core", runId: "zero", exitCode: 0 },
+          { shard: "react", runId: "two", exitCode: 1 },
+        ],
       );
       const missing = await mergeReports(input, output, ["core", "webauth"]);
       assert(!missing.complete);

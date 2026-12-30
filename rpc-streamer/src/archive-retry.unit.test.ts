@@ -1,3 +1,4 @@
+import { startClientNetwork } from "colibri-internal/tests/testkit/network.ts";
 import { assert, assertEquals, assertStrictEquals } from "@std/assert";
 import { spy } from "@std/testing/mock";
 import { rpc } from "stellar-sdk";
@@ -137,5 +138,35 @@ describe("repository archive read retry policy", () => {
     } finally {
       await http.shutdown();
     }
+  });
+
+  it("retries real retained ledger and event reads on the test ledger after HTTP 503", async () => {
+    await using local = await startClientNetwork("mainnet");
+    const { ledger, networkConfig } = local;
+    const tip = ledger.rpc("getLatestLedger");
+    const delays: number[] = [];
+    const server = withArchiveReadRetries(
+      new rpc.Server(networkConfig.rpcUrl, {
+        allowHttp: networkConfig.allowHttp,
+      }),
+      (ms) => {
+        delays.push(ms);
+        return Promise.resolve();
+      },
+    );
+    ledger.failNext();
+    const result = await server.getLedgers({
+      startLedger: tip.sequence,
+      pagination: { limit: 1 },
+    });
+    assertEquals(result.ledgers.map((row) => row.hash), [tip.id]);
+    ledger.failNext(true);
+    const events = await server.getEvents({
+      startLedger: tip.sequence,
+      filters: [],
+    });
+    assert(events.events.length > 0);
+    assert(events.events.every((row) => row.ledger === tip.sequence));
+    assertEquals(delays, [1000, 1000]);
   });
 });

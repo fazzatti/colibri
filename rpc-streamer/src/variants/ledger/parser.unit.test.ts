@@ -1,3 +1,4 @@
+import { startClientNetwork } from "colibri-internal/tests/testkit/network.ts";
 import { assert, assertEquals, assertRejects } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { NetworkConfig } from "@colibri/core";
@@ -93,5 +94,36 @@ describe("Ledger network context over native RPC transport", () => {
     } finally {
       await server.shutdown();
     }
+  });
+
+  it("retries discovery against the test ledger and scopes the cached passphrase to each SDK server", async () => {
+    await using local = await startClientNetwork("mainnet");
+    const { ledger, networkConfig } = local;
+    const server = () => new Server(networkConfig.rpcUrl, { allowHttp: true });
+    const native = server();
+    const startLedger = ledger.rpc("getLatestLedger").sequence;
+    const [row] = (await native.getLedgers({ startLedger })).ledgers;
+    const parse = createLedgerParser();
+    ledger.failNext();
+    const configured = await createLedgerParser(networkConfig)(native, row);
+    assert(configured.transactions[0].hasEnvelope);
+    const unavailable = await assertRejects(
+      () => parse(native, row),
+      RPCStreamerError,
+    );
+    assertEquals(unavailable.code, Code.NETWORK_DISCOVERY_FAILED);
+    assertEquals(
+      (await parse(native, row)).transactions[0].hash,
+      configured.transactions[0].hash,
+    );
+    ledger.failNext();
+    assert((await parse(native, row)).transactions[0].hasEnvelope);
+    const fresh = server();
+    const uncached = await assertRejects(
+      () => parse(fresh, row),
+      RPCStreamerError,
+    );
+    assertEquals(uncached.code, Code.NETWORK_DISCOVERY_FAILED);
+    assert((await parse(fresh, row)).transactions[0].hasEnvelope);
   });
 });

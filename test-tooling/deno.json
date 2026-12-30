@@ -1,14 +1,18 @@
 {
   "name": "@colibri/test-tooling",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "license": "MIT",
   "imports": {
     "@/": "./",
+    "@colibri/core": "jsr:@colibri/core@^3.0.2",
     "dockerode": "npm:dockerode@3.3.3",
     "@std/testing/bdd": "jsr:@std/testing@^1.0.0/bdd"
   },
   "exports": {
     ".": "./mod.ts",
+    "./quickstart": "./quickstart/exports.ts",
+    "./env": "./env/index.ts",
+    "./env/server": "./env/server/index.ts",
     "./recorder": "./recorder/index.ts",
     "./recorder/deno": "./recorder/deno/index.ts",
     "./recorder/report": "./recorder/report/index.ts",
@@ -24,6 +28,8 @@
   "publish": {
     "include": [
       "./**/*.ts",
+      "./env/generated/LICENSE",
+      "./env/generated/THIRD_PARTY.txt",
       "./README.md",
       "./LICENSE",
       "./deno.json"

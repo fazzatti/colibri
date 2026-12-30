@@ -12,7 +12,7 @@ import {
   type TransactionConfig,
 } from "@colibri/core";
 import { xdr } from "stellar-sdk";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { EXECUTABLE_REF_MANAGER_SPEC } from "colibri-internal/tests/specs/executable-ref-manager.ts";
 import type { VerificationNetwork } from "@/core/index.ts";
 import { DefaultVerificationTargetResolver } from "@/providers/target/default.ts";
@@ -34,13 +34,12 @@ const EXTERNAL_REF_TAG = "stable";
 
 type LocalNetwork = {
   readonly rpcUrl: string;
-  readonly horizonUrl: string;
   readonly friendbotUrl: string;
   readonly networkPassphrase: string;
   readonly allowHttp: true;
 };
 
-const ledger = new StellarTestLedger({
+const ledger = clientLedger({
   containerName: `colibri-build-verification-${crypto.randomUUID()}`,
   containerImageVersion: "latest",
   logLevel: "silent",

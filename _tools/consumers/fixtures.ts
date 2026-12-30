@@ -3,6 +3,30 @@ import { resolve } from "node:path";
 import { rewriteImports } from "./declarations/imports.ts";
 export const fixtureRoot = resolve(import.meta.dirname!, "v1");
 
+// These examples target the candidate Test Tooling API. Keep published
+// consumer probes on their released API until this major ships.
+export const portableLedgerExamples = [
+  "time.ts",
+  "standalone.ts",
+  "settings.ts",
+  "rpc.ts",
+] as const;
+export const ledgerExamples = [
+  ...portableLedgerExamples,
+  "payment.ts",
+  "snapshot.ts",
+  "fork.ts",
+  "archive.ts",
+] as const;
+
+export function ledgerExample(
+  name: typeof ledgerExamples[number],
+): Promise<string> {
+  return Deno.readTextFile(
+    new URL("../testkit/examples/" + name, import.meta.url),
+  );
+}
+
 export const consumerFiles = [
   "smoke.ts",
   "extensions.ts",

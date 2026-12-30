@@ -1,3 +1,4 @@
+import { clientTestnet } from "colibri-internal/tests/testkit/testnet.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { assertEquals } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
@@ -7,7 +8,6 @@ import {
   initializeWithFriendbot,
   LocalSigner,
   NativeAccount,
-  NetworkConfig,
   type TransactionConfig,
 } from "@colibri/core";
 import { ContractBuildVerifier } from "@/verifier/index.ts";
@@ -22,7 +22,7 @@ const FIXTURE_ROOT = new URL(
 );
 const V1_HASH =
   "5fdf963895895d6f9420b737172087489681eb45725a6bea32b5802a0f17907e";
-const networkConfig = NetworkConfig.TestNet();
+const networkConfig = clientTestnet;
 const account = NativeAccount.fromMasterSigner(LocalSigner.generateRandom());
 const transactionConfig: TransactionConfig = {
   fee: "1000000",
@@ -49,7 +49,7 @@ beforeAll(async () => {
   await initializeWithFriendbot(
     networkConfig.friendbotUrl,
     account.address(),
-    { rpcUrl: networkConfig.rpcUrl, allowHttp: false },
+    { rpcUrl: networkConfig.rpcUrl, allowHttp: networkConfig.allowHttp },
   );
 
   const contract = suiteObserver.attach(
@@ -88,6 +88,7 @@ describe(
         network: {
           rpcUrl: networkConfig.rpcUrl,
           networkPassphrase: networkConfig.networkPassphrase,
+          allowHttp: networkConfig.allowHttp,
         },
         allowBuildNetwork: true,
         limits: { timeoutMs: 5 * 60 * 1000 },

@@ -72,11 +72,13 @@ export function packageEntrypoints(
 }
 
 if (import.meta.main) {
-  const mode = Deno.args[0];
+  // A standalone workspace path lets callers validate a staged package tree.
+  // Normal check and doc tasks always use this repository.
+  const [mode, directory = resolve(import.meta.dirname!, "..")] = Deno.args;
   if (mode !== "check" && mode !== "doc") {
     throw new Error("Expected check or doc");
   }
-  const root = resolve(import.meta.dirname!, "..");
+  const root = resolve(directory);
   const entrypoints = packageEntrypoints(await readPackageInventory(root));
   console.log(
     `Checking ${entrypoints.length} declared package entrypoints (${mode}).`,

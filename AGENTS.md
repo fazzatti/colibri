@@ -36,8 +36,8 @@ Soroban packages:
   swapping a pooled channel into classic and invoke-contract runs.
 - `plugins/sep29/`: opt-in, RPC-first memo requirement checking, standalone or
   at the send-transaction step. No memo mutation or default installation.
-- `test-tooling/`: Quickstart helpers and observational test execution recording
-  with optional JSON/HTML evidence and profiling artifacts.
+- `test-tooling/`: Stellar Test Ledger, Docker Quickstart and test execution
+  recording with optional JSON/HTML evidence and profiling artifacts.
 - `_internal/`: internal-only fixtures, env helpers, compiled WASM files, Rust
   contracts, and test-only support code. This directory is not a published
   package.
@@ -433,6 +433,34 @@ GitBook maintenance requirements:
   package versions. Report source/design discrepancies for an explicit decision.
 
 ## Testing Conventions
+
+### Test every Stellar client against both backends
+
+Keep every applicable Quickstart, Testnet and Mainnet scenario, including raw
+RPC and SDK transport behavior, on its original backend. Also run the **same
+test body and assertions** against `StellarTestLedger` from
+`@colibri/test-tooling`. Use the [shared fixtures](_tools/testkit/README.md) for
+setup, add the integration file to
+[_tools/testkit/clients.json](_tools/testkit/clients.json) and keep backend
+selection inside `_internal/tests/testkit`. Never skip, weaken or branch
+assertions for the in-memory run. Report a mismatch and add a focused regression
+when extending the bindings.
+
+Split Docker management, Horizon and other external-only behavior into separate
+files when a suite mixes those cases with portable client behavior. Only
+[the inventory](_tools/testkit/inventory.ts) can mark a file independent, with
+an explicit reason. A recorded historical ledger can check decoding. Include a
+live local case for each query shape the ledger can produce. Document which
+tests depend on recordings.
+
+`deno task test` and `deno task test:integration` run both backends. CI runs the
+same files in separate jobs. Run `deno task test:architecture`,
+`deno task test:env:tooling`, `deno task test:env` and
+`deno task test:env:builds` when changing the fixture or coverage inventory. Run
+the original suites as well. Keep the line, branch, function and CRAP gates
+unchanged.
+
+### File names and runners
 
 The repo has clear naming and placement patterns for tests.
 

@@ -29,18 +29,18 @@ import {
 } from "@/quickstart/runtime.ts";
 import {
   DEFAULT_ENABLED_SERVICES,
-  type IStellarTestLedger,
+  type IQuickstart,
   type NetworkDetails,
   NetworkEnv,
   type PersistentStorage,
   QuickstartImageTags,
   type QuickstartImageVersion,
+  type QuickstartOptions,
   type QuickstartService,
   QuickstartServices,
   type QuickstartStorage,
   QuickstartStorageModes,
   ResourceLimits,
-  type TestLedgerOptions,
 } from "@/quickstart/types.ts";
 import {
   createLogger,
@@ -63,15 +63,15 @@ const DEFAULTS = Object.freeze({
 });
 
 /**
- * Docker client type used by `StellarTestLedger` internals.
+ * Docker client type used by `Quickstart` internals.
  */
-export type StellarTestLedgerDockerClient = DockerClient;
+export type QuickstartDockerClient = DockerClient;
 
 /**
- * Container inspection shape validated by `StellarTestLedger` when reusing
+ * Container inspection shape validated by `Quickstart` when reusing
  * named containers.
  */
-export type StellarTestLedgerContainerInspectInfo = ContainerInspectInfo;
+export type QuickstartContainerInspectInfo = ContainerInspectInfo;
 
 const NETWORK_FLAGS = Object.freeze(
   {
@@ -147,7 +147,7 @@ const normalizeStringOption = (
     throw new INVALID_CONFIGURATION({
       option,
       value: rawValue,
-      message: `StellarTestLedger#constructor() ${option} must be a string.`,
+      message: `Quickstart#constructor() ${option} must be a string.`,
       details,
     });
   }
@@ -167,7 +167,7 @@ const normalizeImageVersion = (options?: Record<string, unknown>): string => {
       option: "customContainerImageVersion",
       value: legacyImageVersion,
       message:
-        "StellarTestLedger#constructor() customContainerImageVersion is no longer supported.",
+        "Quickstart#constructor() customContainerImageVersion is no longer supported.",
       details:
         "Pass any quickstart tag string directly through containerImageVersion instead of using a second image-version option.",
     });
@@ -183,7 +183,7 @@ const normalizeImageVersion = (options?: Record<string, unknown>): string => {
       option: "containerImageVersion",
       value: rawImageVersion,
       message:
-        "StellarTestLedger#constructor() containerImageVersion must be a string.",
+        "Quickstart#constructor() containerImageVersion must be a string.",
       details:
         "Provide a Docker image tag string such as QuickstartImageTags.LATEST or a pinned build tag.",
     });
@@ -195,7 +195,7 @@ const normalizeImageVersion = (options?: Record<string, unknown>): string => {
       option: "containerImageVersion",
       value: rawImageVersion,
       message:
-        "StellarTestLedger#constructor() containerImageVersion must not be empty.",
+        "Quickstart#constructor() containerImageVersion must not be empty.",
       details:
         "Provide a non-empty Docker image tag when selecting a quickstart image variant.",
     });
@@ -215,7 +215,7 @@ const normalizeNetwork = (value: unknown): NetworkEnv => {
       option: "network",
       value: network,
       supportedValues: Object.values(NetworkEnv),
-      message: `StellarTestLedger#constructor() network ${
+      message: `Quickstart#constructor() network ${
         String(network)
       } not supported.`,
       details:
@@ -236,7 +236,7 @@ const normalizeLimits = (
         option: "limits",
         value,
         message:
-          `StellarTestLedger#constructor() limits are only supported for ${NetworkEnv.LOCAL}.`,
+          `Quickstart#constructor() limits are only supported for ${NetworkEnv.LOCAL}.`,
         details:
           "Quickstart resource limit profiles only apply to the local standalone network mode.",
       });
@@ -254,7 +254,7 @@ const normalizeLimits = (
       option: "limits",
       value: limits,
       supportedValues: Object.values(ResourceLimits),
-      message: `StellarTestLedger#constructor() limits ${
+      message: `Quickstart#constructor() limits ${
         String(limits)
       } not supported.`,
       details:
@@ -275,8 +275,7 @@ const normalizeEnabledServices = (
     throw new INVALID_CONFIGURATION({
       option: "enabledServices",
       value: rawServices,
-      message:
-        "StellarTestLedger#constructor() enabledServices must be an array.",
+      message: "Quickstart#constructor() enabledServices must be an array.",
       details:
         "Provide a list of Quickstart service names such as QuickstartServices.RPC or QuickstartServices.LAB.",
     });
@@ -292,7 +291,7 @@ const normalizeEnabledServices = (
         value: rawService,
         supportedValues: Object.values(QuickstartServices),
         message:
-          "StellarTestLedger#constructor() enabledServices entries must be strings.",
+          "Quickstart#constructor() enabledServices entries must be strings.",
         details:
           "Use Quickstart service names such as QuickstartServices.RPC when selecting services.",
       });
@@ -304,7 +303,7 @@ const normalizeEnabledServices = (
         option: "enabledServices",
         value: rawService,
         supportedValues: Object.values(QuickstartServices),
-        message: `StellarTestLedger#constructor() service ${
+        message: `Quickstart#constructor() service ${
           String(rawService)
         } not supported.`,
         details:
@@ -323,8 +322,7 @@ const normalizeEnabledServices = (
       option: "enabledServices",
       value: rawServices,
       supportedValues: Object.values(QuickstartServices),
-      message:
-        "StellarTestLedger#constructor() enabledServices must not be empty.",
+      message: "Quickstart#constructor() enabledServices must not be empty.",
       details:
         "Enable at least one Quickstart service when creating a test ledger.",
     });
@@ -338,7 +336,7 @@ const normalizeEnabledServices = (
       value: enabledServices,
       supportedValues: Object.values(QuickstartServices),
       message:
-        "StellarTestLedger#constructor() enabledServices must include at least one HTTP-exposed service.",
+        "Quickstart#constructor() enabledServices must include at least one HTTP-exposed service.",
       details:
         "This harness builds service details from Quickstart's HTTP surface, so a core-only configuration is not currently supported.",
     });
@@ -352,7 +350,7 @@ const normalizeEnabledServices = (
       option: "enabledServices",
       value: enabledServices,
       message:
-        "StellarTestLedger#constructor() galexie is only supported on the local network.",
+        "Quickstart#constructor() galexie is only supported on the local network.",
       details:
         "Quickstart only exposes ledger meta exports for local mode, so galexie cannot be enabled on testnet or futurenet.",
     });
@@ -365,8 +363,7 @@ const normalizeEnabledServices = (
     throw new INVALID_CONFIGURATION({
       option: "enabledServices",
       value: enabledServices,
-      message:
-        "StellarTestLedger#constructor() galexie requires rpc to be enabled.",
+      message: "Quickstart#constructor() galexie requires rpc to be enabled.",
       details:
         "Enable QuickstartServices.RPC alongside QuickstartServices.GALEXIE to expose local ledger meta in a usable setup.",
     });
@@ -386,7 +383,7 @@ const normalizeStorage = (value: unknown): QuickstartStorage => {
     throw new INVALID_CONFIGURATION({
       option: "storage",
       value,
-      message: "StellarTestLedger#constructor() storage must be an object.",
+      message: "Quickstart#constructor() storage must be an object.",
       details:
         "Provide a storage configuration object when switching between ephemeral and persistent Quickstart modes.",
     });
@@ -401,7 +398,7 @@ const normalizeStorage = (value: unknown): QuickstartStorage => {
       option: "storage.mode",
       value: mode,
       supportedValues: Object.values(QuickstartStorageModes),
-      message: `StellarTestLedger#constructor() storage mode ${
+      message: `Quickstart#constructor() storage mode ${
         String(mode)
       } not supported.`,
       details:
@@ -415,7 +412,7 @@ const normalizeStorage = (value: unknown): QuickstartStorage => {
         option: "storage.hostPath",
         value: value.hostPath,
         message:
-          "StellarTestLedger#constructor() storage.hostPath is only valid in persistent mode.",
+          "Quickstart#constructor() storage.hostPath is only valid in persistent mode.",
         details:
           "Remove storage.hostPath or switch storage.mode to QuickstartStorageModes.PERSISTENT.",
       });
@@ -431,7 +428,7 @@ const normalizeStorage = (value: unknown): QuickstartStorage => {
       option: "storage.hostPath",
       value: value.hostPath,
       message:
-        "StellarTestLedger#constructor() storage.hostPath must be a string in persistent mode.",
+        "Quickstart#constructor() storage.hostPath must be a string in persistent mode.",
       details:
         "Provide an absolute host directory path to mount into /opt/stellar when using persistent mode.",
     });
@@ -443,7 +440,7 @@ const normalizeStorage = (value: unknown): QuickstartStorage => {
       option: "storage.hostPath",
       value: value.hostPath,
       message:
-        "StellarTestLedger#constructor() storage.hostPath must not be empty in persistent mode.",
+        "Quickstart#constructor() storage.hostPath must not be empty in persistent mode.",
       details:
         "Provide a non-empty absolute host directory path when mounting persistent Quickstart state.",
     });
@@ -454,7 +451,7 @@ const normalizeStorage = (value: unknown): QuickstartStorage => {
       option: "storage.hostPath",
       value: value.hostPath,
       message:
-        "StellarTestLedger#constructor() storage.hostPath must be an absolute path.",
+        "Quickstart#constructor() storage.hostPath must be an absolute path.",
       details:
         "Quickstart persistent mode requires an absolute host directory mounted at /opt/stellar.",
     });
@@ -617,10 +614,10 @@ const commandsMatch = (
  * import {
  *   QuickstartImageTags,
  *   QuickstartServices,
- *   StellarTestLedger,
+ *   Quickstart,
  * } from "jsr:@colibri/test-tooling";
  *
- * const ledger = new StellarTestLedger({
+ * const ledger = new Quickstart({
  *   containerImageVersion: QuickstartImageTags.TESTING,
  *   enabledServices: [
  *     QuickstartServices.CORE,
@@ -640,11 +637,11 @@ const commandsMatch = (
  * await ledger.destroy();
  * ```
  */
-export class StellarTestLedger<
+export class Quickstart<
   const Network extends NetworkEnv = NetworkEnv.LOCAL,
   const Services extends readonly QuickstartService[] =
     typeof DEFAULT_ENABLED_SERVICES,
-> implements IStellarTestLedger<Network, Services> {
+> implements IQuickstart<Network, Services> {
   /** The Docker container name managed by this ledger instance. */
   public readonly containerName: string;
 
@@ -673,7 +670,7 @@ export class StellarTestLedger<
   private readonly dockerConnection: DockerConnectionConfig;
   private readonly quickstartCommand: string[];
   private readonly readinessChecks: ReadinessChecks;
-  private dockerClientCache: StellarTestLedgerDockerClient | undefined;
+  private dockerClientCache: QuickstartDockerClient | undefined;
 
   /** The currently tracked Docker container, if one has been started or attached. */
   public container: Container | undefined;
@@ -697,16 +694,16 @@ export class StellarTestLedger<
    *     creating one.
    *   - `emitContainerLogs`: Forward container logs to the configured logger.
    *   - `logger` / `logLevel`: Logging configuration for lifecycle diagnostics.
-   * @returns A configured `StellarTestLedger` instance.
+   * @returns A configured `Quickstart` instance.
    * @throws {INVALID_CONFIGURATION} If an unsupported network, service,
    *   storage, or image value is provided.
    */
-  constructor(options?: TestLedgerOptions<Network, Services>) {
+  constructor(options?: QuickstartOptions<Network, Services>) {
     if (options !== undefined && !isObject(options)) {
       throw new INVALID_CONFIGURATION({
         option: "options",
         value: options,
-        message: "StellarTestLedger#constructor() options must be an object.",
+        message: "Quickstart#constructor() options must be an object.",
         details:
           "Provide an options object when configuring a test ledger, or omit the argument to use the default quickstart settings.",
       });
@@ -714,7 +711,7 @@ export class StellarTestLedger<
 
     const rawOptions = options as Record<string, unknown> | undefined;
     const typedOptions = options as
-      | TestLedgerOptions<Network, Services>
+      | QuickstartOptions<Network, Services>
       | undefined;
 
     const network = normalizeNetwork(rawOptions?.network) as Network;
@@ -764,7 +761,7 @@ export class StellarTestLedger<
     };
     this.log = createLogger({
       level: this.logLevel,
-      label: "StellarTestLedger",
+      label: "Quickstart",
       logger: typedOptions?.logger,
     });
 
@@ -781,7 +778,7 @@ export class StellarTestLedger<
   /**
    * Creates the Docker client used by this instance.
    */
-  protected getDockerClient(): StellarTestLedgerDockerClient {
+  protected getDockerClient(): QuickstartDockerClient {
     return this.dockerClientCache ??= createDockerClient(this.dockerConnection);
   }
 
@@ -802,7 +799,7 @@ export class StellarTestLedger<
     if (containerInfo.Image !== this.fullContainerImageName) {
       throw new CONTAINER_ERROR({
         message:
-          `StellarTestLedger found container "${this.containerName}" with image "${containerInfo.Image}", expected "${this.fullContainerImageName}".`,
+          `Quickstart found container "${this.containerName}" with image "${containerInfo.Image}", expected "${this.fullContainerImageName}".`,
         details:
           "A container with the requested name already exists, but it was created from a different Docker image.",
         data: {
@@ -818,14 +815,14 @@ export class StellarTestLedger<
    * Ensures a reused named container was started with the expected quickstart flags.
    */
   protected ensureExpectedNamedContainerConfig(
-    inspectInfo: StellarTestLedgerContainerInspectInfo,
+    inspectInfo: QuickstartContainerInspectInfo,
   ): void {
     const actualCommand = inspectInfo.Config.Cmd;
 
     if (!Array.isArray(actualCommand)) {
       throw new CONTAINER_ERROR({
         message:
-          `StellarTestLedger could not validate the quickstart command for "${this.containerName}".`,
+          `Quickstart could not validate the quickstart command for "${this.containerName}".`,
         details:
           "Docker inspection did not expose the container command needed to verify the reused quickstart configuration.",
         data: {
@@ -839,7 +836,7 @@ export class StellarTestLedger<
     if (!commandsMatch(this.quickstartCommand, actualCommand)) {
       throw new CONTAINER_ERROR({
         message:
-          `StellarTestLedger found "${this.containerName}" with a different quickstart configuration.`,
+          `Quickstart found "${this.containerName}" with a different quickstart configuration.`,
         details:
           "A running container matched the requested name and image, but it was started with different quickstart flags than this ledger instance expects.",
         data: {
@@ -942,7 +939,7 @@ export class StellarTestLedger<
     if (!this.container) {
       throw new CONTAINER_ERROR({
         message:
-          "StellarTestLedger#getContainer() Container not started yet by this instance.",
+          "Quickstart#getContainer() Container not started yet by this instance.",
         details:
           "Call start() or attach to an existing ledger before requesting the container instance.",
       });
@@ -1054,7 +1051,7 @@ export class StellarTestLedger<
     if (!containerInfo) {
       throw new CONTAINER_ERROR({
         message:
-          `StellarTestLedger could not find a container named "${this.containerName}".`,
+          `Quickstart could not find a container named "${this.containerName}".`,
         details:
           "A running container was requested via useRunningLedger, but Docker could not find one with the configured name.",
         data: { containerName: this.containerName },
@@ -1064,7 +1061,7 @@ export class StellarTestLedger<
     if (containerInfo.State !== "running") {
       throw new CONTAINER_ERROR({
         message:
-          `StellarTestLedger found "${this.containerName}" but it is not running.`,
+          `Quickstart found "${this.containerName}" but it is not running.`,
         details:
           "A named container exists, but Docker reports that it is not in the running state.",
         data: {

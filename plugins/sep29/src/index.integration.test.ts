@@ -27,7 +27,7 @@ import {
 } from "@colibri/core";
 import type { SendTransactionInput, TransactionConfig } from "@colibri/core";
 import { createFeeBumpPlugin } from "@colibri/plugin-fee-bump";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { checkMemoRequired } from "@/check-memo-required.ts";
 import { createSep29Plugin } from "@/index.ts";
@@ -38,7 +38,7 @@ const { afterAll, beforeAll, describe, it, observer: suiteObserver } =
   recordColibriTests(import.meta.url);
 
 describe("SEP-29 on Quickstart", disableSanitizeConfig, () => {
-  const ledger = new StellarTestLedger({
+  const ledger = clientLedger({
     containerName: `colibri-sep29-${crypto.randomUUID()}`,
     containerImageVersion: "testing",
     logLevel: "silent",

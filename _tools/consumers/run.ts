@@ -1,6 +1,12 @@
 /** Execute installed artifacts with the selected real Node/TypeScript/browser runtime. */
 import { checkNodeRecorder } from "../recorder/node-consumer.ts";
-import { consumerFiles, installedFixture } from "./fixtures.ts";
+import {
+  consumerFiles,
+  installedFixture,
+  ledgerExample,
+  ledgerExamples,
+  portableLedgerExamples,
+} from "./fixtures.ts";
 import { checkGeneratedBindings } from "./generated-bindings.ts";
 import { resolve } from "node:path";
 import { command, playwrightVersion, writeJson } from "./environment.ts";
@@ -42,6 +48,7 @@ export async function runArtifacts(
       `@stellar/stellar-sdk@${manifest.sdk}`,
       `typescript@${typescript}`,
       "@types/node@^22.12.0",
+      "@types/dockerode@3.3.47",
       "esbuild@0.28.2",
       "react-dom@^19.1.1",
       "@types/react@^19.1.13",
@@ -56,6 +63,13 @@ export async function runArtifacts(
       "@colibri/core",
       "@jsr/fifo__convee",
     ], consumer);
+    for (const file of ledgerExamples) {
+      const example = await ledgerExample(file);
+      await Deno.writeTextFile(
+        resolve(consumer, file),
+        installedFixture(example),
+      );
+    }
     for (const file of consumerFiles) {
       const fixture = await Deno.readTextFile(
         resolve(artifacts, "fixtures", file),
@@ -69,6 +83,7 @@ export async function runArtifacts(
       "--no-install",
       "tsc",
       ...consumerFiles,
+      ...ledgerExamples,
       "--outDir",
       "out",
       "--module",
@@ -78,13 +93,15 @@ export async function runArtifacts(
       "--strict",
       "--skipLibCheck",
     ], consumer);
-    for (const file of consumerFiles) {
+    for (const file of [...consumerFiles, ...ledgerExamples]) {
       await command("node", [`out/${file.replace(/\.ts$/, ".js")}`], consumer);
     }
     if (browsers) {
       await Deno.writeTextFile(
         resolve(consumer, "browser-entry.ts"),
-        consumerFiles.map((file) => `import "./${file}";`).join("\n") +
+        [...consumerFiles, ...portableLedgerExamples].map((file) =>
+          `import "./${file}";`
+        ).join("\n") +
           "\n(globalThis as unknown as { colibriPassed: boolean }).colibriPassed = true;\n",
       );
       await command("npx", [
@@ -93,6 +110,7 @@ export async function runArtifacts(
         "browser-entry.ts",
         "--bundle",
         "--platform=browser",
+        "--target=es2022",
         "--format=esm",
         "--outfile=browser.js",
       ], consumer);

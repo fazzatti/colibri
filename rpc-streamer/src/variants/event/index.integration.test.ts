@@ -2,7 +2,7 @@ import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-c
 import {
   mainnetArchiveTestConfig,
   mainnetArchiveTestRpc,
-} from "colibri-internal/tests/mainnet-archive-config.ts";
+} from "colibri-internal/tests/testkit/mainnet.ts";
 import { assertEquals, assertExists } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { type Event, EventFilter, EventType, SACEvents } from "@colibri/core";
@@ -77,6 +77,7 @@ describe(
       it("creates event streamer with RPCStreamer.event()", () => {
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
         });
 
         assertExists(streamer);
@@ -91,6 +92,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           filters: [filter],
         });
 
@@ -100,6 +102,7 @@ describe(
       it("creates event streamer with archive RPC", () => {
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpcUrl: networkConfig.archiveRpcUrl,
         });
 
@@ -109,9 +112,13 @@ describe(
       it("allows setting archive RPC after construction", () => {
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
         });
 
-        streamer.setArchiveRpc(networkConfig.archiveRpcUrl!);
+        streamer.setArchiveRpc(
+          networkConfig.archiveRpcUrl!,
+          networkConfig.allowHttp,
+        );
 
         assertEquals(streamer.archiveRpc !== undefined, true);
       });
@@ -127,6 +134,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           options: { skipLedgerWaitIfBehind: true },
         });
 
@@ -151,6 +159,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           filters: [filter],
           options: { skipLedgerWaitIfBehind: true },
         });
@@ -181,6 +190,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           filters: [filter],
           options: { skipLedgerWaitIfBehind: true },
         });
@@ -212,6 +222,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -235,6 +246,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           filters: [filter],
           options: {
@@ -265,6 +277,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           filters: [filter],
           options: {
@@ -300,6 +313,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           filters: [filter],
           options: {
@@ -331,6 +345,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           filters: [filter],
           options: {
@@ -357,6 +372,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -389,6 +405,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           filters: [filter],
           options: {
@@ -424,6 +441,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,
@@ -453,6 +471,7 @@ describe(
 
         streamer = RPCStreamer.event({
           rpcUrl: networkConfig.rpcUrl,
+          allowHttp: networkConfig.allowHttp,
           archiveRpc: mainnetArchiveTestRpc,
           options: {
             skipLedgerWaitIfBehind: true,

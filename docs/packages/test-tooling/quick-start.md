@@ -1,19 +1,26 @@
-# Start a local ledger
+# Start Docker Quickstart
 
 [Test Tooling overview](../test-tooling.md)
+
+The [Quickstart API](https://jsr.io/@colibri/test-tooling/doc/quickstart)
+controls the Docker harness. If you previously used the Docker class named
+`StellarTestLedger`, see the
+[version 3 migration](../../getting-started/compatibility.md#test-tooling-30-migration).
+For a ledger that runs in the same process as your tests, see
+[Stellar Test Ledger](environment.md).
 
 ## Quick Start
 
 Save this complete script as `ledger.ts`, ensure Docker is running, and execute
 `deno run -A ledger.ts`. Broad permissions are for host-side Docker discovery,
-image/container operations, and HTTP readiness checks—not browser code.
+container operations and HTTP readiness checks.
 
 <!-- deno-check -->
 
 ```typescript
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { Quickstart } from "@colibri/test-tooling";
 
-const ledger = new StellarTestLedger();
+const ledger = new Quickstart();
 
 try {
   await ledger.start();
@@ -26,7 +33,7 @@ try {
 }
 ```
 
-By default, [`StellarTestLedger`](../test-tooling.md) starts a local standalone
+By default, [`Quickstart`](../test-tooling.md) starts a local standalone
 Quickstart container with:
 
 - `containerImageVersion: "latest"`

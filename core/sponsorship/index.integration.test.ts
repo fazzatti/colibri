@@ -9,7 +9,7 @@ import {
   type xdr,
 } from "stellar-sdk";
 import { Server } from "stellar-sdk/rpc";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import {
   buildAccountLedgerKey,
@@ -28,7 +28,7 @@ const { afterAll, beforeAll, describe, it, observer: suiteObserver } =
   recordColibriTests(import.meta.url);
 
 describe("reserve sponsorship on Quickstart", disableSanitizeConfig, () => {
-  const ledger = new StellarTestLedger({
+  const ledger = clientLedger({
     containerName: `colibri-sponsorship-${crypto.randomUUID()}`,
     containerImageVersion: "testing",
     logLevel: "silent",

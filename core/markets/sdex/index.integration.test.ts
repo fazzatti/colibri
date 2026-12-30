@@ -1,7 +1,7 @@
 import { assert, assertEquals, assertRejects } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import { Asset, Operation, TransactionBuilder, type xdr } from "stellar-sdk";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { createChannelAccountsPlugin } from "@colibri/plugin-channel-accounts";
 import { NativeAccount } from "@/account/native/index.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
@@ -24,7 +24,7 @@ describe(
   () => {
     const diagnostics =
       Deno.env.get("COLIBRI_TEST_QUICKSTART_DIAGNOSTICS") === "1";
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: `colibri-sdex-${crypto.randomUUID()}`,
       containerImageVersion: "testing",
       logLevel: diagnostics ? "debug" : "silent",
@@ -77,7 +77,7 @@ describe(
 
     beforeAll(async () => {
       const container = await ledger.start();
-      if (diagnostics) {
+      if (diagnostics && container) {
         const info = await container.inspect();
         // The testing tag is mutable; retain the image used by this run.
         console.info("SDEX Quickstart image", {
@@ -135,7 +135,7 @@ describe(
     });
     afterAll(async () => {
       try {
-        if (diagnostics) {
+        if (diagnostics && "getContainer" in ledger) {
           const info = await ledger.getContainer().inspect();
           console.info("SDEX Quickstart final state", info.State);
         }

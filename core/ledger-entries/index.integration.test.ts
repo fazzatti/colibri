@@ -4,7 +4,7 @@ import { assert, assertEquals, assertRejects } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
 import type { Buffer } from "node:buffer";
 import { Asset, Operation } from "stellar-sdk";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import {
   buildAccountLedgerKey,
   buildConfigSettingLedgerKey,
@@ -27,7 +27,7 @@ const { afterAll, beforeAll, describe, it, observer: suiteObserver } =
   recordColibriTests(import.meta.url);
 
 describe("LedgerEntries integration", disableSanitizeConfig, () => {
-  const testLedger = new StellarTestLedger({
+  const testLedger = clientLedger({
     containerName: `colibri-ledger-entries-${crypto.randomUUID()}`,
     containerImageVersion: "testing",
     logLevel: "silent",

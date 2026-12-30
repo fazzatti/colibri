@@ -1,13 +1,15 @@
 import { assert, assertEquals } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
-import { Asset, Operation } from "stellar-sdk";
+import { Asset, Operation, rpc } from "stellar-sdk";
 import {
   createClassicTransactionPipeline,
+  type Event,
   initializeWithFriendbot,
+  type Ledger,
   LocalSigner,
   NetworkConfig,
 } from "@colibri/core";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { RPCStreamer } from "@/streamer.ts";
 import type { StreamedTransaction } from "@/variants/transaction/types.ts";
@@ -20,7 +22,7 @@ describe(
   "[Quickstart] confirmed transaction and operation streams",
   disableSanitizeConfig,
   () => {
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: "colibri-transaction-operation-streams",
       containerImageVersion: "testing",
       logLevel: "silent",
@@ -120,6 +122,62 @@ describe(
         1,
         2,
       ]);
+    });
+
+    it("replays locally submitted transfers from the retained ledger and event archive", async () => {
+      const archiveRpc = new rpc.Server(networkConfig.rpcUrl!, {
+        allowHttp: true,
+      });
+      const range = {
+        startLedger: transactions[0].ledger,
+        stopLedger: transactions[1].ledger,
+      };
+      const options = {
+        skipLedgerWaitIfBehind: true,
+        pagingIntervalMs: 0,
+        waitLedgerIntervalMs: 0,
+      };
+      const source = {
+        rpcUrl: networkConfig.rpcUrl!,
+        allowHttp: true,
+        archiveRpc,
+        options,
+      };
+      const blocks = RPCStreamer.ledger(source);
+      const history = RPCStreamer.event(source);
+      const received: Ledger[] = [];
+      const events: Event[] = [];
+      try {
+        await blocks.startArchive((item) => {
+          received.push(item);
+        }, range);
+        await history.startArchive((item) => {
+          events.push(item);
+        }, range);
+      } finally {
+        blocks.stop();
+        history.stop();
+      }
+      const expected = transactions.map((entry) => entry.hash);
+      assertEquals(
+        received.map((entry) => entry.sequence),
+        Array.from(
+          { length: range.stopLedger - range.startLedger + 1 },
+          (_, i) => range.startLedger + i,
+        ),
+      );
+      assertEquals(
+        received.flatMap((entry) => entry.transactions.map((tx) => tx.hash))
+          .filter((hash) => expected.includes(hash)),
+        expected,
+      );
+      for (const tx of transactions) {
+        const rows = events.filter((item) => item.txHash === tx.hash);
+        assertEquals(
+          rows.filter((item) => item.topics[0] === "transfer").length,
+          3,
+        );
+      }
     });
 
     it("replays a real partially consumed ledger when cancelled inside its transaction", async () => {

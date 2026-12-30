@@ -12,7 +12,7 @@
  */
 
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
-import { mainnetArchiveTestConfig } from "colibri-internal/tests/mainnet-archive-config.ts";
+import { mainnetArchiveTestConfig } from "colibri-internal/tests/testkit/mainnet.ts";
 
 import { assertEquals, assertExists } from "@std/assert";
 import { recordColibriTests } from "colibri-internal/tests/recorder/suite.ts";
@@ -67,6 +67,7 @@ describe(
 
       eventStreamer = RPCStreamer.event({
         rpcUrl: networkConfig.rpcUrl,
+        allowHttp: networkConfig.allowHttp,
         archiveRpcUrl: networkConfig.archiveRpcUrl,
         filters: [filter],
         options: {
@@ -126,6 +127,7 @@ describe(
 
       eventStreamer = RPCStreamer.event({
         rpcUrl: networkConfig.rpcUrl,
+        allowHttp: networkConfig.allowHttp,
         archiveRpcUrl: networkConfig.archiveRpcUrl,
         filters: [filter],
         options: {
@@ -196,6 +198,7 @@ describe(
 
       eventStreamer = RPCStreamer.event({
         rpcUrl: networkConfig.rpcUrl,
+        allowHttp: networkConfig.allowHttp,
         archiveRpcUrl: networkConfig.archiveRpcUrl,
         filters: [filter],
         options: {

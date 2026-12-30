@@ -13,7 +13,7 @@ import {
   SorobanType,
   type TransactionConfig,
 } from "@colibri/core";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { runCli } from "@/cli/run.ts";
 import { loadBindingSource } from "@/source/load.ts";
 import { generateBindings } from "@/generation/generate.ts";
@@ -30,7 +30,7 @@ describe(
   disableSanitizeConfig,
   () => {
     it("loads the same deployed ABI by ID/hash, invokes native types and installs customized errors once", async () => {
-      const ledger = new StellarTestLedger({
+      const ledger = clientLedger({
         containerName: "colibri-contract-bindings",
         containerImageVersion: "testing",
         logLevel: "silent",

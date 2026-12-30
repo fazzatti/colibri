@@ -11,7 +11,7 @@ import {
   type TransactionConfig,
 } from "@/mod.ts";
 import { SimulateTransactionError } from "@/processes/simulate-transaction/error.ts";
-import { StellarTestLedger } from "@colibri/test-tooling";
+import { clientLedger } from "colibri-internal/tests/testkit/ledger.ts";
 import { rpc } from "stellar-sdk";
 import { disableSanitizeConfig } from "colibri-internal/tests/disable-sanitize-config.ts";
 import { loadWasmFile } from "colibri-internal/util/load-wasm-file.ts";
@@ -31,7 +31,7 @@ describe(
   "delegated invoke-contract authorization",
   disableSanitizeConfig,
   () => {
-    const ledger = new StellarTestLedger({
+    const ledger = clientLedger({
       containerName: "colibri-delegated-auth-integration",
       containerImageVersion: "testing",
       logLevel: "silent",
