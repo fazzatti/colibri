@@ -27,6 +27,16 @@ deno task check:coverage
 deno task check:crap
 ```
 
+When [CI](../../.github/workflows/deno.yml) combines profiles from different
+runners, Deno needs the compiled source for every measured file. The coverage
+job loads the package tests, the [ledger tests](../../_tools/testkit/) and
+[Core assets](../../core/assets.ts) with a filter that runs no test cases. Only
+profiles from the real test runs contribute to the report.
+
+If Deno skips a workspace file, CI stops before uploading the report. Check the
+path in the log. If the file loads through a dynamic import, include its
+entrypoint or a test that imports it directly in the cache step.
+
 ## Test on both the original network and the local ledger
 
 Every applicable Quickstart, Testnet or Mainnet test runs again on the
