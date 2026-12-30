@@ -5,8 +5,10 @@
 
 Import the [portable entry point](https://jsr.io/@colibri/test-tooling/doc/env)
 for a browser bundle or a test that needs no TCP listener. The ledger loads the
-packaged Wasm on first use. The example imports the Stellar JavaScript SDK
-separately to construct and sign the payment. Use disposable keys.
+[packaged Wasm](ledger-wasm.md#locate-and-verify-the-packaged-file) on first
+use. You can [provide your own build](ledger-wasm.md) per ledger. The example
+imports the Stellar JavaScript SDK separately to construct and sign the payment.
+Use disposable keys.
 
 ## Inspect the queue before closing
 

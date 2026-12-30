@@ -46,7 +46,7 @@ This will add imports similar to:
     "@colibri/build-verification": "jsr:@colibri/build-verification@^0.6.2",
     "@colibri/identicon": "jsr:@colibri/identicon@^3.0.1",
     "@colibri/rpc-streamer": "jsr:@colibri/rpc-streamer@^3.0.1",
-    "@colibri/test-tooling": "jsr:@colibri/test-tooling@^3.0.0",
+    "@colibri/test-tooling": "jsr:@colibri/test-tooling@^3.1.0",
     "@colibri/plugin-fee-bump": "jsr:@colibri/plugin-fee-bump@^3.0.2",
     "@colibri/plugin-channel-accounts": "jsr:@colibri/plugin-channel-accounts@^3.1.1",
     "@colibri/plugin-sep29": "jsr:@colibri/plugin-sep29@^3.0.2"
@@ -146,9 +146,12 @@ Deno,
 [`startStellarTestLedger`](../packages/test-tooling/environment.md#server-options)
 from `@colibri/test-tooling/env/server` also provides a loopback
 [network configuration](../core/network.md#custom-configuration). Both paths use
-packaged Wasm. After dependency installation the portable example can run
-offline. Deno needs `--allow-net=127.0.0.1` for the listener. Use disposable
-test keys.
+the [standalone Wasm](../packages/test-tooling/ledger-wasm.md) built from
+[Colibri Rust Testkit](https://crates.io/crates/stellar-colibri-testkit/1.1.0).
+Run the JSR ledger once to populate Deno's module cache before testing offline.
+Deno needs `--allow-net=127.0.0.1` for the listener. For browser builds,
+[serve the Wasm asset](../packages/test-tooling/ledger-wasm.md#locate-and-verify-the-packaged-file)
+with the bundle. Use disposable test keys.
 
 The [`Quickstart`](../packages/test-tooling/quick-start.md) Docker harness and
 [test recorder](../packages/test-tooling/recorder.md) have separate runtime

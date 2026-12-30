@@ -39,10 +39,19 @@ covers the supported runtimes and dependency versions.
 ## Use a ledger directly
 
 The [portable entry point](https://jsr.io/@colibri/test-tooling/doc/env) works
-in Deno, Node and browser bundles. The Wasm loads on first use. No Rust
-installation, Docker daemon, local file path or separate Wasm download is
-needed. Use disposable keys only. The optional Wasm includes a dependency
-affected by
+in Deno, Node and browser bundles. The SDK loads
+[stellar-test-ledger.wasm](https://github.com/fazzatti/colibri/blob/main/test-tooling/env/generated/stellar-test-ledger.wasm)
+on first use. It is generated from
+[Colibri Rust](https://github.com/fazzatti/colibri-rust/tree/v1.1.0/stellar-colibri-testkit)
+using
+[stellar-colibri-testkit 1.1.0](https://crates.io/crates/stellar-colibri-testkit/1.1.0)
+with the `env` feature. You can
+[verify the checksums](https://github.com/fazzatti/colibri/tree/main/test-tooling/env/generated)
+without installing Rust.
+[Browser bundles](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-wasm#locate-and-verify-the-packaged-file)
+must serve the Wasm asset.
+
+Use disposable keys only. The optional Wasm includes a dependency affected by
 [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html). Keep
 production secrets and sensitive test data out of the ledger.
 
@@ -68,6 +77,30 @@ or
 [restore an archived contract instance](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-storage).
 The `testnet` and `mainnet` presets copy settings onto an empty local ledger.
 They use the standalone signing domain by default.
+
+## Use your own Wasm
+
+Pass trusted Wasm bytes or a compiled `WebAssembly.Module` to select a build for
+this ledger. The packaged engine remains available to other tests. The
+[build guide](https://fifo-docs.gitbook.io/colibri/packages/test-tooling/ledger-wasm)
+covers the Rust toolchain, wasm-bindgen interface and browser loading.
+
+<!-- deno-check -->
+
+```ts
+import { readFile } from "node:fs/promises";
+import { StellarTestLedger } from "@colibri/test-tooling/env";
+
+const wasm = await readFile("./dist/stellar_colibri_env_bg.wasm");
+using ledger = await StellarTestLedger.create({ wasm });
+using replay = await StellarTestLedger.restore(ledger.snapshot(), { wasm });
+console.log(replay.rpc("getVersionInfo"));
+```
+
+A fork uses its parent's build. A snapshot saves only state. For RPC, pass
+`startStellarTestLedger({ wasm })` or
+`startStellarTestLedger({ snapshot, wasm })`. See the
+[custom ledger example](https://github.com/fazzatti/colibri/blob/main/_tools/testkit/examples/custom.ts).
 
 ## Test a client in memory
 

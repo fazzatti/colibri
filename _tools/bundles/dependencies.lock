@@ -3045,7 +3045,7 @@
           "jsr:@colibri/core@^3.0.2"
         ]
       },
-      "jsr:@colibri/test-tooling@3.0.0": {
+      "jsr:@colibri/test-tooling@3.1.0": {
         "dependencies": [
           "jsr:@colibri/core@^3.0.2",
           "jsr:@std/testing@1",

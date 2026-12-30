@@ -275,6 +275,15 @@ fresh Stellar ledger in the test process. Pass `local.networkConfig` to the same
 Colibri pipeline you use with Quickstart. You can also advance time, fork a
 ledger or restore a snapshot through `local.ledger`. Use disposable keys only.
 
+The SDK ships
+[stellar-test-ledger.wasm](./test-tooling/env/generated/stellar-test-ledger.wasm)
+generated from
+[Colibri Rust](https://github.com/fazzatti/colibri-rust/tree/v1.1.0/stellar-colibri-testkit)
+using the published
+[stellar-colibri-testkit 1.1.0 crate](https://crates.io/crates/stellar-colibri-testkit/1.1.0)
+with the `env` feature. Pass [`wasm`](docs/packages/test-tooling/ledger-wasm.md)
+to use a compatible build of your own.
+
 ```ts
 import { startStellarTestLedger } from "@colibri/test-tooling/env/server";
 
@@ -293,10 +302,11 @@ Try [a direct transaction](./_tools/testkit/examples/standalone.ts),
 [a fork](./_tools/testkit/examples/fork.ts),
 [fee settings](./_tools/testkit/examples/settings.ts),
 [a file snapshot](./_tools/testkit/examples/snapshot.ts),
+[a custom Wasm build](./_tools/testkit/examples/custom.ts),
 [paginated RPC](./_tools/testkit/examples/rpc.ts) or
 [archival and restoration](./_tools/testkit/examples/archive.ts). The
 [test guide](./_tools/testkit/README.md) covers replaying the client suites and
-verifying the embedded Wasm.
+verifying the standalone Wasm.
 
 ## Testing with Quickstart
 

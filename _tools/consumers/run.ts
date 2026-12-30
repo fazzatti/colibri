@@ -97,11 +97,15 @@ export async function runArtifacts(
       await command("node", [`out/${file.replace(/\.ts$/, ".js")}`], consumer);
     }
     if (browsers) {
+      await Deno.copyFile(
+        resolve(import.meta.dirname!, "browser-ledger.ts"),
+        resolve(consumer, "browser-ledger.ts"),
+      );
       await Deno.writeTextFile(
         resolve(consumer, "browser-entry.ts"),
-        [...consumerFiles, ...portableLedgerExamples].map((file) =>
-          `import "./${file}";`
-        ).join("\n") +
+        [...consumerFiles, ...portableLedgerExamples, "browser-ledger.ts"].map((
+          file,
+        ) => `import "./${file}";`).join("\n") +
           "\n(globalThis as unknown as { colibriPassed: boolean }).colibriPassed = true;\n",
       );
       await command("npx", [

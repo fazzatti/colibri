@@ -23,6 +23,8 @@ deno add jsr:@colibri/test-tooling
   payment through a Colibri pipeline and save a transaction queue to disk.
 - [Submit a transaction directly](test-tooling/ledger-standalone.md) to build
   and sign a classic payment without a listener.
+- [Build and load a custom ledger Wasm](test-tooling/ledger-wasm.md) to run a
+  local Rust build alongside the packaged engine.
 - [Test RPC and pagination](test-tooling/ledger-rpc.md) to follow a cursor and
   test a lost response.
 - [Advance virtual time](test-tooling/ledger-time.md) to move the clock or close

@@ -18,6 +18,30 @@ import {
   writeJson,
 } from "./environment.ts";
 
+// dnt follows imports only. JSR also includes the Wasm, notices and the
+// dynamically resolved Deno loader, with the member alias rewritten.
+async function copyLedgerAssets(source: string, destination: string) {
+  const js = await Deno.readTextFile(resolve(source, "deno-wasm.js"));
+  await Deno.mkdir(resolve(destination, "generated"), { recursive: true });
+  await Deno.writeTextFile(
+    resolve(destination, "deno-wasm.js"),
+    js.replace('"@/env/generated/', '"./generated/'),
+  );
+  for (
+    const name of [
+      "stellar-test-ledger.wasm",
+      "README.md",
+      "LICENSE",
+      "THIRD_PARTY.txt",
+    ]
+  ) {
+    await Deno.copyFile(
+      resolve(source, "generated", name),
+      resolve(destination, "generated", name),
+    );
+  }
+}
+
 export async function prepareArtifacts(
   destination: string,
   sdkSelection: string,
@@ -172,12 +196,10 @@ export async function prepareArtifacts(
         );
       }
       if (pkg.name === "@colibri/test-tooling") {
-        for (const name of ["LICENSE", "THIRD_PARTY.txt"]) {
-          await Deno.copyFile(
-            resolve(root, pkg.root, "env/generated", name),
-            resolve(outDir, "esm/env", name),
-          );
-        }
+        await copyLedgerAssets(
+          resolve(source, pkg.root, "env"),
+          resolve(outDir, "esm/env"),
+        );
       }
       // dnt uses local dependency tarballs to build declarations. Portable artifacts
       // retain the advertised range and are installed together by the consumer.
@@ -193,7 +215,13 @@ export async function prepareArtifacts(
       }
       await writeJson(manifestPath, manifest);
       const packed = await new Deno.Command("npm", {
-        args: ["pack", "--json", "--ignore-scripts"],
+        args: [
+          "pack",
+          "--json",
+          "--ignore-scripts",
+          "--pack-destination",
+          destination,
+        ],
         cwd: outDir,
       }).output();
       if (!packed.success) {
@@ -205,7 +233,7 @@ export async function prepareArtifacts(
         new TextDecoder().decode(packed.stdout),
       );
       const target = resolve(destination, filename);
-      await Deno.copyFile(resolve(outDir, filename), target);
+      // Keep the first tarball out of the second package, including its Wasm.
       artifacts.set(pkg.name, target);
       // Recorder and environment entry points share the package root.
       await replaceDeclarations(outDir, pkg.root, declarations);

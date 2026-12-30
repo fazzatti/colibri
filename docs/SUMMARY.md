@@ -180,6 +180,7 @@
 - [Overview](packages/test-tooling.md)
 - [Test a Stellar client in memory](packages/test-tooling/environment.md)
 - [Submit a transaction directly](packages/test-tooling/ledger-standalone.md)
+- [Build and load a custom ledger Wasm](packages/test-tooling/ledger-wasm.md)
 - [Test RPC and pagination](packages/test-tooling/ledger-rpc.md)
 - [Advance virtual time](packages/test-tooling/ledger-time.md)
 - [Fork a ledger](packages/test-tooling/ledger-forks.md)

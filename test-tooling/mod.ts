@@ -3,6 +3,9 @@
  *
  * Test infrastructure helpers for Colibri packages.
  *
+ * The standalone ledger Wasm is generated from the Colibri Rust crate
+ * [stellar-colibri-testkit 1.1.0](https://crates.io/crates/stellar-colibri-testkit/1.1.0)
+ * with the `env` feature. Pass `wasm` to use a compatible build of your own.
  * For a portable in-memory ledger, import `StellarTestLedger` from
  * `@colibri/test-tooling/env`. For a local Colibri network configuration,
  * import `startStellarTestLedger` from `@colibri/test-tooling/env/server`.
