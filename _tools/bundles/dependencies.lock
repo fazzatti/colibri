@@ -2989,7 +2989,7 @@
       "npm:yaml@2.8.2"
     ],
     "links": {
-      "jsr:@colibri/build-verification@0.6.2": {
+      "jsr:@colibri/build-verification@0.6.3": {
         "dependencies": [
           "jsr:@colibri/core@^3.0.2",
           "npm:dockerode@3.3.3"

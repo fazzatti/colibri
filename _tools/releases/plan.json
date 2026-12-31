@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "base": "3839b466a455a6d1f558a3c57f62e77273607604",
+  "base": "8d5c1ab9c24e2c00f4fb6a3d4823eb9ea56d7923",
   "packages": {
-    "@colibri/test-tooling": {
-      "bump": "minor",
-      "reason": "Ship the Stellar Test Ledger as a standalone Wasm file built from Colibri Rust and allow a compatible caller-provided build per ledger.",
-      "apiReview": "Existing ledger calls keep their defaults. The optional wasm setting selects bytes or a compiled module when creating or restoring a ledger and when starting a local server. An existing ledger already owns its host."
+    "@colibri/build-verification": {
+      "bump": "patch",
+      "reason": "Hash the contract-code bytes returned by Stellar RPC and reject them when they do not match the requested or resolved Wasm hash, instead of trusting the hash field RPC reports.",
+      "apiReview": "The exported package version constant on the root and core entrypoints changes from 0.6.2 to 0.6.3 to match the manifest."
     }
   }
 }
