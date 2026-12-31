@@ -174,26 +174,42 @@ function createArchiveIngestor(
         });
         if (!context.isRunning()) return currentLedger;
 
-        for (const ledger of ledgerData.ledgers) {
-          await parseEventsFromLedgerCloseMeta(
-            ledger.metadataXdr,
-            async (event) => {
-              if (context.isRunning()) await onEvent(event as Event);
-            },
-            filters,
-          );
+        if (ledgerData.ledgers.length === 0) {
+          // No ledgers found, move to next
+          currentLedger++;
+          await waitForStream(archivalIntervalMs, context.signal);
+          continue;
         }
 
-        if (!context.isRunning()) return currentLedger;
-        await completeArchiveLedger(context, currentLedger);
+        // The archive may return a later ledger than requested when it has a
+        // gap, so track the sequence it actually returned.
+        const ledger = ledgerData.ledgers[0];
 
-        currentLedger++;
+        if (ledger.sequence > stopLedger) {
+          // Report the bounded range as finished rather than jumping to the
+          // returned sequence, which could skip ledgers another RPC still has.
+          return stopLedger + 1;
+        }
+
+        await parseEventsFromLedgerCloseMeta(
+          ledger.metadataXdr,
+          async (event) => {
+            if (context.isRunning()) await onEvent(event as Event);
+          },
+          filters,
+        );
+
+        if (!context.isRunning()) return currentLedger;
+        await completeArchiveLedger(context, ledger.sequence);
+
+        currentLedger = ledger.sequence + 1;
         await waitForStream(archivalIntervalMs, context.signal);
       } catch (error) {
         if (!archiveErrorAllowsSkipping(error, currentLedger, context)) {
           throw error;
         }
         currentLedger++;
+        await waitForStream(archivalIntervalMs, context.signal);
       }
     }
 

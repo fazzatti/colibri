@@ -119,13 +119,16 @@ function createArchiveIngestor(
         if (!response.ledgers || response.ledgers.length === 0) {
           // No ledgers found, move to next
           currentLedger++;
+          await waitForStream(archivalIntervalMs, context.signal);
           continue;
         }
 
         const ledgerEntry = response.ledgers[0];
 
         if (ledgerEntry.sequence > stopLedger) {
-          return ledgerEntry.sequence;
+          // Report the bounded range as finished rather than jumping to the
+          // returned sequence, which could skip ledgers another RPC still has.
+          return stopLedger + 1;
         }
 
         const ledger = await parseLedger(rpc, ledgerEntry);
@@ -146,6 +149,7 @@ function createArchiveIngestor(
           throw error;
         }
         currentLedger++;
+        await waitForStream(archivalIntervalMs, context.signal);
       }
     }
 

@@ -1,11 +1,10 @@
 {
   "schema": 1,
-  "base": "3839b466a455a6d1f558a3c57f62e77273607604",
+  "base": "8d5c1ab9c24e2c00f4fb6a3d4823eb9ea56d7923",
   "packages": {
-    "@colibri/test-tooling": {
-      "bump": "minor",
-      "reason": "Ship the Stellar Test Ledger as a standalone Wasm file built from Colibri Rust and allow a compatible caller-provided build per ledger.",
-      "apiReview": "Existing ledger calls keep their defaults. The optional wasm setting selects bytes or a compiled module when creating or restoring a ledger and when starting a local server. An existing ledger already owns its host."
+    "@colibri/rpc-streamer": {
+      "bump": "patch",
+      "reason": "Deliver and checkpoint archived events under the ledger sequence the archive returned, stop at stopLedger, and stop checkpointing empty archive responses. Wait archivalIntervalMs after empty responses and skipped archive errors in the event, ledger and transaction archive ingestors."
     }
   }
 }

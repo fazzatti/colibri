@@ -87,7 +87,9 @@ async function ingestArchiveItemLedger<T>(
   if (!context.isRunning()) return sequence;
   const entry = response.ledgers[0];
   if (!entry) return sequence + 1;
-  if (entry.sequence > stopLedger) return entry.sequence;
+  // Report the bounded range as finished rather than jumping to the returned
+  // sequence, which could skip ledgers another RPC still has.
+  if (entry.sequence > stopLedger) return stopLedger + 1;
   const ledger = await parseLedger(rpc, entry);
   const complete = await deliverLedgerItems(
     select(ledger),
@@ -122,6 +124,7 @@ export function createArchiveItemIngestor<T>(
       } catch (error) {
         if (!archiveErrorAllowsSkipping(error, sequence, context)) throw error;
         sequence++;
+        await waitForStream(intervalMs, context.signal);
       }
     }
     return sequence;
