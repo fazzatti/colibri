@@ -880,10 +880,10 @@
           "kind": "const",
           "tsType": {
             "kind": "literal",
-            "repr": "0.6.2",
+            "repr": "0.6.3",
             "value": {
               "kind": "string",
-              "string": "0.6.2"
+              "string": "0.6.3"
             }
           }
         },
@@ -22836,10 +22836,10 @@
           "kind": "const",
           "tsType": {
             "kind": "literal",
-            "repr": "0.6.2",
+            "repr": "0.6.3",
             "value": {
               "kind": "string",
-              "string": "0.6.2"
+              "string": "0.6.3"
             }
           }
         },

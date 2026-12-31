@@ -40,6 +40,12 @@ records the resolved hash and ledger observations; it proves the bytes observed
 for that run, not all future versions at the same address. Use a Wasm hash when
 you specifically intend an immutable code identity.
 
+For every network-backed form, the verifier hashes the contract-code bytes
+returned by RPC itself. If they do not hash to the requested or resolved Wasm
+hash, resolution fails with
+[`TARGET_HASH_MISMATCH`](../../reference/errors/build-verification-providers-target.md)
+instead of trusting the hash field reported by RPC.
+
 Direct Wasm targets need no network. Contract IDs and Wasm hashes accept either
 a Colibri network configuration, an existing compatible RPC reader plus a
 passphrase, or an RPC URL plus a passphrase:

@@ -29,6 +29,7 @@ import {
   TargetRpcInitializationFailedError,
 } from "@/providers/target/error.ts";
 import { BuildVerificationError } from "@/error/base.ts";
+import { sha256Hex } from "@/core/comparison/index.ts";
 
 const nowIso = (): string => new Date().toISOString();
 
@@ -51,6 +52,23 @@ const isExternalReferenceResolution = (
   ResolvedContractExecutable,
   { executable: { type: "externalRef" } }
 > => resolved.executable.type === "externalRef";
+
+/**
+ * Rejects contract code whose reported hash or actual bytes do not match the
+ * requested Wasm hash, so the RPC's own hash field is never trusted alone.
+ */
+const assertCodeMatchesHash = async (
+  expected: string,
+  code: { hash: string; code: Uint8Array },
+): Promise<void> => {
+  if (code.hash !== expected) {
+    throw new TargetHashMismatchError(expected, code.hash);
+  }
+  const actual = await sha256Hex(code.code);
+  if (actual !== expected) {
+    throw new TargetHashMismatchError(expected, actual);
+  }
+};
 
 /** Creates the Colibri ledger reader for one already validated network shape. */
 export const createVerificationLedgerEntries = (
@@ -157,9 +175,7 @@ export class StellarVerificationTargetResolver
       } catch (cause) {
         throw new TargetCodeLookupFailedError(target.wasmHash, cause);
       }
-      if (code.hash !== target.wasmHash) {
-        throw new TargetHashMismatchError(target.wasmHash, code.hash);
-      }
+      await assertCodeMatchesHash(target.wasmHash, code);
       return {
         applicability: "wasm",
         kind: "wasmHash",
@@ -218,12 +234,7 @@ export class StellarVerificationTargetResolver
         cause,
       );
     }
-    if (code.hash !== resolvedWasmHash) {
-      throw new TargetHashMismatchError(
-        resolvedWasmHash,
-        code.hash,
-      );
-    }
+    await assertCodeMatchesHash(resolvedWasmHash, code);
     let externalReference: VerificationExternalReferenceEvidence | undefined;
     if (isExternalReferenceResolution(resolved)) {
       externalReference = {

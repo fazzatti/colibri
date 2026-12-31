@@ -576,4 +576,52 @@ describe("verification target providers", () => {
       TargetHashMismatchError,
     );
   });
+
+  it("rejects ledger code whose bytes do not hash to the target", async () => {
+    const requested = await sha256Hex(testWasm());
+    const forged = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1]);
+    const actual = await sha256Hex(forged);
+    const forgedCode = () =>
+      Promise.resolve({
+        hash: requested,
+        code: forged,
+        lastModifiedLedgerSeq: 1,
+      });
+    const evidence = {
+      networkPassphrase: "network",
+      input: "rpc" as const,
+      allowHttp: false,
+    };
+
+    const byHash = await assertRejects(
+      () =>
+        new StellarVerificationTargetResolver({
+          ledgerEntries: {
+            contractCode: forgedCode,
+            contractInstance: () => Promise.reject(new Error("unused")),
+          } as never,
+          evidence,
+        }).resolve({ target: { wasmHash: requested } }),
+      TargetHashMismatchError,
+    );
+    assertEquals(byHash.meta?.data, { expected: requested, actual });
+
+    const byId = await assertRejects(
+      () =>
+        new StellarVerificationTargetResolver({
+          ledgerEntries: {
+            resolveContractExecutable: () =>
+              Promise.resolve({
+                executable: { type: "wasm", wasmHash: requested },
+                resolvedWasmHash: requested,
+                instance: { observedAtLedger: 1, lastModifiedLedgerSeq: 1 },
+              }),
+            contractCode: forgedCode,
+          } as never,
+          evidence,
+        }).resolve({ target: { contractId: contractId(6) } }),
+      TargetHashMismatchError,
+    );
+    assertEquals(byId.meta?.data, { expected: requested, actual });
+  });
 });
