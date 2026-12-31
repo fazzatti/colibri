@@ -522,6 +522,123 @@ describe("Event Streamer Ingestors", () => {
       assertEquals(errors[0].message, "Archive fetch error");
     });
 
+    it("stops without delivering when the archive returns a ledger past stopLedger", async () => {
+      const streamer = createEventStreamer({
+        rpcUrl: TEST_RPC_URL,
+        archiveRpcUrl: "https://archive-rpc.example.com",
+        options: { archivalIntervalMs: 5 },
+      });
+
+      stubs.push(stub(
+        streamer.rpc as any,
+        "getHealth",
+        () =>
+          Promise.resolve(createMockHealthResponse({ oldestLedger: 90000 })),
+      ));
+
+      const requested: number[] = [];
+      stubs.push(stub(
+        streamer.archiveRpc as any,
+        "getLedgers",
+        (request: any) => {
+          requested.push(request.startLedger);
+          // Archive gap: the next available ledger is beyond the stop ledger.
+          // Unparseable metadata would surface through onError if processed.
+          return Promise.resolve({
+            ledgers: [{ sequence: 80005, metadataXdr: "unparseable" }],
+          });
+        },
+      ));
+
+      const errors: Error[] = [];
+      const checkpoints: number[] = [];
+      await streamer.start(async () => {}, {
+        startLedger: 80000,
+        stopLedger: 80001,
+        checkpointInterval: 1,
+        onCheckpoint: async (ledger) => {
+          checkpoints.push(ledger);
+        },
+        onError: (error) => {
+          errors.push(error);
+          return true;
+        },
+      });
+
+      assertEquals(requested, [80000]);
+      assertEquals(errors, []);
+      assertEquals(checkpoints, []);
+      assertEquals(streamer.nextLedger, 80002);
+    });
+
+    it("paces and does not checkpoint ledgers the archive did not return", async () => {
+      const streamer = createEventStreamer({
+        rpcUrl: TEST_RPC_URL,
+        archiveRpcUrl: "https://archive-rpc.example.com",
+        options: { archivalIntervalMs: 40 },
+      });
+
+      stubs.push(stub(
+        streamer.rpc as any,
+        "getHealth",
+        () =>
+          Promise.resolve(createMockHealthResponse({ oldestLedger: 90000 })),
+      ));
+      stubs.push(stub(
+        streamer.archiveRpc as any,
+        "getLedgers",
+        () => Promise.resolve({ ledgers: [] }),
+      ));
+
+      const checkpoints: number[] = [];
+      const started = performance.now();
+      await streamer.start(async () => {}, {
+        startLedger: 80000,
+        stopLedger: 80002,
+        checkpointInterval: 1,
+        onCheckpoint: async (ledger) => {
+          checkpoints.push(ledger);
+        },
+      });
+
+      assertEquals(checkpoints, []);
+      assertEquals(performance.now() - started >= 100, true);
+    });
+
+    it("waits archivalIntervalMs before the next ledger after a skipped error", async () => {
+      const streamer = createEventStreamer({
+        rpcUrl: TEST_RPC_URL,
+        archiveRpcUrl: "https://archive-rpc.example.com",
+        options: { archivalIntervalMs: 40 },
+      });
+
+      stubs.push(stub(
+        streamer.rpc as any,
+        "getHealth",
+        () =>
+          Promise.resolve(createMockHealthResponse({ oldestLedger: 90000 })),
+      ));
+      stubs.push(stub(
+        streamer.archiveRpc as any,
+        "getLedgers",
+        () => Promise.reject(new Error("rate limited")),
+      ));
+
+      const errors: Error[] = [];
+      const started = performance.now();
+      await streamer.start(async () => {}, {
+        startLedger: 80000,
+        stopLedger: 80002,
+        onError: (error) => {
+          errors.push(error);
+          return true;
+        },
+      });
+
+      assertEquals(errors.length, 3);
+      assertEquals(performance.now() - started >= 100, true);
+    });
+
     it("rethrows error when onError returns false", async () => {
       const streamer = createEventStreamer({
         rpcUrl: TEST_RPC_URL,
