@@ -3002,7 +3002,7 @@
           "npm:@stellar/stellar-sdk@^17.2.1"
         ]
       },
-      "jsr:@colibri/core@3.0.2": {},
+      "jsr:@colibri/core@3.0.3": {},
       "jsr:@colibri/identicon@3.0.1": {
         "dependencies": [
           "jsr:@colibri/core@^3.0.2",

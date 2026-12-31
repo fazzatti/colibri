@@ -26,6 +26,14 @@ syntax validation does not certify the remote service. The same validation
 applies through [WebAuth discovery](../packages/webauth.md) and
 [`useStellarToml`](../packages/react/hooks/use-stellar-toml.md).
 
+The file is requested with `redirect: "error"`, so any redirect fails with
+[`FETCH_FAILED`](../reference/errors/core-sep1.md); serve `stellar.toml`
+directly at `https://<domain>/.well-known/stellar.toml`. A custom `fetchFn` that
+follows redirects anyway is rejected when its response reports `redirected`. The
+body is read incrementally and the request is cancelled as soon as it exceeds
+100 KB (102,400 bytes), raising
+[`FILE_TOO_LARGE`](../reference/errors/core-sep1.md).
+
 #### Options
 
 ```typescript

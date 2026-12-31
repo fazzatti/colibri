@@ -40,7 +40,7 @@ This will add imports similar to:
 ```json
 {
   "imports": {
-    "@colibri/core": "jsr:@colibri/core@^3.0.2",
+    "@colibri/core": "jsr:@colibri/core@^3.0.3",
     "@colibri/react": "jsr:@colibri/react@^0.6.1",
     "@colibri/webauth": "jsr:@colibri/webauth@^3.0.1",
     "@colibri/build-verification": "jsr:@colibri/build-verification@^0.6.2",
