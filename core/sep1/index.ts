@@ -26,6 +26,40 @@ const MAX_FILE_SIZE = 100 * 1024;
 /** Default timeout for fetch requests (10 seconds) */
 const DEFAULT_TIMEOUT = 10000;
 
+/**
+ * Reads a response body as UTF-8, aborting as soon as it exceeds
+ * MAX_FILE_SIZE bytes so oversized responses are never fully buffered.
+ */
+const readBodyWithinLimit = async (
+  response: Response,
+  domain: string,
+): Promise<string> => {
+  if (!response.body) return "";
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_FILE_SIZE) {
+      await reader.cancel();
+      throw new ERROR.FILE_TOO_LARGE(domain, size, MAX_FILE_SIZE);
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+};
+
 /** URL fields that require HTTPS validation */
 const HTTPS_URL_FIELDS = [
   "FEDERATION_SERVER",
@@ -181,7 +215,7 @@ export class StellarToml {
    * @param options - Fetch and parse options
    * @returns Promise resolving to a StellarToml instance
    * @throws {INVALID_DOMAIN} If the domain format is invalid
-   * @throws {FETCH_FAILED} If the HTTP request fails
+   * @throws {FETCH_FAILED} If the HTTP request fails or responds with a redirect
    * @throws {TIMEOUT} If the request times out
    * @throws {FILE_TOO_LARGE} If the file exceeds 100KB
    * @throws {PARSE_ERROR} If the TOML content is invalid
@@ -216,12 +250,23 @@ export class StellarToml {
     const timeoutId = setTimeout(() => controller.abort(), timeout);
 
     try {
+      // SEP-1 places the file at the domain itself; following redirects would
+      // let a misconfigured or hostile origin downgrade to plain HTTP or point
+      // the request at an unrelated host.
       const response = await fetchFn(url, {
         signal: controller.signal,
+        redirect: "error",
         headers: {
           Accept: "text/plain, application/toml",
         },
       });
+
+      if (response.redirected) {
+        throw new ERROR.FETCH_FAILED(
+          cleanDomain,
+          new Error(`Redirects are not followed (to '${response.url}')`),
+        );
+      }
 
       if (!response.ok) {
         throw new ERROR.FETCH_FAILED(
@@ -242,12 +287,7 @@ export class StellarToml {
         );
       }
 
-      const text = await response.text();
-
-      // Check actual size after reading
-      if (text.length > MAX_FILE_SIZE) {
-        throw new ERROR.FILE_TOO_LARGE(cleanDomain, text.length, MAX_FILE_SIZE);
-      }
+      const text = await readBodyWithinLimit(response, cleanDomain);
 
       clearTimeout(timeoutId);
       return StellarToml.fromString(text, { validate, allowHttp }, cleanDomain);

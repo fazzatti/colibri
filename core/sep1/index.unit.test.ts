@@ -689,6 +689,86 @@ describe("StellarToml", () => {
       );
     });
 
+    it("throws FILE_TOO_LARGE for multi-byte content over the byte limit", async () => {
+      // 60K two-byte characters: under the limit in UTF-16 units, over it in bytes
+      const content = `# ${"é".repeat(60 * 1024)}`;
+      const mockFetch = async () => {
+        return await new Response(content, { status: 200 });
+      };
+
+      await assertRejects(
+        () => StellarToml.fromDomain("example.com", { fetchFn: mockFetch }),
+        ERROR.FILE_TOO_LARGE,
+      );
+    });
+
+    it("treats a response without a body as an empty file", async () => {
+      const mockFetch = async () => {
+        return await new Response(null, { status: 200 });
+      };
+
+      const toml = await StellarToml.fromDomain("example.com", {
+        fetchFn: mockFetch,
+      });
+      assertEquals(toml.raw, {});
+    });
+
+    it("stops reading a streamed body once it exceeds the limit", async () => {
+      const chunk = new Uint8Array(16 * 1024);
+      let pulls = 0;
+      let cancelled = false;
+      const body = new ReadableStream<Uint8Array>({
+        pull(controller) {
+          pulls++;
+          controller.enqueue(chunk);
+        },
+        cancel() {
+          cancelled = true;
+        },
+      });
+      const mockFetch = async () => {
+        return await new Response(body, { status: 200 });
+      };
+
+      const error = await assertRejects(
+        () => StellarToml.fromDomain("example.com", { fetchFn: mockFetch }),
+        ERROR.FILE_TOO_LARGE,
+      );
+      assertEquals(cancelled, true);
+      assertEquals(pulls <= 10, true);
+      assertEquals(error.meta.data.size > 100 * 1024, true);
+    });
+
+    it("requests the file without following redirects", async () => {
+      let redirect: RequestRedirect | undefined;
+      const mockFetch = async (
+        _input: RequestInfo | URL,
+        options?: RequestInit,
+      ) => {
+        redirect = options?.redirect;
+        return await new Response(MINIMAL_TOML, { status: 200 });
+      };
+
+      await StellarToml.fromDomain("example.com", { fetchFn: mockFetch });
+      assertEquals(redirect, "error");
+    });
+
+    it("throws FETCH_FAILED when the response was redirected", async () => {
+      const mockFetch = async () => {
+        const response = new Response(MINIMAL_TOML, { status: 200 });
+        Object.defineProperty(response, "redirected", { value: true });
+        Object.defineProperty(response, "url", {
+          value: "http://example.com/.well-known/stellar.toml",
+        });
+        return await Promise.resolve(response);
+      };
+
+      await assertRejects(
+        () => StellarToml.fromDomain("example.com", { fetchFn: mockFetch }),
+        ERROR.FETCH_FAILED,
+      );
+    });
+
     it("throws FETCH_FAILED for non-Error thrown values", async () => {
       const mockFetch = () => {
         throw "string error"; // Not an Error instance
